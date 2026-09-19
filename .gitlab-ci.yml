@@ -1,24 +1,4 @@
-# GitLab Pages for the ZSK offline knowledge base.
-# Zero external dependencies: pure static HTML/CSS/JS living in knowledge-base/.
-# Pages serves whatever is in `public/`, so we copy the KB contents there.
-# KB links are all relative, so sub-path hosting (/iyxsh/ZSK/-/pages) works.
-#
-# The project's assigned runner (docker-executor) has no tags, so this job
-# omits `tags:`. The job runs on every push (repo only has `main`).
-
-stages:
-  - deploy
-
-pages:
-  stage: deploy
-  image: alpine:latest
+test:
   script:
-    - mkdir -p public
-    - cd knowledge-base
-    - cp -r . ../public
-    - cd ..
-    - test -f public/index.html && echo "OK: public/index.html present"
-  artifacts:
-    paths:
-      - public
-    expire_in: 30 days
+    - echo "hello from runner"
+    - echo "CI_COMMIT_BRANCH=$CI_COMMIT_BRANCH CI_DEFAULT_BRANCH=$CI_DEFAULT_BRANCH"
