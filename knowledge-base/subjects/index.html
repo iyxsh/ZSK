@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>学科总览 | 学科知识库</title>
+<meta name="description" content="按九大门类组织的全部 35 个学科：形式科学、自然科学、工程技术、农业科学、医学与健康、社会科学、人文学科、艺术学、军事科学。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">SUBJECTS · 学科总览</div>
+    <h1>学科总览</h1>
+    <p class="lede">
+      全部学科按<b>九大门类</b>组织，从最抽象的形式科学到最具体的社会与军事实践。
+      每个学科都以<b>同一套框架</b>整理：知识树 → 分支板块 → 核心概念 → 里程碑 → 未解问题 → 方法论 → 学习路径 → 经典参考 → 经典文献，
+      使跨学科对照成为可能。其中「未解问题」能看出一门学科当前的<b>真实边界</b>，
+      「经典文献」把<b>奠基性文本</b>纳入视野——每条都标注是<b>逐字原文</b>还是<b>要义概述</b>，不以概述冒充原文。
+    </p>
+    <div class="meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sec" style="margin-top:0">
+    <h2><span class="num">01</span>门类索引</h2>
+    <p class="sub">九大门类并非等级排序，而是<b>提问方式</b>的差异：形式科学问「什么推理有效」，自然科学问「世界实际如何」，
+    工程技术问「如何可靠地造出来」，人文学科问「人如何理解自己」。点击进入该门类下的学科。</p>
+    <div class="grid g3" id="facGrid" style="margin-top:18px"></div>
+  </section>
+
+  <div id="facSections"></div>
+
+  <section class="sec">
+    <h2><span class="num">11</span>横向对照表</h2>
+    <p class="sub">把全部学科的关键指标放在一张表里，能快速看出「哪些学科未解问题最多」「哪些学科分支最细」。
+    表中「深度」一列如实标注每个页面的整理程度——<b>框架级</b>表示只有骨架，<b>深挖</b>表示另有分支深挖、核心结果、关键人物与常见误解。</p>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>门类</th><th>学科</th><th>一句话定位</th><th>分支</th><th>概念</th><th>未解</th><th>文献</th><th>深度</th></tr></thead>
+        <tbody id="cmpTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="num">12</span>跨学科的通识</h2>
+    <p class="sub">读完各学科页后，会发现一些反复出现的结构性相似。这些相似比单个学科的知识更值得记住。</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card accent-dai">
+        <h4>① 每个学科都有自己的「原子」</h4>
+        <p>物理的粒子、化学的分子、生物的基因与细胞、经济学的个体、语言学的音位、历史学的史料、统计学的观测单位。
+        学科的本体论承诺由它选择的「原子」决定，而这选择往往隐含了该学科的还原论倾向。</p>
+      </div>
+      <div class="card accent-dai">
+        <h4>② 多尺度是普遍现象</h4>
+        <p>量子到经典、分子到细胞到生态、微观行为到宏观均衡、单字到篇章到语言演化。
+        几乎每个学科都在处理「层次间如何过渡」的问题，且都遇到「涌现」——上层规律无法从下层简单读出。</p>
+      </div>
+      <div class="card accent-dai">
+        <h4>③ 验证成本决定学科形态</h4>
+        <p>数学可做零成本实验（计算特例），物理受实验设备限制，考古与地学无法重做实验而依赖「自然实验」，
+        心理学受伦理与样本限制，文学与文化研究难以重复。
+        <b>学科的严格性标准，本质上是被验证成本塑造的。</b></p>
+      </div>
+      <div class="card accent-dai">
+        <h4>④ 因果推断是所有定量学科的瓶颈</h4>
+        <p>医学的随机对照试验、经济学的工具变量与断点回归、教育学的准实验设计、地学的自然实验、历史的反事实推理，
+        本质上是同一问题的不同解法：<b>在不能控制的条件下如何识别因果</b>。</p>
+      </div>
+      <div class="card accent-dai">
+        <h4>⑤ 「未解问题」揭示学科的成熟度</h4>
+        <p>数学与物理的未解问题表述极其精确；生命科学与社会科学的问题常依赖「机制未明」等模糊表述。
+        这不代表后者不成熟，而说明<b>它们的对象更复杂、约束更少</b>。判断学科的成熟度，
+        看它的未解问题是否「可被清晰地陈述」，比看成果数量更有效。</p>
+      </div>
+      <div class="card accent-dai">
+        <h4>⑥ 工具在跨学科迁移</h4>
+        <p>统计力学方法迁移到经济与金融，熵迁移到信息论与生态，博弈论迁移到演化生物学与政治学，
+        随机分析与偏微分方程迁移到机器学习与材料计算。
+        <b>当你在一个学科卡住时，最有效的策略是去另一个学科找同构的工具。</b></p>
+      </div>
+      <div class="card accent-jade">
+        <h4>⑦ 形式科学是「提供语言」而非「提供事实」</h4>
+        <p>数学、逻辑学与统计学本身不告诉我们世界的任何事实，它们提供的是<b>表述与推演的语法</b>。
+        这也是它们既是独立学科、又出现在几乎所有其他学科内部的原因——
+        把形式科学理解为「其他学科的工具」是不完整的，把其他学科理解为「形式科学的应用」同样是错的。</p>
+      </div>
+      <div class="card accent-gold">
+        <h4>⑧ 应用学科的内核是权衡，不是发现</h4>
+        <p>工程、医学、农学、管理、建筑、食品——这些学科的核心能力不是「知道更多」，而是<b>在互相冲突的约束之间做出可辩护的选择</b>。
+        因此它们把安全系数、失效分析、伦理审查与风险沟通当作一等公民，而这些在纯理论学科中几乎不存在。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="note">
+      <b>关于深度：</b>本库不掩饰各学科页面的完成度差异。目前为<b>深度梳理</b>的学科有：
+      <b>物理学</b>、<b>计算机科学</b>、<b>化学</b>、<b>生物学</b>、<b>数学</b>、<b>经济学</b>、<b>医学</b>
+      （含分支深挖、核心定义与方程、判决性实验或事实、关键人物、常见误解、跨学科接口等完整层次）；
+      <b>数学</b>另设 5 卷专卷承载其主要内容（中国古典数学、原典全文、现代数学体系、未解问题谱系、中西数学史对照）。
+      其余学科为框架级梳理——分支版图、核心概念、里程碑、未解问题、方法论与学习路径俱全，但尚未展开到上述层次。
+      顶部统计中的「深度梳理」计数由页面实时计算，不写死。
+      <br><br><b>关于经典文献的引用：</b>标注为「原文」者力求逐字准确，但译文与断句仍可能因版本而异；标注为「要义」者为概述而非引文。凡正式引用，请回查原著通行本。
+    </div>
+    <p style="margin-top:20px">延伸阅读：<a href="map.html">学科知识地图</a> ·
+    <a href="../index.html">知识库总览</a> ·
+    <a href="../math/index.html">数学专卷</a></p>
+  </section>
+
+</main>
+
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/data/faculties.js"></script>
+<script src="../assets/data/subjects.js"></script>
+<script src="../assets/data/classics.js"></script>
+<script src="../assets/data/deep-physics.js"></script>
+<script src="../assets/data/deep-cs.js"></script>
+<script src="../assets/js/kb.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var S   = window.SUBJECTS  || [];
+  var F   = window.FACULTIES || [];
+  var CL  = window.CLASSICS  || {};
+  var DP  = window.SUBJECTS_DEEP || {};
+  var CN  = ["零","一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十"];
+
+  function depthBadge(id, asLink){
+    var s = S.filter(function(x){ return x.id === id; })[0];
+    var d = (s && s.deep) || DP[id];
+    if (d && d.depth === "deep") {
+      return asLink
+        ? '<a class="tag jade" href="subject.html?id=' + id + '">深挖</a>'
+        : '<span class="tag jade">深挖</span>';
+    }
+    return '<span class="tag">框架</span>';
+  }
+
+  /* ---------- 头部统计 ---------- */
+  var deepCount = S.filter(function(s){
+    return (s.deep && s.deep.depth === "deep") || (DP[s.id] && DP[s.id].depth === "deep");
+  }).length;
+  var spokeCount = S.filter(function(s){ return s.spoke; }).length;
+  document.getElementById("heroMeta").innerHTML =
+    "<span>" + S.length + " 个学科</span><span>·</span>" +
+    "<span>" + F.length + " 大门类</span><span>·</span>" +
+    "<span>" + deepCount + " 个深度梳理</span><span>·</span>" +
+    "<span>" + spokeCount + " 套专卷</span><span>·</span>" +
+    "<span>统一框架 · 可跨学科对照</span>";
+
+  /* ---------- 01 门类索引 ---------- */
+  document.getElementById("facGrid").innerHTML = F.map(function(f){
+    var g = S.filter(function(s){ return s.faculty === f.id; });
+    return '<a class="card accent-' + f.tone + ' subject-card" href="#fac-' + f.id + '">' +
+      '<span class="glyph">' + f.glyph + '</span>' +
+      '<div class="kicker">' + f.en + '</div>' +
+      '<h3>' + f.name + '<span class="tag" style="margin-left:8px">' + g.length + ' 学科</span></h3>' +
+      '<p>' + f.desc + '</p>' +
+      '<p style="font-size:var(--fs-sm);color:var(--ink-3);margin:8px 0 0">核心问题：' + f.q + '</p>' +
+      '<div class="stat"><span>' + g.map(function(x){ return x.name; }).join(" / ") + '</span></div>' +
+      '</a>';
+  }).join("");
+
+  /* ---------- 02–10 各门类学科 ---------- */
+  var out = "", n = 2;
+  F.forEach(function(f){
+    var g = S.filter(function(s){ return s.faculty === f.id; });
+    if (!g.length) return;
+    var num = (n < 10 ? "0" : "") + n;
+    n++;
+    out += '<section class="sec" id="fac-' + f.id + '">' +
+      '<h2><span class="num">' + num + '</span>' + f.name +
+        '<span class="tag ' + f.tone + '" style="margin-left:10px">' + g.length + ' 学科</span></h2>' +
+      '<p class="sub">' + f.desc.replace(/。$/, "") + '。本门类的共同问题是：<b>' + f.q + '</b></p>' +
+      '<div class="grid g2" style="margin-top:18px">' +
+      g.map(function(s){
+        return '<a class="card accent-' + s.tone + ' subject-card" href="subject.html?id=' + s.id + '">' +
+          '<span class="glyph">' + s.glyph + '</span>' +
+          '<div class="kicker">' + s.id.toUpperCase() + (s.spoke ? ' · 有专卷' : '') + '</div>' +
+          '<h3>' + s.name + '</h3>' +
+          '<p>' + s.tagline + '</p>' +
+          '<div class="stat">' +
+            '<span>' + s.branches.length + ' 分支</span>' +
+            '<span>' + s.concepts.length + ' 概念</span>' +
+            '<span>' + s.open.length + ' 未解</span>' +
+            (CL[s.id] ? '<span>' + CL[s.id].length + ' 文献</span>' : '') +
+            '<span>' + depthBadge(s.id, false) + '</span>' +
+          '</div>' +
+        '</a>';
+      }).join("") + '</div></section>';
+  });
+  document.getElementById("facSections").innerHTML = out;
+
+  /* ---------- 11 横向对照表 ---------- */
+  document.getElementById("cmpTable").innerHTML = F.map(function(f){
+    var g = S.filter(function(s){ return s.faculty === f.id; });
+    return g.map(function(s, i){
+      var cl = CL[s.id] || [];
+      return '<tr>' +
+        (i === 0 ? '<td rowspan="' + g.length + '" class="mono" style="white-space:nowrap;background:var(--surface-sunk);font-size:var(--fs-xs)">' + f.name + '</td>' : '') +
+        '<td><b style="white-space:nowrap">' + s.name + '</b></td>' +
+        '<td style="font-size:var(--fs-sm)">' + s.tagline + '</td>' +
+        '<td class="mono">' + s.branches.length + '</td>' +
+        '<td class="mono">' + s.concepts.length + '</td>' +
+        '<td class="mono">' + s.open.length + '</td>' +
+        '<td class="mono">' + (cl.length ? '<a href="subject.html?id=' + s.id + '#s-classics">' + cl.length + '</a>' : '<span style="color:var(--ink-3)">—</span>') + '</td>' +
+        '<td style="white-space:nowrap">' + depthBadge(s.id, true) + '</td>' +
+      '</tr>';
+    }).join("");
+  }).join("");
+})();
+</script>
+</body>
+</html>

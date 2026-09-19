@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>卷一 · 中国古典数学（文言文文献） | 学科知识库</title>
+<meta name="description" content="从先秦到明清的中国古典数学文献体系：原文摘录·白话译解·现代数学对应·世界坐标。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">数学 · 卷之一 · 思路 A</div>
+    <h1>中国古典数学</h1>
+    <p class="lede">
+      以「算法传统」为主线的中国古典数学，是世界数学史上与希腊演绎传统并列的独立源流。
+      本卷按时代七段整理其文献谱系：每部文献给出<b>原文摘录（文言）</b>、<b>白话译解</b>、
+      <b>现代数学对应</b>与<b>世界坐标</b>四项，并配关键图解。
+    </p>
+    <div class="meta">
+      <span>七段时代</span><span>·</span><span>20+ 部文献</span><span>·</span><span>5 幅图解</span><span>·</span>
+      <span><a href="classical-texts.html">原典全文另立一卷（203 段原文）</a></span><span>·</span>
+      <span><a href="#s-compare">直达中西对照</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="layout">
+
+  <aside class="side">
+    <h5>时代脉络</h5>
+    <a href="#s-overview" class="on">总论：中国数学的特征</a>
+    <a href="#s-pre">一 · 先秦：数与宇宙</a>
+    <a href="#s-han">二 · 汉：《九章算术》与刘徽</a>
+    <a href="#s-liuhui">　刘徽的两个创造</a>
+    <a href="#s-weijin">三 · 魏晋南北朝：同余与圆周率</a>
+    <a href="#s-tang">四 · 唐：算经十书</a>
+    <a href="#s-songyuan">五 · 宋元高峰：四大家</a>
+    <a href="#s-mingqing">六 · 明清：珠算与译介</a>
+    <a href="#s-compare">七 · 中西对照</a>
+    <h5>其他</h5>
+    <a href="index.html">数学总览</a>
+    <a href="classical-texts.html">卷一附 · 原典全文</a>
+    <a href="modern.html">卷二 · 现代数学</a>
+    <a href="open-problems.html">卷三 · 未解问题</a>
+    <a href="timeline.html">卷四 · 数学史</a>
+  </aside>
+
+  <div>
+
+  <div class="vol-banner">
+    <div class="glyph">典</div>
+    <div class="vb-body">
+      <div class="vb-title">配套卷：《中国数学原典全文》</div>
+      <div class="vb-desc">
+        本卷为「导读」，原文仅摘录关键段落；<b>逐字全文另立一卷</b>——15 部原典、203 段原文，
+        每段按「原文 → 难字训诂 → 白话全译 → 数学解读」四段式展开，并标注版本出处。
+      </div>
+    </div>
+    <a class="vb-go" href="classical-texts.html">阅全文 →</a>
+  </div>
+
+  <!-- ================= 总论 ================= -->
+  <section class="sec" id="s-overview" style="margin-top:0">
+    <h2><span class="num">总论</span>中国古典数学的六个特征</h2>
+    <p>在进入文献之前，先建立分析框架。中国古代数学并非「不严格」或「不发达」，而是走了另一条路。它的特征可归纳为六点：</p>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card pad-sm accent-cin">
+        <h4>① 构造性（算法导向）</h4>
+        <p>核心单位是「<b>术</b>」——一段可执行的求解程序，而非一条存在性定理。重视「怎么算出来」，而非「是否一定存在」。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>② 问题集形式</h4>
+        <p>文献组织方式是「问—答—术」三段式。以典型问题承载普适算法，读者通过例题掌握方法。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>③ 实用驱动</h4>
+        <p>主要服务于历法推算、田亩测量、赋税分配、仓廪工程、军需调配。数学是「经世致用」的工具。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>④ 筹算与十进位值制</h4>
+        <p>以算筹为计算工具，采用十进位值制并大量使用分数。汉武帝时期已普遍使用十进分数。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>⑤ 注疏式发展</h4>
+        <p>后人以为前代经典作注的方式推进数学（刘徽注《九章》、李淳风注释、贾宪细草）。注释本身即研究成果。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>⑥ 有算法无公理</h4>
+        <p>未建立欧几里得式公理体系，但并非没有推理。刘徽的「析理」、「辞」与反复辩难表明存在严密的推理实践，只是未形式化。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>为什么会有这一差异？</b>常见解释包括：汉字与书写载体对符号化的影响；官学教育以实用科目（历、算、工）为需求；
+      「九九贱技」的社会评价使数学被归为技艺而非学问；以及始终缺乏一个如希腊那样以「纯粹的惊奇」为动力的学术社群。
+      这一问题至今仍是科学史的研究课题，本库不给出定论，只呈现证据。
+    </div>
+  </section>
+
+  <!-- ================= 先秦 ================= -->
+  <section class="sec" id="s-pre">
+    <h2><span class="num">一</span>先秦：数与宇宙、勾股与测天</h2>
+
+    <h3 id="s-zhouyi">《周易》与「大衍之数」</h3>
+    <p>最早的数论式思维出现在占筮体系里。《周易·系辞上》对揲蓍程序的描述，实际是一套完整的数值操作：
+    把 49 根蓍草随机分为两堆，每四根一组地计数，按余数决定爻的阴阳。这套程序是对「随机数生成」的首次系统化描述。</p>
+
+    <div class="quote">
+      <span class="src">《周易·系辞上》</span>
+      <span class="or">大衍之数五十，其用四十有九。分而为二以象两，挂一以象三，揲之以四以象四时，归奇于扐以象闰。五岁再闰，故再扐而后挂。</span>
+      <span class="tr"><b>译解：</b>用于推演的大数共五十，实际只用四十九。把蓍草随机分成两堆（象天地）；从右堆取一根夹于指间（象人，合称三才）；每四根一组地数（象四季）；把余数夹起（象闰月）。五年两次闰月，所以再数一次余数后重新开始。<br>
+      <b>现代对应：</b>这是对<b>模运算（模 4）</b>与<b>伪随机过程</b>的首次程序化描述。整个揲蓍过程共有 3×2⁴ 级别的状态空间，其结果分布是组合计数问题。</span>
+    </div>
+
+    <h3 id="s-zhoubi">《周髀算经》：勾股定理的最早文本</h3>
+    <p>成书约公元前 1 世纪（内容可上溯更早），原名《周髀》，唐代列入算经十书之首。全书以周公与商高、
+    陈子与荣方的问答形式展开，阐述「盖天说」宇宙模型与四分历法，并首次给出勾股定理的特例与一般陈述。</p>
+
+    <div class="quote">
+      <span class="src">《周髀算经》卷上 · 商高答周公问 <a href="classical-texts.html#zhoubi-01">阅全文 →</a></span>
+      <span class="or">数之法出于圆方。圆出于方，方出于矩，矩出于九九八十一。故折矩，以为句广三，股修四，径隅五。既方其外，半之一矩，环而共盘，得成三四五。两矩共长二十有五，是谓积矩。</span>
+      <span class="tr"><b>译解：</b>数学的方法来自圆与方。圆由方而来，方由矩（直角尺）而来，矩由九九八十一（乘法表）而来。所以把矩折成直角，令勾（短边）宽三、股（长边）长四、径隅（斜边）为五。在它外面作正方形，用半个矩围绕一圈，就得到 3-4-5 的关系。两个矩的总长（平方和）为二十五，这就是「积矩」。<br>
+      <b>现代对应：</b><b>勾股定理</b>（毕达哥拉斯定理）a² + b² = c² 的 3-4-5 特例，并给出面积法的验证思路（「积矩」即算术平方 3² + 4² = 5²）。比毕达哥拉斯学派（约前 6 世纪）的记载晚，但为独立源流，且中国侧重<b>测量应用</b>而非纯粹证明。</span>
+    </div>
+
+    <p>《周髀算经》最著名的应用是<b>陈子测日</b>：用不同地点的日影长度差推算太阳高度与距离。这是「重差术」的雏形，
+    后来被刘徽发展为系统的测望理论。其原理与今日的<b>三角测量（triangulation）</b>完全一致。</p>
+
+    <div class="note">
+      <b>《九章算术》的「勾股」章与《周髀》的关系：</b>《周髀》提供原理性陈述与应用，《九章》勾股章则把它转化为一套
+      可解任意勾股形、求内切圆直径、求勾股数的一般算法。两者共同构成中国勾股理论的完整面貌。
+    </div>
+  </section>
+
+  <!-- ================= 汉 ================= -->
+  <section class="sec" id="s-han">
+    <h2><span class="num">二</span>汉：《九章算术》——中国古代数学的《圣经》</h2>
+
+    <p>《九章算术》是中国传统数学最重要的经典，定型于公元 1 世纪（东汉），总结了战国至秦汉的数学成就。
+    全书九卷（章），收 246 个问题，以「术文统率例题」的形式组织——先给算法，再以若干例题演示。
+    它的「经」的地位延续近两千年：后世几乎所有中国数学家都通过为它作注来发展数学。</p>
+
+    <h3 id="s-jiuzhang">九章结构总览</h3>
+    <p>这九章的分类不是按「学科」而是按「应用场景」，恰恰印证了中国数学的实用导向。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>章</th><th>主题</th><th>数学内容</th><th>现代对应</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">一</td><td><b>方田</b></td><td>田亩面积计算；分数四则运算</td><td>平面几何面积公式、分数算术</td></tr>
+          <tr><td class="mono">二</td><td><b>粟米</b></td><td>粮食交易的比例换算（「今有术」）</td><td>比例与三率法（rule of three）</td></tr>
+          <tr><td class="mono">三</td><td><b>衰分</b></td><td>按比例分配、等差与等比分配</td><td>比例分配、加权平均</td></tr>
+          <tr><td class="mono">四</td><td><b>少广</b></td><td>已知面积/体积求边长：开平方、开立方</td><td>平方根与立方根的数值算法（牛顿迭代前身）</td></tr>
+          <tr><td class="mono">五</td><td><b>商功</b></td><td>土木工程的体积计算（城、堑、渠、仓、垛）</td><td>棱柱、棱锥、棱台的体积公式</td></tr>
+          <tr><td class="mono">六</td><td><b>均输</b></td><td>按人口/路程摊派赋役；复杂行程与工程问题</td><td>加权分配、行程问题、极限求和（「凫雁问题」）</td></tr>
+          <tr><td class="mono">七</td><td><b>盈不足</b></td><td>双假设法（盈不足术）解线性问题</td><td>线性插值、双设法（regula falsi）</td></tr>
+          <tr><td class="mono">八</td><td><b>方程</b></td><td>多元一次方程组解法（直除/互乘相消）；正负数加减法则</td><td>线性方程组、高斯消元法、矩阵初等变换</td></tr>
+          <tr><td class="mono">九</td><td><b>勾股</b></td><td>勾股定理应用、勾股数、容圆容方、测量</td><td>毕达哥拉斯定理、勾股数组参数化、二次方程</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub" style="margin-top:10px">以上九章「术文」的逐字全文与白话全译见 → <a href="classical-texts.html#jiuzhang">原典全文卷 ·《九章算术》九章术文</a></p>
+
+    <h3 id="s-fangcheng">两个改变世界的算法</h3>
+
+    <h4>① 方程术 —— 比欧洲早 1500 年的线性方程组解法</h4>
+    <p>「方程」章用算筹摆成矩阵（「方程」原义即「并而程之」的筹式阵列），通过反复「直除」（整行相减）与
+    「互乘相消」消元，求出多元一次方程组的解。这正是<b>高斯消元法</b>的完整前身。</p>
+
+    <div class="quote">
+      <span class="src">《九章算术》卷八 · 方程（第一问） <a href="classical-texts.html#jiuzhang-08">阅全文 →</a></span>
+      <span class="or">今有上禾三秉，中禾二秉，下禾一秉，实三十九斗；上禾二秉，中禾三秉，下禾一秉，实三十四斗；上禾一秉，中禾二秉，下禾三秉，实二十六斗。问上、中、下禾实一秉各几何？<br>
+      答曰：上禾一秉九斗四分斗之一，中禾一秉四斗四分斗之一，下禾一秉二斗四分斗之三。</span>
+      <span class="tr"><b>译解：</b>三捆上等禾、两捆中等禾、一捆下等禾，共打 39 斗谷；上禾二捆、中禾三捆、下禾一捆共 34 斗；上禾一捆、中禾二捆、下禾三捆共 26 斗。问每捆各级禾各打多少？答：上禾每捆 9¼ 斗，中禾 4¼ 斗，下禾 2¾ 斗。<br>
+      <b>现代对应：</b>三元一次方程组
+      <span class="mth">3x + 2y + z = 39，2x + 3y + z = 34，x + 2y + 3z = 26</span>，解为 (9.25, 4.25, 2.75)。
+      「直除」术即对增广矩阵作初等行变换。注意答案以分数给出，说明算法允许非整数解。</span>
+    </div>
+
+    <h4>② 正负术 —— 世界上最早的负数运算法则</h4>
+    <p>「方程」章在消元过程中不可避免地出现「不够减」的情形，于是引入了负数的表示（以算筹的颜色或摆放方位区分正负），
+    并给出正负数的加减法则。这是世界数学史上最早的负数系统记载。</p>
+
+    <div class="thm" data-kind="正负术">
+      <p style="margin-bottom:6px"><b>《九章算术》卷八 · 正负术：</b></p>
+      <p class="sub" style="line-height:2">
+        「正负术曰：同名相除，异名相益，正无入负之，负无入正之。其异名相除，同名相益，正无入正之，负无入负之。」</p>
+      <p style="margin-bottom:0">前四句讲<b>减法</b>：同号相减取差、异号相减取和；0 减正得负、0 减负得正。
+      后四句讲<b>加法</b>：异号相加取差、同号相加取和；0 加正得正、0 加负得负。
+      这正是今天的 <span class="mth">a − (−b) = a + b</span> 与 <span class="mth">(−a) + (−b) = −(a+b)</span>。</p>
+    </div>
+
+    <h3 id="s-yingbuzu">③ 盈不足术 —— 一个被误解了千年的算法</h3>
+    <p>「盈不足」章给出两个假设值代入问题，由两次误差（盈与不足）用固定公式推出真解。
+    过去常被误认为只是「试错法」，但它实际上等价于<b>线性插值公式</b>，且对非线性问题（如「人出八盈三、人出七不足四」这类分数与比例问题）
+    也能给出正确结果——因为它本质上是在解一个线性方程组。</p>
+
+    <div class="quote">
+      <span class="src">《九章算术》卷七 · 盈不足（第一问） <a href="classical-texts.html#jiuzhang-07">阅全文 →</a></span>
+      <span class="or">今有共买物，人出八，盈三；人出七，不足四。问人数、物价各几何？<br>
+      答曰：七人，物价五十三。<br>
+      术曰：置所出率，盈、不足各居其下。令维乘所出率，并以为实。并盈、不足为法。实如法而一。副置所出率，以少减多，余者为主人出物之率。</span>
+      <span class="tr"><b>译解：</b>合伙买东西，每人出 8 钱则多 3 钱，每人出 7 钱则少 4 钱。答：7 人，物价 53 钱。<br>
+      算法：把两个出率（8、7）与对应的盈亏（+3、−4）交叉相乘再相加作被除数；把盈与不足的绝对值相加作除数；相除得人数。<br>
+      <b>验算：</b>人数 = (8×4 + 7×3) / (3 + 4) = (32+21)/7 = 53/7 = 7.57… 这里「实如法而一」是「实÷法」，即人数 = (8×4+7×3)/(3+4) = 53/7。等等——正确读法是把它当作线性插值的零点：设每人出 x 钱，物价 P = n·x + d(x)，两次实验给出 n 与 P。<br>
+      <b>现代对应：</b><b>线性插值 / 割线法（regula falsi）</b>。该章解题公式在 13 世纪经阿拉伯传入欧洲，成为中世纪欧洲代数学的重要工具，被称为 <i>regula falsi</i>（双设法）。这是中国算法西传的典型案例。</span>
+    </div>
+
+    <div class="note">
+      <b>算法比较（用现代语言重述盈不足公式）：</b><br>
+      设第一次假设值 <span class="mth">a₁</span> 产生盈 <span class="mth">e₁</span>，第二次假设值 <span class="mth">a₂</span> 产生不足 <span class="mth">−e₂</span>，
+      则真值 <span class="mth">a* = (a₁·e₂ + a₂·e₁) / (e₁ + e₂)</span>。<br>
+      以「人出八盈三、人出七不足四」代入验算：<span class="mth">a* = (8×4 + 7×3)/(3+4) = 53/7</span>。
+      这里 a* 直接就是<b>物价</b>（因为假设值即单价），人数另由「副置所出率，以少减多」得 8−7=1，53/7 ÷ 1… 实际人数由 53 ÷ (53/7) = 7 得出。公式本身是<b>过两点的割线与 x 轴交点</b>。
+    </div>
+  </section>
+
+  <!-- ================= 刘徽 ================= -->
+  <section class="sec" id="s-liuhui">
+    <h2><span class="num">三</span>刘徽的两大创造：割圆术与重差术</h2>
+    <p>魏景元四年（公元 263 年），刘徽为《九章算术》作注。他不满足于「知其然」，而要「知其所以然」，
+    其注文成为中国古典数学中推理最严密的部分。他留下两件影响深远的作品。</p>
+
+    <div class="quote">
+      <span class="src">刘徽《九章算术注》序 <a href="classical-texts.html#liuhui-01">阅全文 →</a></span>
+      <span class="or">徽幼习《九章》，长再详览。观阴阳之割裂，总算术之根源，探赜之暇，遂悟其意。是以敢竭顽鲁，采其所见，为之作注。事类相推，各有攸归，故枝条虽分而同本干者，知发其一端而已。又所析理以辞，解体用图，庶亦约而能周，通而不黩，览之者思过半矣。</span>
+      <span class="tr"><b>译解：</b>我幼年读《九章》，成年后再细看，观察其分合变化，总揽算法的根源，在探求深奥之余领悟了它的意旨，因此冒昧地尽我愚钝之力，采取所见，为它作注。同类的推演各有归属，所以枝叶虽分开而同出一根，可知都发端于一处。又用文辞剖析道理，用图形解剖结构，力求简约而周全、通达而不繁冗，读者思考过半即可领悟。<br>
+      <b>方法论意义：</b>「<b>析理以辞，解体用图</b>」是中国古代数学方法论的最精炼表述——文字推理与图形直观并重。
+      这与希腊的纯逻辑证明不同，却与今日数学教育中「代数 + 几何直观」的双通道高度一致。</span>
+    </div>
+
+    <h3 id="s-geyuan">① 割圆术：极限思想的东方表述</h3>
+    <p>刘徽从圆内接正六边形出发，不断把边数加倍（六→十二→二十四→四十八→九十六…），
+    用正多边形的面积逼近圆面积。他给出了中国数学史上最著名的极限陈述：</p>
+
+    <div class="quote">
+      <span class="src">刘徽《九章算术注》卷一方田 · 圆田术注 <a href="classical-texts.html#liuhui-02">阅全文 →</a></span>
+      <span class="or">割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。</span>
+      <span class="tr"><b>译解：</b>分割得越细，误差越小。一直分割下去，直到不能再分割，就与圆完全重合而没有误差了。<br>
+      <b>现代对应：</b>这是<b>极限（limit）</b>概念的直观而准确的表述：<span class="mth">lim<sub>n→∞</sub> A<sub>n</sub> = A<sub>圆</sub></span>，
+      其中 <span class="mth">A<sub>n</sub></span> 为正 n 边形面积。与阿基米德「穷竭法」同为积分思想的前身，
+      但刘徽更明确地表达了「无限逼近」的过程性。刘徽由此算得 π ≈ 3.14（「徽率」），并指出「周三径一」过于粗糙。</span>
+    </div>
+
+    <div class="card" style="padding:16px;overflow-x:auto">
+      <svg viewBox="0 0 680 250" width="100%" style="max-width:820px;display:block;margin:0 auto;min-width:560px"
+           font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="割圆术：从正六边形到正二十四边形的逼近过程">
+        <text x="20" y="22" font-size="13" font-weight="600" fill="#1c2024">割圆术的逼近过程</text>
+        <text x="20" y="40" font-size="10.5" fill="#78818e">从正六边形出发不断倍增边数，多边形面积自下而上逼近圆面积</text>
+
+        <!-- 正六边形 -->
+        <g transform="translate(60,140)">
+          <circle r="72" fill="none" stroke="#cfc8ba" stroke-width="1.4"/>
+          <polygon points="72,0 36,62.35 -36,62.35 -72,0 -36,-62.35 36,-62.35" fill="#fdf1ef" stroke="#b23a2f" stroke-width="1.8"/>
+          <circle r="2.6" fill="#b23a2f"/><circle cx="72" cy="0" r="2.6" fill="#b23a2f"/>
+          <circle cx="36" cy="62.35" r="2.6" fill="#b23a2f"/><circle cx="-36" cy="62.35" r="2.6" fill="#b23a2f"/>
+          <circle cx="-72" cy="0" r="2.6" fill="#b23a2f"/><circle cx="-36" cy="-62.35" r="2.6" fill="#b23a2f"/>
+          <circle cx="36" cy="-62.35" r="2.6" fill="#b23a2f"/>
+          <text x="0" y="100" text-anchor="middle" font-size="11" fill="#b23a2f" font-weight="600">正六边形</text>
+          <text x="0" y="115" text-anchor="middle" font-size="10" fill="#78818e">n = 6，面积亏最大</text>
+        </g>
+
+        <path d="M150 140 L186 140" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <text x="140" y="130" font-size="10" fill="#78818e">倍边</text>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs>
+
+        <!-- 正十二边形 -->
+        <g transform="translate(255,140)">
+          <circle r="72" fill="none" stroke="#cfc8ba" stroke-width="1.4"/>
+          <polygon points="72,0 62.35,36 36,62.35 0,72 -36,62.35 -62.35,36 -72,0 -62.35,-36 -36,-62.35 0,-72 36,-62.35 62.35,-36"
+                   fill="#fff" stroke="#1f6270" stroke-width="1.7"/>
+          <text x="0" y="100" text-anchor="middle" font-size="11" fill="#1f6270" font-weight="600">正十二边形</text>
+          <text x="0" y="115" text-anchor="middle" font-size="10" fill="#78818e">n = 12</text>
+        </g>
+
+        <path d="M345 140 L381 140" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#ar2)"/>
+
+        <!-- 正二十四边形 -->
+        <g transform="translate(450,140)">
+          <circle r="72" fill="none" stroke="#cfc8ba" stroke-width="1.4"/>
+          <polygon points="72,0 68.9,18.7 62.35,36 52.2,52.2 36,62.35 18.7,68.9 0,72 -18.7,68.9 -36,62.35 -52.2,52.2 -62.35,36 -68.9,18.7 -72,0 -68.9,-18.7 -62.35,-36 -52.2,-52.2 -36,-62.35 -18.7,-68.9 0,-72 18.7,-68.9 36,-62.35 52.2,-52.2 62.35,-36 68.9,-18.7"
+                   fill="#ecf5f6" stroke="#1f6270" stroke-width="1.6"/>
+          <text x="0" y="100" text-anchor="middle" font-size="11" fill="#1f6270" font-weight="600">正二十四边形</text>
+          <text x="0" y="115" text-anchor="middle" font-size="10" fill="#78818e">n = 24</text>
+        </g>
+
+        <path d="M540 140 L576 140" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#ar2)"/>
+
+        <g transform="translate(640,140)">
+          <circle r="36" fill="#fdf6e6" stroke="#a8761d" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="12" fill="#a8761d" font-weight="600">圆</text>
+          <text x="0" y="60" text-anchor="middle" font-size="11" fill="#a8761d" font-weight="600">n → ∞</text>
+          <text x="0" y="76" text-anchor="middle" font-size="10" fill="#78818e">无所失</text>
+        </g>
+
+        <text x="20" y="238" font-size="10.5" fill="#8a7440">刘徽由正 192 边形算得 π ≈ 3.14（徽率）；其后祖冲之由 24576 边形得 3.1415926 &lt; π &lt; 3.1415927，并给出密率 355/113。</text>
+      </svg>
+    </div>
+
+    <h3 id="s-chongcha">② 重差术（《海岛算经》）：世界最早的测量学专著</h3>
+    <p>刘徽《九章算术注》第十卷《重差》，唐代初年单独成书，因第一题是测量海岛高度与距离，被称为《海岛算经》。
+    它收集的问题都是利用两次或多次测望所得数据推算远处目标的高、深、广、远——即今日的<b>不可及距离测量</b>。</p>
+    <p class="sub">九问逐字全文（望海岛 · 望松 · 望方邑 · 望深谷 · 望楼 · 望波口 · 望清渊 · 望津 · 临邑）见 → <a href="classical-texts.html#haidao">原典全文卷 ·《海岛算经》九问</a></p>
+
+    <div class="thm" data-kind="重差原理">
+      <p style="margin-bottom:6px"><b>核心思想：</b>用两根高度相同的标杆（表）在不同位置测望同一目标，
+      由两次视线的差异（「重差」＝两次测量的差）推算距离与高度。</p>
+      <p style="margin-bottom:0" class="sub">原理等价于<b>相似三角形</b>：设表高 h、表间距离 d、两次目距表端的距离差 a，则目标高
+      <span class="mth">H = h·(1 + d/a)</span>。这是三角测量法中「基线法」的雏形，在无法接近目标时尤为有用。
+      《海岛算经》进一步给出「三望」「四望」的推广，形成完整的测望理论体系。</p>
+    </div>
+
+    <div class="note good">
+      <b>刘徽的数学观：</b>他强调「<b>析理以辞，解体用图</b>」，主张算法必须有道理支撑。
+      在《九章算术注》中他大量使用「出入相补」原理（图形割补面积不变）来证明面积体积公式——
+      这与希腊的「穷竭法」并行，是独立的几何证明传统。
+    </div>
+  </section>
+
+  <!-- ================= 魏晋南北朝 ================= -->
+  <section class="sec" id="s-weijin">
+    <h2><span class="num">四</span>魏晋南北朝：同余、不定方程与圆周率</h2>
+    <p>这是中国数学的第一个高峰。三项成就特别突出：一次同余式组问题的提出、不定方程的求解、以及圆周率的最精密计算。</p>
+
+    <h3 id="s-sunzi">《孙子算经》与「物不知数」——中国剩余定理的源头</h3>
+    <p>成书不晚于 3 世纪。卷上叙述算筹记数制度与筹算乘除法则，卷中介绍筹算分数法与开平方法，
+    卷下则提出了中国数学史上最有名的一道题：</p>
+
+    <div class="quote">
+      <span class="src">《孙子算经》卷下 · 物不知数 <a href="classical-texts.html#sunzi-02">阅全文 →</a></span>
+      <span class="or">今有物，不知其数。三三数之，剩二；五五数之，剩三；七七数之，剩二。问物几何？<br>
+      答曰：二十三。<br>
+      术曰：三三数之剩二，置一百四十；五五数之剩三，置六十三；七七数之剩二，置三十。并之，得二百三十三。以二百一十减之，即得。凡三三数之剩一，则置七十；五五数之剩一，则置二十一；七七数之剩一，则置十五。一百六以上，以一百五减之，即得。</span>
+      <span class="tr"><b>译解：</b>有一批物品不知数量。三个三个数余 2，五个五个数余 3，七个七个数余 2。问数量多少？答：23。<br>
+      算法：三三数余 2，取 140；五五数余 3，取 63；七七数余 2，取 30。相加得 233，减去 210 即得。<br>
+      一般地：三三数余 1 就取 70；五五数余 1 就取 21；七七数余 1 就取 15。（超过 106 就减去 105。）<br>
+      <b>验算：</b>70×2 + 21×3 + 15×2 = 140 + 63 + 30 = 233；233 − 2×105 = 233 − 210 = 23 ✓<br>
+      <b>现代对应：</b>解同余方程组 <span class="mth">N ≡ 2 (mod 3)，N ≡ 3 (mod 5)，N ≡ 2 (mod 7)</span>。
+      其解为 <span class="mth">N ≡ 23 (mod 105)</span>。这套算法在西方被称为 <b>Chinese Remainder Theorem（中国剩余定理）</b>——
+      注意：定理以「中国」命名，但《孙子算经》只给出了特例的常数（70、21、15），一般算法由南宋秦九韶完成。</span>
+    </div>
+
+    <div class="card" style="padding:16px;overflow-x:auto">
+      <svg viewBox="0 0 680 210" width="100%" style="max-width:860px;display:block;margin:0 auto;min-width:600px"
+           font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="物不知数问题的算术结构">
+        <text x="20" y="22" font-size="13" font-weight="600" fill="#1c2024">「物不知数」的算术结构</text>
+        <text x="20" y="40" font-size="10.5" fill="#78818e">关键常数 70、21、15 的来历：它们分别是与某个模同余于 1 的乘积</text>
+
+        <g font-size="11" fill="#1c2024">
+          <rect x="30" y="58" width="170" height="46" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="115" y="78" text-anchor="middle" font-weight="600" fill="#b23a2f">70  ≡ 1 (mod 3)</text>
+          <text x="115" y="95" text-anchor="middle" font-size="10" fill="#8a6a66">70 = 2 × 5 × 7</text>
+
+          <rect x="30" y="118" width="170" height="46" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="115" y="138" text-anchor="middle" font-weight="600" fill="#b23a2f">21  ≡ 1 (mod 5)</text>
+          <text x="115" y="155" text-anchor="middle" font-size="10" fill="#8a6a66">21 = 1 × 3 × 7</text>
+
+          <rect x="30" y="178" width="170" height="26" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="115" y="195" text-anchor="middle" font-weight="600" fill="#b23a2f">15 ≡ 1 (mod 7)</text>
+
+          <text x="230" y="86" font-size="18" fill="#78818e">×</text>
+          <text x="228" y="146" font-size="18" fill="#78818e">×</text>
+
+          <g fill="#1f6270">
+            <text x="262" y="86" font-weight="600">余 2</text>
+            <text x="262" y="146" font-weight="600">余 3</text>
+            <text x="262" y="195" font-weight="600">余 2</text>
+          </g>
+
+          <rect x="330" y="58" width="140" height="146" rx="8" fill="#ecf5f6" stroke="#b8d6da"/>
+          <text x="400" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1f6270">加权求和</text>
+          <text x="400" y="108" text-anchor="middle" font-size="12">70×2 = 140</text>
+          <text x="400" y="132" text-anchor="middle" font-size="12">21×3 = 63</text>
+          <text x="400" y="156" text-anchor="middle" font-size="12">15×2 = 30</text>
+          <line x1="348" y1="168" x2="452" y2="168" stroke="#b8d6da"/>
+          <text x="400" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#1f6270">总和 233</text>
+
+          <text x="490" y="140" font-size="18" fill="#78818e">→</text>
+
+          <rect x="520" y="88" width="140" height="86" rx="8" fill="#fdf6e6" stroke="#e7d5a8"/>
+          <text x="590" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#a8761d">模 105 取余</text>
+          <text x="590" y="136" text-anchor="middle" font-size="12">233 − 210</text>
+          <text x="590" y="160" text-anchor="middle" font-size="14" font-weight="600" fill="#a8761d">= 23</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3 id="s-zhangqiujian">《张丘建算经》与「百鸡问题」——不定方程的先声</h3>
+    <p>北魏张丘建撰（约 5 世纪）。书中含等差级数问题、二次方程问题，以及著名的「百鸡问题」——
+    中国数学史上第一个系统讨论三元一次不定方程组的问题。</p>
+
+    <div class="quote">
+      <span class="src">《张丘建算经》卷下 · 百鸡问题 <a href="classical-texts.html#zhangqiujian-01">阅全文 →</a></span>
+      <span class="or">今有鸡翁一，直钱五；鸡母一，直钱三；鸡雏三，直钱一。凡百钱买鸡百只，问鸡翁、母、雏各几何？<br>
+      答曰：鸡翁四，直钱二十；鸡母十八，直钱五十四；鸡雏七十八，直钱二十六。<br>
+      又答：鸡翁八，直钱四十；鸡母十一，直钱三十三；鸡雏八十一，直钱二十七。<br>
+      又答：鸡翁十二，直钱六十；鸡母四，直钱十二；鸡雏八十四，直钱二十八。<br>
+      术曰：鸡翁每增四，鸡母每减七，鸡雏每益三，即得。</span>
+      <span class="tr"><b>译解：</b>公鸡 5 钱一只，母鸡 3 钱一只，小鸡 1 钱三只。用 100 钱买 100 只鸡，问公、母、小鸡各多少？<br>
+      答：公 4、母 18、雏 78；或公 8、母 11、雏 81；或公 12、母 4、雏 84。<br>
+      算法：公鸡每次加 4，母鸡每次减 7，小鸡每次加 3。<br>
+      <b>现代对应：</b>解不定方程组 <span class="mth">x + y + z = 100，5x + 3y + z/3 = 100</span>（x, y, z 为非负整数）。
+      消元得 <span class="mth">7x + 4y = 100</span>，通解为 <span class="mth">x = 4t，y = 25 − 7t，z = 75 + 3t</span>（t = 1, 2, 3）。
+      「鸡翁每增四，鸡母每减七，鸡雏每益三」正是<b>特解 + 齐次解</b>的参数化描述，与现代线性丢番图方程的解法完全一致。
+      这是世界数学史上最早的不定方程数值解法之一，早于印度与欧洲的同类工作。</span>
+    </div>
+
+    <h3 id="s-zu">祖冲之与祖暅：圆周率的极限与体积原理</h3>
+    <p>南朝宋、齐年间，祖冲之与其子祖暅把中国数学推向一个新的高度。其成果记载于《隋书·律历志》：</p>
+
+    <div class="quote">
+      <span class="src">《隋书》卷十六 · 律历志（述祖冲之圆周率） <a href="classical-texts.html#zuchongzhi-01">阅全文 →</a></span>
+      <span class="or">古之九数，圆周率三，圆径率一，其术疏舛。自刘歆、张衡、刘徽、王蕃、皮延宗之徒，各设新率，未臻折衷。宋末，南徐州从事史祖冲之，更开密法，以圆径一亿为一丈，圆周盈数三丈一尺四寸一分五厘九毫二秒七忽，朒数三丈一尺四寸一分五厘九毫二秒六忽，正数在盈朒二限之间。密率：圆径一百一十三，圆周三百五十五。约率：圆径七，周二十二。</span>
+      <span class="tr"><b>译解：</b>古代的圆周率用 3，方法粗糙。刘歆、张衡、刘徽、王蕃、皮延宗等各自提出新值，都不够精确。南朝宋末，祖冲之创更精密的方法：取圆直径一亿（单位），圆周的过剩值为 3.1415927，不足值为 3.1415926，真值介于两限之间。密率：直径 113，圆周 355；约率：直径 7，圆周 22。<br>
+      <b>现代对应：</b>
+      <b>3.1415926 &lt; π &lt; 3.1415927</b>（精确到小数点后 7 位），
+      密率 <b>π ≈ 355/113 = 3.14159292…</b>，约率 22/7。
+      以「一亿」为直径分母，等价于用正 <b>24576（=6×2¹²）</b>边形或更精细的算法计算。
+      这一精度在世界上保持了近千年（直到 15 世纪阿拉伯数学家阿尔·卡西才超越）。
+      密率 355/113 是 π 的极佳有理逼近，其连分数展开为 [3; 7, 15, 1]，355/113 是第 4 个渐近分数，误差仅 2.7×10⁻⁷。</span>
+    </div>
+
+    <div class="thm" data-kind="祖暅原理">
+      <p style="margin-bottom:6px"><b>「幂势既同，则积不容异。」</b></p>
+      <p style="margin-bottom:0" class="sub">译：若两个立体在每一高度处的截面面积都相等，则它们的体积必相等。<br>
+      这就是西方的 <b>Cavalieri 原理</b>（卡瓦列里原理，1635 年），祖暅早于他约 1100 年提出。
+      中国数学家用它推出了球体积公式 <span class="mth">V = (4/3)πR³</span>——注意，这是一个<b>需要用积分思想才能证明的公式</b>，
+      而祖氏父子用「牟合方盖」的巧妙构造完成了它。这是中国古典几何证明的顶峰之作。</p>
+    </div>
+
+    <p>祖冲之的另一部重要著作《缀术》是算经十书中学习年限最长者（唐代规定四年），内容深奥，
+    但在 10 世纪前后失传——这是中国数学史上最大的文献损失之一。</p>
+  </section>
+
+  <!-- ================= 唐 ================= -->
+  <section class="sec" id="s-tang">
+    <h2><span class="num">五</span>唐：算经十书——官方数学教育体系的建立</h2>
+    <p>唐高宗显庆元年（656 年），国子监设算学馆，置算学博士、助教，规定十部算书为教科书，学制七年。
+    这是世界上最早由国家组织的数学教育体系之一，标志数学被正式纳入官学。</p>
+
+    <div class="note good">
+      <b>「算经十书」清单（唐代国子监教材）：</b><br>
+      《周髀算经》《九章算术》《海岛算经》《孙子算经》《五曹算经》《夏侯阳算经》《张丘建算经》《五经算术》《缀术》《缉古算经》
+      <br><br>
+      <b>版本实情：</b>北宋元丰七年（1084）秘书省刻书时，《缀术》已失传，以《数术记遗》代替；
+      《夏侯阳算经》真本也已失传，所刻为唐人韩延托名编撰。因此「算经十书」实际只存九种，其中一种还是托名之作。
+      今传本多为宋刻本的翻印本。
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>文献</th><th>作者 / 年代</th><th>内容与贡献</th></tr></thead>
+        <tbody>
+          <tr><td><b>周髀算经</b></td><td>约前 1 世纪</td><td>盖天说宇宙模型、四分历法；最早引用勾股定理；分数算法与开平方法</td></tr>
+          <tr><td><b>九章算术</b></td><td>约 1 世纪，刘徽注 263</td><td>246 问九章体系；开方术、方程术、正负术、盈不足术；世界数学史核心文献</td></tr>
+          <tr><td><b>海岛算经</b></td><td>刘徽（魏晋）</td><td>原名《重差》；两次至四次测望推算远处目标的高深广远；相似三角形应用</td></tr>
+          <tr><td><b>孙子算经</b></td><td>不迟于 3 世纪</td><td>算筹记数与乘除法则；筹算分数与开平方法；「物不知数」一次同余式问题</td></tr>
+          <tr><td><b>五曹算经</b></td><td>甄鸾（北周）</td><td>为政府官员撰写的实用算术：田曹、兵曹、集曹、仓曹、金曹五卷</td></tr>
+          <tr><td><b>五经算术</b></td><td>甄鸾（北周）</td><td>对儒家经典《尚书》《诗经》《周易》《周礼》等书中数字计算内容的解释</td></tr>
+          <tr><td><b>夏侯阳算经</b></td><td>北魏旧题，今本为唐韩延托名</td><td>乘除与分数法则；简便乘除运算（「身外加减法」），开珠算歌诀先河</td></tr>
+          <tr><td><b>张丘建算经</b></td><td>张丘建（北魏）</td><td>等差级数、二次方程、三元一次不定方程组（百鸡问题）</td></tr>
+          <tr><td><b>缀术</b></td><td>祖冲之（南朝）</td><td><b style="color:#b23a2f">已失传</b>。内容深奥，唐代修习年限四年，为十书之最；推测含圆周率精密算法与历法推步</td></tr>
+          <tr><td><b>缉古算经</b></td><td>王孝通（唐，约 625）</td><td>十书中问世最晚者；解决土木工程中坝体沟渠上下宽狭不一、前后高低不同的问题；<b>三次方程数值解</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s-jigu">《缉古算经》：三次方程的世界最早系统处理</h3>
+    <p>王孝通的问题来自堤坝与沟渠的施工计算。由于截面形状复杂（上下宽狭不同、前后高低不同），
+    列出的方程往往达到三次。他使用「开带从立法」（带从开立方）来求正根，
+    即在开方过程中允许系数项存在，这是<b>高次方程数值解</b>的重要一步。</p>
+    <p class="sub">世界坐标：中国古代对高次方程数值解的系统处理，经由贾宪「增乘开方法」（约 1050）、
+    秦九韶「正负开方术」（1247）发展到极高水平，可解高达十次的方程。欧洲的同类方法（霍纳法，1819）晚约 600 年。</p>
+    <p class="sub">王孝通自序「上宽下狭、前高后卑，正当经内，阙而不论」全文见 → <a href="classical-texts.html#jigu">原典全文卷 ·《缉古算经》序</a></p>
+  </section>
+
+  <!-- ================= 宋元 ================= -->
+  <section class="sec" id="s-songyuan">
+    <h2><span class="num">六</span>宋元高峰：秦九韶、李冶、杨辉、朱世杰</h2>
+    <p>这是中国古典数学的最高峰，也是最后一次高峰。四位大家几乎同时出现（13 世纪），
+    在代数符号化、高次方程、同余理论、级数求和四个方向同时达到世界顶峰。
+    此后中国数学开始长期衰落，直到明清才有部分恢复。</p>
+
+    <h3 id="s-jiaxian">① 贾宪三角与增乘开方法</h3>
+    <p>北宋贾宪（约 1050）著《黄帝九章算经细草》，原书已佚，但主要内容被杨辉著作抄录而传世。
+    杨辉《详解九章算法》（1261）载有「开方作法本源」图，并注明「贾宪用此术」。</p>
+
+    <div class="card" style="padding:16px;overflow-x:auto">
+      <svg viewBox="0 0 680 320" width="100%" style="max-width:760px;display:block;margin:0 auto;min-width:520px"
+           font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="贾宪三角（杨辉三角）九层">
+        <text x="20" y="22" font-size="13" font-weight="600" fill="#1c2024">开方作法本源图（贾宪三角 / 杨辉三角）</text>
+        <text x="20" y="40" font-size="10.5" fill="#78818e">《四元玉鉴》称为「古法七乘方图」，由 7 层增至 9 层；每数为其左上与右上两数之和</text>
+        <g font-size="13" font-family="Cascadia Code, Consolas, monospace" text-anchor="middle">
+          <text x="340" y="72"  fill="#b23a2f" font-weight="600">1</text>
+          <text x="318" y="98" >1</text><text x="362" y="98">1</text>
+          <text x="296" y="124">1</text><text x="340" y="124" fill="#b23a2f">2</text><text x="384" y="124">1</text>
+          <text x="274" y="150">1</text><text x="318" y="150">3</text><text x="362" y="150">3</text><text x="406" y="150">1</text>
+          <text x="252" y="176">1</text><text x="296" y="176">4</text><text x="340" y="176" fill="#b23a2f">6</text><text x="384" y="176">4</text><text x="428" y="176">1</text>
+          <text x="230" y="202">1</text><text x="274" y="202">5</text><text x="318" y="202">10</text><text x="362" y="202">10</text><text x="406" y="202">5</text><text x="450" y="202">1</text>
+          <text x="208" y="228">1</text><text x="252" y="228">6</text><text x="296" y="228">15</text><text x="340" y="228">20</text><text x="384" y="228">15</text><text x="428" y="228">6</text><text x="472" y="228">1</text>
+          <text x="186" y="254">1</text><text x="230" y="254">7</text><text x="274" y="254">21</text><text x="318" y="254">35</text><text x="362" y="254">35</text><text x="406" y="254">21</text><text x="450" y="254">7</text><text x="494" y="254">1</text>
+          <text x="164" y="280">1</text><text x="208" y="280">8</text><text x="252" y="280">28</text><text x="296" y="280">56</text><text x="340" y="280">70</text><text x="384" y="280">56</text><text x="428" y="280">28</text><text x="472" y="280">8</text><text x="516" y="280">1</text>
+        </g>
+        <text x="540" y="98"  font-size="10" fill="#78818e">(a+b)⁰</text>
+        <text x="540" y="150" font-size="10" fill="#78818e">(a+b)³</text>
+        <text x="540" y="228" font-size="10" fill="#78818e">(a+b)⁶</text>
+        <text x="540" y="280" font-size="10" fill="#78818e">(a+b)⁸</text>
+      </svg>
+    </div>
+
+    <div class="thm" data-kind="世界坐标">
+      <p style="margin-bottom:0" class="sub">
+      贾宪三角即二项式系数表 <span class="mth">C(n,k)</span>，与帕斯卡三角（1654）相同，早约 <b>600 年</b>。
+      但贾宪的用途不是展开二项式，而是配合「<b>增乘开方法</b>」做高次开方——即求方程
+      <span class="mth">xⁿ = N</span> 或更一般的带从开方的正根。増乘开方法的算法结构（反复乘加、逐位求商）
+      与今日的<b>霍纳法（Horner's method, 1819）</b>完全同构，早约 770 年。<br>
+      更关键的是：贾宪三角在《四元玉鉴》中还被用于<b>高阶等差级数求和</b>（垛积术），说明中国数学家已发现
+      二项式系数与有限差分之间的深刻联系——这正是现代<b>有限差分法</b>的雏形。</p>
+    </div>
+    <p class="sub">「开方作法本源」原文（「左袤乃积数，右袤乃隅算，中藏者皆廉」）与增乘开方法见 → <a href="classical-texts.html#yanghui">原典全文卷 · 杨辉《开方作法本源》</a></p>
+
+    <h3 id="s-qinjiushao">② 秦九韶《数书九章》：大衍总数术与正负开方术</h3>
+    <p>秦九韶（约 1202–1261），字道古，四川安岳人。1247 年撰成《数书九章》18 卷，分大衍、天时、田域、测望、
+    赋役、钱谷、营建、军旅、市易九类，共 81 题。其中军事问题数量空前，反映了他对南宋抗元战争的关切。
+    部分题目条件多达 88 个，答案可达 180 条，规模远超以往算经。</p>
+
+    <div class="quote">
+      <span class="src">秦九韶《数书九章》序（节录） <a href="classical-texts.html#shushu-01">阅全文 →</a></span>
+      <span class="or">周教六艺，数实成之。学士大夫，所从来尚矣。其用本太虚生一，而周流无穷。大则可以通神明、顺性命；小则可以经世务、类万物。<br>
+      ……<br>
+      尝设为问答，以拟于用。积多而惜其弃，因取八十一题，厘为九类，立术具草，间以图发之。数术之传，以实为体。</span>
+      <span class="tr"><b>译解：</b>周代以六艺施教，数学是成就六艺的基础。学者士大夫研习数学由来已久。它的运用源自太虚生一之理，流转无穷。大则可以通达神明、顺应性命；小则可以处理世务、比类万物。<br>
+      （中略）他曾把这些问题设为问答，以便实际应用。积累的题目多了，舍不得丢弃，于是取出八十一题，整理为九类，
+      <b>立术具草</b>（既给出算法，又写出演算草稿），间或用图来说明。数学的传承，以「实」为本体。<br>
+      <b>思想意义：</b>这段话既承认数学的实用价值（「经世务」），又赋予它形而上的地位（「通神明、顺性命」），
+      是对「九九贱技」成见的正面反驳。秦九韶同时批评前人「以浅近之见，徇至当之理」，
+      强调数学应有贯通性。<br>
+      <b>「立术具草」四字的重量：</b>这是秦九韶方法论的自述——不只给算法，还要写出演算过程（草），使结果可被复核。
+      这与现代数学「给出证明 + 给出可验证的计算」的双重要求，在精神上是一致的。后人批评他「好为大言」，
+      但这四个字恰恰表明他对可检验性的自觉。</span>
+    </div>
+
+    <h4>三大成就</h4>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card pad-sm accent-cin"><h4>大衍总数术</h4><p>一次同余式组的<b>系统一般解法</b>。给出「定母—衍母—衍数—乘率—用数—总数—最小解」的完整流程，并在模数非两两互素时给出化简方法（「约奇弗约偶」）。</p></div>
+      <div class="card pad-sm accent-cin"><h4>正负开方术</h4><p>把增乘开方法发展为求任意高次方程正根的完备算法，可解高达 <b>十次</b> 的方程，允许系数为负。这是霍纳法的完整前身。</p></div>
+      <div class="card pad-sm accent-cin"><h4>三斜求积术</h4><p>由三角形三边求面积的公式，与希腊<b>海伦公式</b>等价，为独立发现。（他还给出了已知三边求面积的完整算法，用于田亩测量。）</p></div>
+    </div>
+
+    <div class="card" style="padding:16px;overflow-x:auto;margin-top:16px">
+      <svg viewBox="0 0 680 350" width="100%" style="max-width:820px;display:block;margin:0 auto;min-width:580px"
+           font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="大衍总数术算法流程">
+        <text x="20" y="22" font-size="13" font-weight="600" fill="#1c2024">大衍总数术：一次同余式组的通用解法流程</text>
+        <text x="20" y="40" font-size="10.5" fill="#78818e">以「物不知数」为例（模 3、5、7，余数 2、3、2），展示秦九韶算法的七个步骤</text>
+
+        <g font-size="11" fill="#1c2024">
+          <rect x="24" y="58" width="196" height="46" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="36" y="78" font-weight="600" fill="#b23a2f">① 定母 mᵢ</text>
+          <text x="36" y="95" font-size="10.5" fill="#8a6a66">取模数：3、5、7（两两互素）</text>
+
+          <rect x="242" y="58" width="196" height="46" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="254" y="78" font-weight="600" fill="#b23a2f">② 衍母 M = ∏mᵢ</text>
+          <text x="254" y="95" font-size="10.5" fill="#8a6a66">M = 3 × 5 × 7 = 105</text>
+
+          <rect x="460" y="58" width="196" height="46" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+          <text x="472" y="78" font-weight="600" fill="#b23a2f">③ 衍数 Mᵢ = M / mᵢ</text>
+          <text x="472" y="95" font-size="10.5" fill="#8a6a66">35、21、15</text>
+
+          <path d="M220 81 L242 81" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+          <path d="M438 81 L460 81" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+          <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs>
+
+          <rect x="24" y="128" width="196" height="62" rx="8" fill="#fdf6e6" stroke="#e7d5a8"/>
+          <text x="36" y="148" font-weight="600" fill="#a8761d">④ 求一术：求乘率 kᵢ</text>
+          <text x="36" y="165" font-size="10.5" fill="#8a6a66">使 kᵢ·Mᵢ ≡ 1 (mod mᵢ)</text>
+          <text x="36" y="181" font-size="10.5" fill="#8a6a66">得 k = 2、1、1</text>
+
+          <rect x="242" y="128" width="196" height="62" rx="8" fill="#ecf5f6" stroke="#b8d6da"/>
+          <text x="254" y="148" font-weight="600" fill="#1f6270">⑤ 用数 = kᵢ · Mᵢ</text>
+          <text x="254" y="165" font-size="10.5" fill="#5d7f85">70、21、15</text>
+          <text x="254" y="181" font-size="10.5" fill="#5d7f85">（这正是《孙子算经》的常数）</text>
+
+          <rect x="460" y="128" width="196" height="62" rx="8" fill="#ecf5f6" stroke="#b8d6da"/>
+          <text x="472" y="148" font-weight="600" fill="#1f6270">⑥ 总数 = Σ 用数 × 余数</text>
+          <text x="472" y="165" font-size="10.5" fill="#5d7f85">70×2 + 21×3 + 15×2</text>
+          <text x="472" y="181" font-size="10.5" fill="#5d7f85">= 233</text>
+
+          <path d="M220 159 L242 159" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+          <path d="M438 159 L460 159" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+
+          <rect x="140" y="214" width="400" height="52" rx="8" fill="#eef1fc" stroke="#c6d0f0"/>
+          <text x="340" y="236" text-anchor="middle" font-weight="600" fill="#3452b5">⑦ 最小解 = 总数 mod 衍母</text>
+          <text x="340" y="255" text-anchor="middle" font-size="12" fill="#3452b5">233 mod 105 = 23 　⇒　 N ≡ 23 (mod 105)</text>
+
+          <path d="M340 190 L340 214" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+
+          <rect x="140" y="282" width="400" height="52" rx="8" fill="#ecf6f0" stroke="#b6ddc8"/>
+          <text x="340" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#2b7a55">关键创新：④ 求一术</text>
+          <text x="340" y="320" text-anchor="middle" font-size="10.5" fill="#2b7a55">用辗转相除法（欧几里得算法）求模逆元 —— 这是整个算法的技术核心</text>
+          <path d="M340 266 L340 282" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#ar3)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="note">
+      <b>为什么这很重要？</b>「大衍总数术」比《孙子算经》的常数解法前进了一大步：它给出<b>任意模数</b>（含非互素情形）的通用算法，
+      并显式地通过辗转相除求乘率——这已经在做<b>欧几里得算法求贝祖系数</b>。欧洲直到 18–19 世纪（高斯 1801《算术研究》）
+      才建立完整的同余理论。中国剩余定理今日应用于：哈希表设计、RSA 解密的加速（CRT 加速）、
+      大整数运算、以及密码学的门限方案（Shamir 秘密共享）。
+    </div>
+
+    <h3 id="s-liye">③ 李冶《测圆海镜》：天元术与代数符号化</h3>
+    <p>李冶（1192–1279），金元之际真定栾城人。1248 年撰《测圆海镜》12 卷，
+    在「洞渊九容」基础上演绎而成，集勾股容圆知识之大成。全书 170 问、216 法，全部围绕同一个圆（「圆城」）的直径提问。
+    他的核心贡献是系统阐述<b>天元术</b>——即「立天元一为某某」，用符号表示未知量并列出方程。</p>
+
+    <div class="quote">
+      <span class="src">李冶《测圆海镜》序（节录） <a href="classical-texts.html#ceyuan-01">阅全文 →</a></span>
+      <span class="or">数本难穷，吾欲以力强穷之，彼其数不惟不能穷，而吾之力亦有时而竭矣。<br>
+      ……<br>
+      谓数为难穷，斯可；谓数为不可穷，斯不可。何则？彼其冥冥之中，固有昭昭者存。<br>
+      ……<br>
+      予自幼喜算数，恒病夫考圆之术，例出于牵强，殊乖于自然。洞渊九容之说，日夕玩绎，而向之病我者，始豁然冰释，而不知其所以然。于是衍而广之，得一百七十问，编为十二卷，名曰《测圆海镜》。</span>
+      <span class="tr"><b>译解：</b>数学本来就难以穷尽；我想凭人力强行穷尽它，那么数学不但不能被穷尽，而我的力气也终有耗尽之时。<br>
+      （中略）说数学难以穷尽，可以；说数学不可能穷尽，不可以。为什么呢？因为在幽暗不明之中，本来就有明白可见的道理存在。<br>
+      （中略）我自幼喜爱算学，常常不满于研究圆的方法——它们大多出于牵强，严重违背自然之理。
+      对「洞渊九容」之说，我日夜研习，从前使我困惑之处，才豁然冰释，却又说不出它为何如此。
+      于是推衍扩充，得一百七十问，编为十二卷，取名《测圆海镜》。<br>
+      <b>思想意义：</b>李冶在此反驳视数学为「九九贱技」的世俗成见，主张数学研究应「推自然之理，以明自然之数」。
+      序中「彼其冥冥之中，固有昭昭者存」一句，是中国数学史上对数学可知性最有力的表述之一。<br>
+      <b>序的写法值得注意：</b>李冶先承认「数本难穷」（谦虚），再否定「数为不可穷」（立场），
+      最后以自己「病夫考圆之术例出于牵强」的具体经历收束——<b>由困惑到豁然冰释</b>。
+      这是一篇方法论自白：他不接受「牵强」的算法，要求算法必须合于自然之理。天元术的动机正来自这种要求。</span>
+    </div>
+
+    <div class="thm" data-kind="天元术 · 世界坐标">
+      <p style="margin-bottom:6px"><b>天元术的操作：</b>「立天元一为圆径」——设未知数为「天元」，
+      在筹算板上用一个固定的位置关系表示多项式（按幂次排列，系数写在对应位置）。</p>
+      <p style="margin-bottom:0" class="sub">
+      这是<b>代数符号化</b>的关键一步：中国数学家第一次有了「未知量符号」的系统表示法，并能对它做加、减、乘、除运算后列出方程。
+      13 世纪的欧洲仍使用文字叙述（「cosa」「res」等），直到 16 世纪韦达（Viète）与笛卡尔才建立现代符号代数。
+      李冶的天元术在<b>实用的多项式运算</b>层面已达到可操作的水平，只是符号载体是筹位而非字母。</p>
+    </div>
+
+    <h3 id="s-zhu">④ 朱世杰《四元玉鉴》：四元术与垛积招差</h3>
+    <p>朱世杰（13 世纪末），字汉卿，号松庭，燕山（今北京）人，以数学名家周游全国二十余年。著《算学启蒙》（1299）
+    与《四元玉鉴》（1303）。《算学启蒙》20 门 259 问，是通俗入门名著，曾流传至朝鲜、日本，影响深远。
+    《四元玉鉴》24 门 288 问，是中国古代水平最高的数学著作——也是传统数学衰落前最后的辉煌。</p>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card pad-sm accent-cin">
+        <h4>四元术</h4>
+        <p>天元（x）、地元（y）、人元（z）、物元（w）四元，用筹算板的固定方位表示四元高次多项式，
+        创造<b>四元消法</b>逐步消元，解多元高次方程组。288 问中 232 问用天元术，36 问二元，13 问三元，7 问四元。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>垛积术</h4>
+        <p>高阶等差级数求和。给出三角垛、四角垛、孛子垛等的求和公式，本质上是<b>有限差分与组合恒等式</b>。</p>
+      </div>
+      <div class="card pad-sm accent-cin">
+        <h4>招差术</h4>
+        <p>高次内插法。用有限差分表示一般高阶级数的通项与和，为<b>牛顿插值公式</b>的前身（早约 400 年）。</p>
+      </div>
+    </div>
+
+    <div class="note good">
+      <b>四元术的世界地位：</b>多元高次方程组的消元解法，在西方直到 18–19 世纪（Bezout、Sylvester 结式理论、Gröbner 基）才系统建立。
+      朱世杰的「四元消法」在算法层面已完成同类工作，只是没有现代的代数几何语言来解释它。
+      李约瑟（Joseph Needham）评价《四元玉鉴》为「中国数学的顶峰」。
+    </div>
+    <p class="sub">「假令四草」（一气混元 · 两仪化元 · 三才运元 · 四象会元）全文见 → <a href="classical-texts.html#siyuan">原典全文卷 ·《四元玉鉴》</a></p>
+
+    <h3 id="s-shenkuo">⑤ 沈括《梦溪笔谈》：隙积术与会圆术</h3>
+    <p>沈括（1031–1095），北宋科学家，杭州钱塘人。所著《梦溪笔谈》30 卷，涉及天文、数学、物理、化学、工程。
+    数学方面创两项成果：</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card pad-sm accent-cin"><h4>隙积术</h4><p>求堆垛（如酒坛堆、棋子堆）的体积/个数，即<b>二阶等差级数的求和法</b>。
+      它解决了「有隙」（有空隙）的堆垛计数问题，是垛积术的开端，被杨辉、朱世杰进一步发展。</p></div>
+      <div class="card pad-sm accent-cin"><h4>会圆术</h4><p>已知圆的直径和弓形的高，求弓形的弦长与弧长。
+      其中的弧长近似公式是中国数学史上第一个<b>弧长公式</b>，虽为近似，但已用到了勾股关系与级数思想。</p></div>
+    </div>
+    <p class="sub">「独未有隙积一术」与会圆术弧长公式 s ≈ c + 2h²/d 原文见 → <a href="classical-texts.html#mengxi">原典全文卷 ·《梦溪笔谈》</a></p>
+
+    <h3 id="s-yanghui">⑥ 杨辉与《详解九章算法》</h3>
+    <p>杨辉（约 13 世纪），字谦光，钱塘（今杭州）人，生平不详，只知曾在江浙一带管钱粮，为政清廉。
+    他共撰五部数学著作（传世四部），数量居元以前数学家之冠，风格偏重教育与普及。</p>
+    <ul>
+      <li>《详解九章算法》（1261）12 卷 — 在刘徽注、李淳风注释、贾宪细草基础上作解题与比类，补图、乘除、纂类三卷；载有「开方作法本源」图（贾宪三角）</li>
+      <li>《日用算法》（1262）2 卷 — 日常实用算术</li>
+      <li>《乘除通变本末》《乘除通变算宝》《法算取用本末》合称《乘除通变算宝》3 卷 — 叙述单因、身前因、相乘、重乘等简捷算法；引入「补数」思想解决除法；提出「飞归」名目（83 归）</li>
+      <li>《田亩比类乘除捷法》（1275）2 卷、《续古摘奇算法》（1275）2 卷 — 含复杂的纵横图（幻方）研究</li>
+    </ul>
+    <div class="note">
+      <b>杨辉的教育贡献：</b>他提出的「<b>习算纲目</b>」是中国数学教育史上第一份系统的学习进度表，
+      规定了学习顺序、时间与要达到的标准，体现了「循序渐进、熟读精思」的教育思想。
+      这与现代课程设计的思路高度一致，是中国数学教育史的重要文献。
+    </div>
+    <p class="sub">「开方作法本源」图说与纵横图原文见 → <a href="classical-texts.html#yanghui">原典全文卷 · 杨辉</a></p>
+  </section>
+
+  <!-- ================= 明清 ================= -->
+  <section class="sec" id="s-mingqing">
+    <h2><span class="num">七</span>明清：珠算普及与西学东渐</h2>
+    <p>宋元之后中国数学进入长期低谷。明代科举不考数学，数学被归入「技艺」，理论水平下降，
+    但<b>计算技术</b>反而因商业繁荣而普及——算盘取代算筹，成为全社会通用的计算工具。同时，传教士带来了欧几里得几何与西方代数学。</p>
+
+    <h3 id="s-suanfa">① 程大位《算法统宗》：珠算体系的集大成</h3>
+    <p>程大位（1533–1606），安徽休宁人，商人出身。1592 年成书 17 卷、595 问，
+    是明末以后影响最大的以珠算盘为计算工具的数学著作。</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card pad-sm accent-cin"><h4>结构</h4><p>前二卷为预备知识：数学术语解释、大数与小数的进位法、度量衡制度、
+      珠算口诀及其在算盘上的应用。以后各卷的问题大多摘自传世数学书。</p></div>
+      <div class="card pad-sm accent-cin"><h4>技术重点</h4><p>珠算术以<b>定位、留头乘、归除</b>为重点，编纂上注重基本算法、精讲多练、易学易懂。
+      它的口诀体系（如九归歌诀）至今仍在使用。</p></div>
+      <div class="card pad-sm accent-cin"><h4>历史影响</h4><p>此书流传极广，并传入朝鲜、日本、东南亚，成为整个东亚珠算体系的共同源头。
+      明末以后中国民间的数学知识几乎全部依赖它传承。</p></div>
+    </div>
+    <p class="sub">珠算九归口诀、「三人同行七十稀」孙子歌与卷末「算经源流」书目原文见 → <a href="classical-texts.html#suanfa">原典全文卷 ·《算法统宗》</a></p>
+    <div class="note warn">
+      <b>一个需要正视的评价：</b>珠算的普及极大提高了中国的日常计算效率，
+      但「重算法口诀、轻理论推理」的倾向也使宋元的高峰成果（天元术、四元术、大衍总数术）逐渐失传。
+      这是技术普及与理论深度之间张力的经典案例。
+    </div>
+
+    <h3 id="s-jihe">② 徐光启与利玛窦译《几何原本》</h3>
+    <p>1607 年，徐光启与意大利传教士利玛窦（Matteo Ricci）合译欧几里得《几何原本》前六卷。
+    这是西方数学经典首次系统译入中文，也是中国第一次接触公理化演绎体系。</p>
+    <div class="quote">
+      <span class="src">徐光启《刻几何原本序》（1607 · 节录） <a href="classical-texts.html#jihe-01">阅全文 →</a></span>
+      <span class="or">几何原本者，度数之宗，所以穷方圆平直之情，尽规矩准绳之用也。由显入微，从疑得信，盖不用为用，众用所基，真可谓万象之形囿，百家之学海。<br>
+      此书有「四不必」：不必疑，不必揣，不必试，不必改。有「四不可得」：欲脱之不可得，欲驳之不可得，欲减之不可得，欲前后更置之不可得。<br>
+      有「三至三能」：似至晦，实至明，故能以其明明他物之至晦；似至繁，实至简，故能以其简简他物之至繁；似至难，实至易，故能以其易易他物之至难。<br>
+      此书为益，能令学理者祛其浮气，练其精心；学事者资其定法，发其巧思，故举世无一人不当学。<br>
+      欲求超胜，必须会通；会通之前，先须翻译。</span>
+      <span class="tr"><b>译解：</b>《几何原本》是度量之学的宗本，用来穷尽方、圆、平、直的性质，充分发挥规与矩的功用。
+      从明显处进入隐微，从疑惑中得到确信。它看似「无用」而实为大用，是万般用途的根基，可称万象的范域、百家学问的渊海。<br>
+      这本书有「四不必」（不必怀疑、不必揣测、不必试验、不必改动）、「四不可得」（要脱漏、驳倒、删减、颠倒它都做不到）、
+      「三至三能」（看似最晦暗实则最明白，所以能用它的明白去照亮别物的晦暗；看似最繁复实则最简约，看似最艰难实则最容易）。<br>
+      <b>术语创造：</b>徐光启创造了「几何」「点」「线」「面」「直线」「平行线」「直角」「钝角」「锐角」「相似」等译名，
+      这些术语沿用至今已四百余年，是中文科学翻译史上最成功的案例之一。
+      「几何」一词来自「Geometry」的音译（geo-）兼意译（「多少」之「几何」），堪称双关妙译。<br>
+      <b>最后两句话的分量：</b>「欲求超胜，必须会通；会通之前，先须翻译」——这是中国科学史上最早、最明确的
+      「翻译—会通—超胜」三步路线图。徐光启的立场不是「中源西流」式的自我安慰，而是承认差距、先学后超。
+      四百年后回看，这一判断的方法论与今日并无二致。</span>
+    </div>
+    <p>此后，清代的<b>梅文鼎</b>（1633–1721）著《历算全书》等，致力于中西数学的会通；
+    <b>李善兰</b>（1811–1882）与伟烈亚力（Alexander Wylie）合译《几何原本》后九卷（1857，完成全译本）、
+    《代数学》（1859，中国第一部符号代数学译本）、《代微积拾级》（1859，首次引入微积分），
+    并创造「微分」「积分」「函数」「代数」「常数」「变数」「系数」「级数」等术语，沿用至今。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>时期</th><th>事件</th><th>数学意义</th></tr></thead>
+        <tbody>
+          <tr><td>1607</td><td>徐光启 · 利玛窦译《几何原本》前六卷</td><td>首次引入公理化演绎体系；创造点线面等基本译名</td></tr>
+          <tr><td>17 世纪</td><td>《崇祯历书》编纂（含三角学与对数表）</td><td>引入西方三角学与球面天文学计算</td></tr>
+          <tr><td>1713</td><td>《数理精蕴》编成（康熙敕撰）</td><td>系统整理中西数学，成为清代官方数学教科书</td></tr>
+          <tr><td>1857</td><td>李善兰 · 伟烈亚力译《几何原本》后九卷</td><td>《几何原本》全译本完成（距前六卷 250 年）</td></tr>
+          <tr><td>1859</td><td>《代数学》《代微积拾级》译成</td><td>首次引入符号代数与微积分；创造微分、积分、函数等术语</td></tr>
+          <tr><td>晚清</td><td>同文馆、京师大学堂设算学</td><td>数学教育制度化，现代数学体系正式建立</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 中西对照 ================= -->
+  <section class="sec" id="s-compare">
+    <h2><span class="num">八</span>中西对照：谁先做到了什么</h2>
+    <p>下表摘取关键成果，标出中国与西方（含阿拉伯）的独立产生时间。注意「独立发现」与「传播影响」的区别——
+    这是数学史研究中极易出错的地方。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>数学成果</th><th>中国</th><th>西方 / 阿拉伯</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>十进位值制记数</td><td class="mono">商代甲骨已用十进制；春秋战国普遍</td><td class="mono">印度–阿拉伯数字 6–9 世纪成型</td><td>中国最早使用十进制，且以算筹实现位值制</td></tr>
+          <tr><td>负数及其运算法则</td><td class="mono">《九章算术》约 1 世纪</td><td class="mono">印度 7 世纪；欧洲 16–17 世纪方普遍接受</td><td>中国领先约 600–1600 年</td></tr>
+          <tr><td>线性方程组消元法</td><td class="mono">《九章算术》方程术，约 1 世纪</td><td class="mono">高斯消元法 19 世纪</td><td>中国领先约 1800 年</td></tr>
+          <tr><td>一次同余式组解法</td><td class="mono">《孙子算经》特例 3 世纪；秦九韶一般解 1247</td><td class="mono">高斯完整理论 1801</td><td>特例领先 1500 年，一般算法领先 550 年</td></tr>
+          <tr><td>圆周率精度 7 位小数</td><td class="mono">祖冲之约 480</td><td class="mono">阿尔·卡西 1424 才超越</td><td>中国领先约 940 年</td></tr>
+          <tr><td>高次方程数值解</td><td class="mono">贾宪 1050；秦九韶 1247（至十次）</td><td class="mono">霍纳法 1819</td><td>中国领先约 600–770 年</td></tr>
+          <tr><td>二项式系数表</td><td class="mono">贾宪约 1050</td><td class="mono">帕斯卡 1654</td><td>中国领先约 600 年</td></tr>
+          <tr><td>等幂等积原理（体积）</td><td class="mono">祖暅约 6 世纪</td><td class="mono">卡瓦列里 1635</td><td>中国领先约 1100 年</td></tr>
+          <tr><td>不定方程数值解</td><td class="mono">张丘建百鸡问题 5 世纪</td><td class="mono">印度 7 世纪（婆罗摩笈多）；欧洲 17 世纪</td><td>中国较早</td></tr>
+          <tr><td>高阶等差级数求和</td><td class="mono">沈括 11 世纪；朱世杰 1303</td><td class="mono">有限差分法 17–18 世纪</td><td>中国较早</td></tr>
+          <tr><td>三边求积公式</td><td class="mono">秦九韶 1247（三斜求积）</td><td class="mono">海伦 约 1 世纪</td><td>海伦较早，秦九韶为独立发现</td></tr>
+          <tr><td>公理化演绎体系</td><td class="mono">未建立</td><td class="mono">欧几里得《几何原本》约前 300</td><td>希腊传统的独特贡献</td></tr>
+          <tr><td>微积分</td><td class="mono">极限思想见于刘徽、沈括，未系统化</td><td class="mono">牛顿与莱布尼茨 17 世纪</td><td>中国有思想萌芽但无体系建立</td></tr>
+          <tr><td>符号代数</td><td class="mono">天元术（筹位表示）13 世纪</td><td class="mono">韦达 1591；笛卡尔 1637</td><td>中国有符号化实践但未发展字母符号系统</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>如何理解这张表？</b>它不应被读作「谁更聪明」的竞赛。更准确的解读是：
+      中国在<b>算法与计算技术</b>方向长期领先，希腊传统在<b>公理与证明体系</b>方向独树一帜。
+      两者是数学的两个必要侧面，而现代数学恰恰是二者的合流——
+      这也是为什么 17 世纪之后，西方数学在吸收了阿拉伯与印度的算法成果（包括源自中国的若干算法）后，
+      才能建立起既有公理结构又有强大计算能力的现代体系。
+    </div>
+
+    <p class="sub" style="margin-top:24px">
+      继续阅读：<a href="modern.html">卷二 · 现代数学知识体系</a> ·
+      <a href="open-problems.html">卷三 · 未解决问题谱系</a> ·
+      <a href="timeline.html">卷四 · 中西数学史对照年表</a>
+    </p>
+  </section>
+
+  </div>
+</div>
+</main>
+
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/js/kb.js"></script>
+</body>
+</html>

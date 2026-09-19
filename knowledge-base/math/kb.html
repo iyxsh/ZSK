@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>数学知识库 · 检索与索引 | 学科知识库</title>
+<meta name="description" content="现代数学知识库的检索入口：全文检索所有知识点、术语表与符号表、定理总索引、分支深度进度、可点击依赖关系。零外部依赖，全离线可用。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+<link rel="stylesheet" href="../assets/css/kb-chapter.css">
+<style>
+/* ---------- 检索页专用 ---------- */
+.kb-toolbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--rule); border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+.kb-search {
+  flex: 1 1 260px; min-width: 200px; position: relative;
+}
+.kb-search input {
+  width: 100%; padding: 10px 34px 10px 36px;
+  font-family: var(--sans); font-size: var(--fs-sm); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm); outline: none;
+  transition: border-color .14s ease, box-shadow .14s ease;
+}
+.kb-search input:focus { border-color: var(--daiqing); box-shadow: 0 0 0 3px var(--daiqing-bg); }
+.kb-search .s-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: var(--fs-sm); pointer-events: none; }
+.kb-search .s-clr {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; padding: 0; line-height: 20px; text-align: center;
+  font-size: var(--fs-sm); color: var(--ink-3); background: none;
+  border: 1px solid transparent; border-radius: var(--r-sm); cursor: pointer; display: none;
+}
+.kb-search .s-clr:hover { color: var(--cinnabar); border-color: var(--rule); background: var(--surface-sunk); }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kb-chip {
+  padding: 4px 10px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600;
+  color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: all .14s ease;
+}
+.kb-chip:hover { border-color: var(--daiqing); color: var(--daiqing); }
+.kb-chip[aria-pressed="true"] { color: var(--surface); background: var(--daiqing); border-color: var(--daiqing); }
+.kb-stat { flex: 0 0 auto; font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* 结果列表 */
+.kb-res { margin: 0; padding: 0; list-style: none; }
+.kb-res > li {
+  margin: 0 0 var(--sp-3); padding: var(--sp-4);
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--r-sm); transition: border-color .14s ease, box-shadow .14s ease;
+}
+.kb-res > li:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-1); }
+.kb-res .r-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+.kb-res .r-path {
+  margin-left: auto; flex: 0 0 auto; font-size: var(--fs-xs); color: var(--ink-3);
+}
+.kb-res .r-path a { color: var(--ink-3); text-decoration: none; border-bottom: 1px dotted var(--rule-strong); }
+.kb-res .r-path a:hover { color: var(--daiqing); border-bottom-color: var(--daiqing); }
+.kb-res .r-t { font-family: var(--sans); font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.kb-res .r-snip {
+  font-size: var(--fs-sm); line-height: var(--lh-loose); color: var(--ink-2);
+  max-height: 5.6em; overflow: hidden;
+}
+.kb-res .r-snip mark { background: var(--gold-bg); color: var(--ink); font-weight: 700; padding: 0 1px; border-radius: 2px; }
+.kb-res mark { background: var(--gold-bg); color: var(--ink); padding: 0 1px; border-radius: 2px; }
+.kb-empty {
+  padding: var(--sp-6) var(--sp-4); text-align: center;
+  font-size: var(--fs-sm); color: var(--ink-3);
+  background: var(--surface-sunk); border: 1px dashed var(--rule-strong); border-radius: var(--r-md);
+}
+
+/* 术语表 / 定理表 */
+.kb-tblwrap { overflow-x: auto; }
+table.kb-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.kb-tbl th, table.kb-tbl td {
+  padding: 9px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+table.kb-tbl thead th {
+  position: sticky; top: 0; z-index: 2;
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: .06em; color: var(--ink-3); background: var(--surface-sunk);
+  border-bottom: 2px solid var(--rule-strong);
+}
+table.kb-tbl tbody tr:hover { background: var(--paper-2); }
+table.kb-tbl td.term { font-weight: 600; color: var(--ink); white-space: nowrap; }
+table.kb-tbl td.sym { font-family: var(--mono); font-size: var(--fs-sm); color: var(--daiqing); white-space: nowrap; }
+table.kb-tbl td.br a { color: var(--daiqing); text-decoration: none; border-bottom: 1px solid transparent; }
+table.kb-tbl td.br a:hover { border-bottom-color: var(--daiqing); }
+table.kb-tbl td.kd { padding-top: 8px; }
+
+/* 进度条 */
+.pg-row {
+  display: grid; grid-template-columns: minmax(120px, 1.6fr) 3fr auto;
+  align-items: center; gap: var(--sp-3);
+  padding: 9px 0; border-bottom: 1px solid var(--rule);
+}
+.pg-row:last-child { border-bottom: none; }
+.pg-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.pg-name .pg-id { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+.pg-name a { color: inherit; text-decoration: none; }
+.pg-name a:hover { color: var(--daiqing); }
+.pg-bar { height: 9px; background: var(--surface-sunk); border-radius: 999px; overflow: hidden; }
+.pg-bar > i { display: block; height: 100%; border-radius: 999px; }
+.pg-bar > i.deep { background: var(--jade); }
+.pg-bar > i.fw   { background: var(--gold); }
+.pg-meta { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 层概览 */
+.lay-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-5); }
+.lay-card {
+  padding: var(--sp-3) var(--sp-4); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: var(--r-sm); text-align: center;
+}
+.lay-card .lc-id { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 700; color: var(--daiqing); letter-spacing: .08em; }
+.lay-card .lc-n { font-family: var(--sans); font-size: var(--fs-xl); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.lay-card .lc-n small { font-size: var(--fs-xs); font-weight: 400; color: var(--ink-3); }
+.lay-card .lc-d { font-size: var(--fs-xs); color: var(--ink-3); }
+.lay-card .lc-bar { margin-top: 6px; height: 5px; background: var(--surface-sunk); border-radius: 999px; overflow: hidden; }
+.lay-card .lc-bar > i { display: block; height: 100%; background: var(--jade); }
+
+@media (max-width: 640px) {
+  .kb-toolbar { position: static; }
+  .pg-row { grid-template-columns: 1fr; gap: 4px; }
+  .pg-bar { height: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">数学专卷 · 卷二附 · 知识库检索</div>
+    <h1>数学知识库检索</h1>
+    <p class="lede">
+      这是现代数学卷的<b>知识库层</b>——不是又一篇导览文章，而是把全部知识点变成<b>可检索、可跳转、可对照、可定位</b>的索引。
+      任何一条知识点都有稳定锚点 <code>#kp-&lt;分支&gt;-&lt;序号&gt;</code>，可直接分享或引用；
+      下方四个名录（全文检索 / 术语符号表 / 定理总索引 / 分支进度）全部从同一份数据实时生成，与卷正文永不脱节。
+      <br><br>
+      <b>零外部依赖</b>：无 CDN、无网络请求，检索在本地内存完成，双击即可用。
+    </p>
+    <div class="meta"><span>四名录</span><span>·</span><span>全文检索 + 术语表 + 定理索引 + 深度进度</span><span>·</span><span><a href="modern.html">前往卷二正文</a></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="layout">
+
+<aside class="toc">
+  <p class="toc-h">本页目录</p>
+  <nav>
+    <a href="#s-overview" class="on">知识库概览</a>
+    <a href="#s-search">全文检索</a>
+    <a href="#s-glossary">术语表与符号表</a>
+    <a href="#s-theorems">定理总索引</a>
+    <a href="#s-progress">分支深度进度</a>
+  </nav>
+  <p class="toc-h">数学五卷</p>
+  <nav>
+    <a href="index.html">数学总览</a>
+    <a href="classical.html">卷一 · 中国古典数学</a>
+    <a href="modern.html">卷二 · 现代数学体系</a>
+    <a href="classical-texts.html">卷一附 · 原典全文</a>
+    <a href="open-problems.html">卷三 · 未解决问题</a>
+    <a href="timeline.html">卷四 · 中西数学史</a>
+    <a href="kb.html" class="on">卷二附 · 知识库检索</a>
+  </nav>
+  <p class="toc-h">全站</p>
+  <nav><a href="../subjects/index.html">学科总览</a></nav>
+</aside>
+
+<div class="content">
+
+<!-- ============ 概览 ============ -->
+<section class="sec" id="s-overview">
+  <h2>知识库概览</h2>
+  <p class="sec-d">下表是<b>实时统计</b>：数字由本页脚本从章节数据直接数出，不是手写的固定值。若某分支被补写或修订，此处自动同步。</p>
+  <div class="lay-sum" id="sumHost"></div>
+  <div class="card" style="margin-top:var(--sp-4)">
+    <h4 style="margin-top:0">知识点编号与锚点规则</h4>
+    <p style="font-size:var(--fs-sm);line-height:var(--lh-loose);color:var(--ink-2);margin:0">
+      每个知识点在卷正文中的 <code>id</code> 形如 <code>kp-&lt;分支id&gt;-&lt;序号&gt;</code>，
+      序号在<b>分支内连续</b>（跨子节不重置）。例：
+      <code>#kp-arith-1</code>（算术与数系第 1 个知识点）、
+      <code>#kp-trig-57</code>（三角学第 57 个知识点）。
+      直接访问该锚点会<b>自动展开所属章节并滚动定位</b>，命中的知识点会以藤黄边框高亮。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 全文检索 ============ -->
+<section class="sec" id="s-search">
+  <h2>全文检索</h2>
+  <p class="sec-d">检索范围覆盖全部知识点的<b>标题、定义正文、定理陈述、完整证明、例题与解答、附注</b>，以及常见误解、书目与分支名称。支持多关键词（空格分隔，全部命中才算匹配）。</p>
+
+  <div class="kb-toolbar">
+    <div class="kb-search">
+      <span class="s-ico">⌕</span>
+      <input id="q" type="search" placeholder="检索知识点，如：容斥原理 / 完备性 / 归纳法 / 韦达" autocomplete="off" spellcheck="false" aria-label="检索知识点">
+      <button class="s-clr" id="qclr" type="button" title="清空" aria-label="清空检索">✕</button>
+    </div>
+    <div class="kb-chips" id="kindChips" role="group" aria-label="按知识点类型筛选"></div>
+    <div class="kb-chips" id="branchChips" role="group" aria-label="按分支筛选"></div>
+    <div class="kb-stat" id="stat">就绪</div>
+  </div>
+
+  <ol class="kb-res" id="res"></ol>
+  <div class="kb-empty" id="empty" hidden></div>
+</section>
+
+<!-- ============ 术语表 ============ -->
+<section class="sec" id="s-glossary">
+  <h2>术语表与符号表</h2>
+  <p class="sec-d">两条名录：<b>术语表</b>收录全部「定义」型知识点（按分支分组），<b>符号表</b>从知识点正文中自动抽取数学符号并给出首次出现位置。两者都指向卷正文的精确锚点。</p>
+
+  <h3 style="font-size:var(--fs-md);margin:var(--sp-5) 0 var(--sp-3)">符号表</h3>
+  <div class="kb-tblwrap">
+    <table class="kb-tbl" id="symTbl">
+      <thead><tr><th style="width:22%">符号</th><th style="width:34%">含义</th><th style="width:20%">所在分支</th><th>出处</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:var(--fs-md);margin:var(--sp-6) 0 var(--sp-3)">术语表（全部定义型知识点）</h3>
+  <div class="kb-tblwrap">
+    <table class="kb-tbl" id="glossTbl">
+      <thead><tr><th style="width:26%">术语</th><th style="width:14%">所属分支</th><th>定义摘要</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 定理总索引 ============ -->
+<section class="sec" id="s-theorems">
+  <h2>定理总索引</h2>
+  <p class="sec-d">收录全部<b>定理 / 命题 / 引理 / 推论</b>型知识点，标注是否有<b>完整证明</b>。点击「定位」跳转到卷正文对应位置。这是「哪些结论已给出证明」的一览表。</p>
+  <div class="kb-toolbar" style="position:static">
+    <div class="kb-chips" id="thmChips" role="group" aria-label="按类型筛选"></div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--ink-2);cursor:pointer">
+      <input type="checkbox" id="onlyPf"> 只看有完整证明的
+    </label>
+    <div class="kb-stat" id="thmStat"></div>
+  </div>
+  <div class="kb-tblwrap">
+    <table class="kb-tbl" id="thmTbl">
+      <thead><tr><th style="width:6%">类型</th><th style="width:30%">名称</th><th style="width:13%">分支</th><th style="width:9%">证明</th><th>陈述摘要</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 分支进度 ============ -->
+<section class="sec" id="s-progress">
+  <h2>分支深度进度</h2>
+  <p class="sec-d">65 个分支按五层排列，标注每支是否已达「完整章节」标准（≥5 子节 / ≥30 知识点 / ≥15 条完整证明 / ≥4 例题 / ≥4 陷阱 / ≥4 文献）。未标记的仍是概览级条目，正在按 L1→L5 顺序推进。</p>
+  <div class="kb-chips" style="margin-bottom:var(--sp-4)" id="pgChips" role="group" aria-label="按完成状态筛选"></div>
+  <div id="pgHost"></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="foot">
+  <p>学科知识库 · 数学专卷 · 知识库检索层（零外部依赖，全离线可用）</p>
+  <p class="foot-n">本页所有数字与名录均由脚本从 <code>assets/data/math-chapters-*.js</code> 与 <code>math-tree.js</code> 实时生成；修订内容后本页自动同步，无需手工维护。</p>
+</footer>
+
+<!-- ===== 数据层 ===== -->
+<script src="../assets/data/math-tree.js"></script>
+<script src="../assets/data/math-chapters-algebra-basic.js"></script>
+<script src="../assets/data/math-chapters-algebra-intro.js"></script>
+<script src="../assets/data/math-chapters-algebra.js"></script>
+<script src="../assets/data/math-chapters-arith.js"></script>
+<script src="../assets/data/math-chapters-calculus1.js"></script>
+<script src="../assets/data/math-chapters-calculus2.js"></script>
+<script src="../assets/data/math-chapters-complex-intro.js"></script>
+<script src="../assets/data/math-chapters-coord.js"></script>
+<script src="../assets/data/math-chapters-discrete.js"></script>
+<script src="../assets/data/math-chapters-geometry-euclid.js"></script>
+<script src="../assets/data/math-chapters-linalg.js"></script>
+<script src="../assets/data/math-chapters-logic-basic.js"></script>
+<script src="../assets/data/math-chapters-modeling.js"></script>
+<script src="../assets/data/math-chapters-numerics-intro.js"></script>
+<script src="../assets/data/math-chapters-numtheory-basic.js"></script>
+<script src="../assets/data/math-chapters-ode.js"></script>
+<script src="../assets/data/math-chapters-prob-basic.js"></script>
+<script src="../assets/data/math-chapters-prob.js"></script>
+<script src="../assets/data/math-chapters-real.js"></script>
+<script src="../assets/data/math-chapters-trig.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CH = window.MATH_CHAPTERS || {};
+  var T  = window.MATH_TREE || { layers: [] };
+  var KDLBL = { def:"定义", thm:"定理", prop:"命题", lem:"引理", cor:"推论", ex:"例题", ctr:"反例", rmk:"注记", hist:"史注" };
+  var STMT_KINDS = { thm:1, prop:1, lem:1, cor:1 };
+
+  /* ---------- 工具 ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  /* 去 HTML 标签取纯文本（供检索与摘要） */
+  function plain(s) {
+    return String(s == null ? "" : s)
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<\/(p|div|li|dd|dt|section|h[1-6])>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"')
+      .replace(/\s+/g, " ").trim();
+  }
+  /* 关键词高亮（在纯文本上做，输出已转义） */
+  function hl(text, terms) {
+    var t = esc(text);
+    if (!terms.length) return t;
+    var pat = terms.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); })
+                   .filter(Boolean).sort(function (a, b) { return b.length - a.length; })
+                   .join("|");
+    if (!pat) return t;
+    return t.replace(new RegExp("(" + pat + ")", "gi"), "<mark>$1</mark>");
+  }
+  function cjk(s) { var m = String(s).match(/[\u4e00-\u9fff]/g); return m ? m.length : 0; }
+
+  /* ---------- 建立索引：扁平化全部知识点 ---------- */
+  var brName = {}, brLayer = {}, brOrder = [];
+  T.layers.forEach(function (L) {
+    L.branches.forEach(function (br) {
+      brName[br.id] = br.name;
+      brLayer[br.id] = L.id;
+      brOrder.push(br.id);
+    });
+  });
+
+  var KPS = [];     /* {id, anchor, br, sub, k, text, terms} */
+  var SUBS = 0;
+  Object.keys(CH).forEach(function (id) {
+    var c = CH[id], seq = 0;
+    (c.subs || []).forEach(function (sb, si) {
+      SUBS++;
+      (sb.kps || []).forEach(function (k) {
+        seq++;
+        var anchor = "kp-" + id + "-" + seq;
+        /* 检索语料：全部文本字段拼接（含 kind 的中文名，使「定理 完备性」也能命中） */
+        var parts = [
+          KDLBL[k.kind] || k.kind,
+          k.t, k.d, k.st, k.q, k.a, k.pf, k.note,
+          sb.t, brName[id] || id
+        ];
+        var raw = parts.map(plain).join(" \u0001 ");
+        KPS.push({
+          id: id, anchor: anchor, br: id, sub: sb.id, subT: sb.t, subIdx: si + 1,
+          kind: k.kind, t: plain(k.t),
+          d: plain(k.d), st: plain(k.st), q: plain(k.q), a: plain(k.a),
+          pf: plain(k.pf), note: plain(k.note),
+          hasPf: !!k.pf,
+          body: [k.d, k.st, k.q, k.a, k.pf, k.note].map(plain).filter(Boolean).join(" · "),
+          hay: raw.toLowerCase()
+        });
+      });
+    });
+  });
+
+  /* 每分支的子节数与陷阱/书目数 */
+  function brStats(id) {
+    var c = CH[id];
+    if (!c) return { subs: 0, kps: 0, pf: 0, ex: 0, ctr: 0, pit: 0, bk: 0 };
+    var s = { subs: (c.subs || []).length, kps: 0, pf: 0, ex: 0, ctr: 0,
+              pit: (c.pitfalls || []).length, bk: (c.books || []).length };
+    (c.subs || []).forEach(function (sb) {
+      (sb.kps || []).forEach(function (k) {
+        s.kps++;
+        if (k.pf) s.pf++;
+        if (k.kind === "ex") s.ex++;
+        if (k.kind === "ctr") s.ctr++;
+      });
+    });
+    return s;
+  }
+  var THRESH = { subs: 5, kps: 30, pf: 15, ex: 4, pit: 4, bk: 4 };
+  function isDeep(id) {
+    var s = brStats(id);
+    return s.subs >= THRESH.subs && s.kps >= THRESH.kps && s.pf >= THRESH.pf &&
+           s.ex >= THRESH.ex && s.pit >= THRESH.pit && s.bk >= THRESH.bk;
+  }
+
+  /* ---------- 概览卡片 ---------- */
+  document.getElementById("sumHost").innerHTML = T.layers.map(function (L) {
+    var n = L.branches.length;
+    var done = L.branches.filter(function (b) { return isDeep(b.id); }).length;
+    var pct = n ? Math.round(done / n * 100) : 0;
+    return '<div class="lay-card">' +
+      '<div class="lc-id">' + esc(L.id) + '</div>' +
+      '<div class="lc-n">' + done + '<small> / ' + n + '</small></div>' +
+      '<div class="lc-d">' + esc(L.name) + '</div>' +
+      '<div class="lc-bar"><i style="width:' + pct + '%"></i></div>' +
+    '</div>';
+  }).join("") +
+  '<div class="lay-card" style="border-color:var(--daiqing)">' +
+    '<div class="lc-id">合计</div>' +
+    '<div class="lc-n" id="totDeep">0<small> / 65</small></div>' +
+    '<div class="lc-d">完整章节分支</div>' +
+    '<div class="lc-bar"><i id="totBar" style="width:0%"></i></div>' +
+  '</div>';
+  var deepN = brOrder.filter(isDeep).length;
+  var td = document.getElementById("totDeep"); if (td) td.innerHTML = deepN + '<small> / ' + brOrder.length + '</small>';
+  var tb = document.getElementById("totBar");
+  if (tb && tb.style) tb.style.width = Math.round(deepN / brOrder.length * 100) + "%";
+
+  /* ---------- 检索器 ---------- */
+  var qEl    = document.getElementById("q");
+  var clrEl  = document.getElementById("qclr");
+  var resEl  = document.getElementById("res");
+  var empEl  = document.getElementById("empty");
+  var statEl = document.getElementById("stat");
+  var fKind = null;      /* null = 全部 */
+  var fBr   = null;
+  var PAGE  = 60;
+  var shown = 0;
+
+  /* 类型筛选 chips */
+  var kindCount = {};
+  KPS.forEach(function (x) { kindCount[x.kind] = (kindCount[x.kind] || 0) + 1; });
+  var KIND_ORDER = ["def","thm","prop","lem","cor","ex","ctr","rmk","hist"];
+  document.getElementById("kindChips").innerHTML =
+    '<button class="kb-chip" data-kind="" aria-pressed="true">全部类型</button>' +
+    KIND_ORDER.filter(function (k) { return kindCount[k]; }).map(function (k) {
+      return '<button class="kb-chip" data-kind="' + k + '" aria-pressed="false">' +
+        (KDLBL[k] || k) + ' ' + kindCount[k] + '</button>';
+    }).join("");
+
+  /* 分支筛选 chips（仅列出已有章节的分支） */
+  var withCh = brOrder.filter(function (id) { return CH[id]; });
+  document.getElementById("branchChips").innerHTML =
+    '<button class="kb-chip" data-br="" aria-pressed="true">全部分支</button>' +
+    withCh.map(function (id) {
+      return '<button class="kb-chip" data-br="' + esc(id) + '" aria-pressed="false">' +
+        esc(brName[id] || id) + '</button>';
+    }).join("");
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".kb-chip") : null;
+    if (!b) return;
+    var host = b.parentNode;
+    if (host.id === "kindChips") {
+      fKind = b.getAttribute("data-kind") || null;
+      host.querySelectorAll(".kb-chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+    } else if (host.id === "branchChips") {
+      fBr = b.getAttribute("data-br") || null;
+      host.querySelectorAll(".kb-chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+    } else {
+      return;
+    }
+    render();
+  });
+
+  function termsOf(q) {
+    return String(q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function matched() {
+    var terms = termsOf(qEl.value);
+    return KPS.filter(function (x) {
+      if (fKind && x.kind !== fKind) return false;
+      if (fBr && x.br !== fBr) return false;
+      return terms.every(function (t) { return x.hay.indexOf(t) >= 0; });
+    });
+  }
+  /* 生成摘要：优先证明/陈述，其次定义，命中词附近截取 */
+  function snippet(x, terms) {
+    var src = x.pf || x.st || x.d || x.body || "";
+    if (!src) src = x.t;
+    if (!terms.length) return src.slice(0, 240) + (src.length > 240 ? "…" : "");
+    var low = src.toLowerCase(), pos = -1;
+    for (var i = 0; i < terms.length; i++) {
+      var p = low.indexOf(terms[i]);
+      if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+    }
+    if (pos < 0) return src.slice(0, 240) + (src.length > 240 ? "…" : "");
+    var s = Math.max(0, pos - 80), e = Math.min(src.length, pos + 200);
+    return (s > 0 ? "…" : "") + src.slice(s, e) + (e < src.length ? "…" : "");
+  }
+
+  function rowHtml(x, terms) {
+    var lbl = KDLBL[x.kind] || x.kind;
+    var path = '<a href="modern.html#' + esc(x.anchor) + '">' + esc(brName[x.br] || x.br) +
+               '</a> · 子节 ' + x.subIdx + ' · <span style="font-family:var(--mono)">#' + esc(x.anchor) + '</span>';
+    return '<li>' +
+      '<div class="r-head">' +
+        '<span class="kd kd-' + esc(x.kind) + '">' + esc(lbl) + '</span>' +
+        (x.hasPf ? '<span class="kd kd-prop">含证明</span>' : '') +
+        '<span class="r-t">' + hl(x.t, terms) + '</span>' +
+        '<span class="r-path">' + path + '</span>' +
+      '</div>' +
+      '<div class="r-snip">' + hl(snippet(x, terms), terms) + '</div>' +
+    '</li>';
+  }
+
+  function render(reset) {
+    if (reset) shown = 0;
+    var terms = termsOf(qEl.value);
+    var hits = matched();
+    var head = shown === 0 ? 0 : shown;
+    var slice = hits.slice(0, head + PAGE);
+    shown = slice.length;
+
+    if (head === 0) resEl.innerHTML = slice.map(function (x) { return rowHtml(x, terms); }).join("");
+    else resEl.insertAdjacentHTML("beforeend", slice.slice(head).map(function (x) { return rowHtml(x, terms); }).join(""));
+
+    var moreId = "kbMore";
+    var old = document.getElementById(moreId);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (hits.length > shown) {
+      var more = document.createElement("li");
+      more.id = moreId;
+      more.style.textAlign = "center";
+      more.style.background = "var(--surface-sunk)";
+      more.style.cursor = "pointer";
+      more.innerHTML = '<b style="font-size:var(--fs-sm);color:var(--daiqing)">继续加载 ' +
+        Math.min(PAGE, hits.length - shown) + " 条（共 " + hits.length + " 条）▾</b>";
+      more.onclick = function () { render(false); };
+      resEl.appendChild(more);
+    }
+
+    var total = KPS.length;
+    statEl.textContent = hits.length === total && !terms.length && !fKind && !fBr
+      ? "全部 " + total + " 个知识点"
+      : "命中 " + hits.length + " / " + total + " 个知识点";
+
+    if (hits.length === 0) {
+      empEl.hidden = false;
+      empEl.textContent = "没有匹配的知识点。试试减少关键词，或切换到「全部类型 / 全部分支」。";
+    } else {
+      empEl.hidden = true;
+    }
+    if (clrEl && clrEl.style) clrEl.style.display = qEl.value ? "block" : "none";
+
+  }
+
+  var timer = null;
+  qEl.addEventListener("input", function () {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { render(true); }, 120);
+  });
+  clrEl.addEventListener("click", function () { qEl.value = ""; render(true); qEl.focus(); });
+  render(true);
+
+  /* ---------- 符号表 ---------- */
+  /* 从知识点正文抽取「符号 + 中文释义」对：匹配正文里以 <code>X</code> 开头且随后有中文说明的片段 */
+  var SYMS = [];
+  var seenSym = {};
+  Object.keys(CH).forEach(function (id) {
+    var c = CH[id], seq = 0;
+    (c.subs || []).forEach(function (sb, si) {
+      (sb.kps || []).forEach(function (k) {
+        seq++;
+        var anchor = "kp-" + id + "-" + seq;
+        if (k.kind !== "def" || !k.d) return;
+        /* <code>…</code> 后紧跟的「is/记作/表示/称」等释义 */
+        var re = /<code>([^<]{1,42})<\/code>\s*(?:是|为|记作|表示|称|指|即|：|,|，)/g, m;
+        while ((m = re.exec(k.d)) !== null) {
+          var sym = plain(m[1]).trim();
+          if (!sym || sym.length > 42) continue;
+          /* 释义：取该 <code> 之后到下一个句号或 <br> 的文字 */
+          var rest = k.d.slice(m.index + m[0].length);
+          var end = rest.search(/[。；<]/);
+          var mean = plain(end > 0 ? rest.slice(0, end + 1) : rest.slice(0, 100));
+          if (!mean || mean.length < 4) continue;
+          var key = sym + "|" + id;
+          if (seenSym[key]) continue;
+          seenSym[key] = 1;
+          SYMS.push({ sym: sym, mean: mean.slice(0, 90), br: id, anchor: anchor, t: plain(k.t) });
+        }
+      });
+    });
+  });
+  /* 去重：同一符号保留首次（按分支出现顺序） */
+  var symKey = {}, symOut = [];
+  SYMS.forEach(function (s) {
+    if (symKey[s.sym]) return;
+    symKey[s.sym] = 1; symOut.push(s);
+  });
+  symOut = symOut.slice(0, 300);
+
+  document.querySelector("#symTbl tbody").innerHTML = symOut.length
+    ? symOut.map(function (s) {
+        return '<tr>' +
+          '<td class="sym">' + esc(s.sym) + '</td>' +
+          '<td>' + esc(s.mean) + '</td>' +
+          '<td class="br"><a href="modern.html#' + esc(s.anchor) + '">' + esc(brName[s.br] || s.br) + '</a></td>' +
+          '<td style="font-size:var(--fs-xs);color:var(--ink-3)">' + esc(s.t) +
+            ' <a href="modern.html#' + esc(s.anchor) + '" style="color:var(--daiqing)">定位 →</a></td>' +
+        '</tr>';
+      }).join("")
+    : '<tr><td colspan="4" style="color:var(--ink-3)">未能自动抽取符号（定义型知识点的正文需以 <code>&lt;code&gt;</code> 标记符号）。</td></tr>';
+
+  /* ---------- 术语表 ---------- */
+  var DEFS = KPS.filter(function (x) { return x.kind === "def"; });
+  var byBr = {};
+  DEFS.forEach(function (x) { (byBr[x.br] = byBr[x.br] || []).push(x); });
+  var gHtml = "";
+  withCh.forEach(function (id) {
+    if (!byBr[id]) return;
+    gHtml += '<tr><th colspan="3" style="background:var(--paper-2);color:var(--daiqing);font-size:var(--fs-xs);' +
+             'letter-spacing:.06em">' + esc(brName[id] || id) + '　(' + byBr[id].length + ' 条定义)</th></tr>';
+    gHtml += byBr[id].map(function (x) {
+      return '<tr>' +
+        '<td class="term">' + esc(x.t) + '</td>' +
+        '<td style="font-size:var(--fs-xs);color:var(--ink-3)">子节 ' + x.subIdx + '</td>' +
+        '<td>' + esc((x.d || "").slice(0, 150)) + ((x.d || "").length > 150 ? "…" : "") +
+          ' <a href="modern.html#' + esc(x.anchor) + '" style="color:var(--daiqing);white-space:nowrap">定位 →</a></td>' +
+      '</tr>';
+    }).join("");
+  });
+  document.querySelector("#glossTbl tbody").innerHTML = gHtml ||
+    '<tr><td colspan="3" style="color:var(--ink-3)">暂无定义型知识点。</td></tr>';
+
+  /* ---------- 定理总索引 ---------- */
+  var THMS = KPS.filter(function (x) { return STMT_KINDS[x.kind]; });
+  var fThm = null, onlyPf = false;
+  var thmKinds = {};
+  THMS.forEach(function (x) { thmKinds[x.kind] = (thmKinds[x.kind] || 0) + 1; });
+  document.getElementById("thmChips").innerHTML =
+    '<button class="kb-chip" data-thm="" aria-pressed="true">全部</button>' +
+    ["thm","prop","lem","cor"].filter(function (k) { return thmKinds[k]; }).map(function (k) {
+      return '<button class="kb-chip" data-thm="' + k + '" aria-pressed="false">' +
+        KDLBL[k] + ' ' + thmKinds[k] + '</button>';
+    }).join("");
+
+  function renderThm() {
+    var list = THMS.filter(function (x) {
+      if (fThm && x.kind !== fThm) return false;
+      if (onlyPf && !x.hasPf) return false;
+      return true;
+    });
+    document.querySelector("#thmTbl tbody").innerHTML = list.length
+      ? list.map(function (x) {
+          return '<tr>' +
+            '<td class="kd"><span class="kd kd-' + esc(x.kind) + '">' + esc(KDLBL[x.kind]) + '</span></td>' +
+            '<td class="term" style="white-space:normal">' + esc(x.t) + '</td>' +
+            '<td class="br"><a href="modern.html#' + esc(x.anchor) + '">' + esc(brName[x.br] || x.br) + '</a></td>' +
+            '<td style="color:' + (x.hasPf ? "var(--jade)" : "var(--gold)") + ';font-weight:600;font-size:var(--fs-xs)">' +
+              (x.hasPf ? "完整" : "陈述") + '</td>' +
+            '<td style="font-size:var(--fs-xs);color:var(--ink-2)">' + esc((x.st || "").slice(0, 130)) +
+              ((x.st || "").length > 130 ? "…" : "") +
+              ' <a href="modern.html#' + esc(x.anchor) + '" style="color:var(--daiqing);white-space:nowrap">定位 →</a></td>' +
+          '</tr>';
+        }).join("")
+      : '<tr><td colspan="5" style="color:var(--ink-3)">没有匹配的定理。</td></tr>';
+    var pfN = list.filter(function (x) { return x.hasPf; }).length;
+    document.getElementById("thmStat").textContent =
+      "显示 " + list.length + " 条 ｜ 其中带完整证明 " + pfN + " 条";
+  }
+  document.getElementById("thmChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".kb-chip") : null;
+    if (!b) return;
+    fThm = b.getAttribute("data-thm") || null;
+    this.querySelectorAll(".kb-chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderThm();
+  });
+  document.getElementById("onlyPf").addEventListener("change", function () { onlyPf = this.checked; renderThm(); });
+  renderThm();
+
+  /* ---------- 分支深度进度 ---------- */
+  var pgFilter = "all";
+  document.getElementById("pgChips").innerHTML =
+    '<button class="kb-chip" data-pg="all" aria-pressed="true">全部 65</button>' +
+    '<button class="kb-chip" data-pg="deep" aria-pressed="false">已完整</button>' +
+    '<button class="kb-chip" data-pg="pend" aria-pressed="false">待铺开</button>';
+  function renderPg() {
+    var h = "";
+    T.layers.forEach(function (L) {
+      var bs = L.branches.filter(function (b) {
+        var d = isDeep(b.id);
+        if (pgFilter === "deep") return d;
+        if (pgFilter === "pend") return !d;
+        return true;
+      });
+      if (!bs.length) return;
+      h += '<h3 style="font-size:var(--fs-sm);margin:var(--sp-4) 0 var(--sp-2);color:var(--daiqing)">' +
+           esc(L.id) + ' · ' + esc(L.name) + ' <span style="color:var(--ink-3);font-weight:400">' +
+           bs.length + ' 支</span></h3>';
+      h += bs.map(function (b) {
+        var s = brStats(b.id), done = isDeep(b.id);
+        /* 完成度：六项阈值的平均达成率（上限 100%） */
+        var ratio = Math.round(
+          (Math.min(1, s.subs / THRESH.subs) + Math.min(1, s.kps / THRESH.kps) +
+           Math.min(1, s.pf  / THRESH.pf)  + Math.min(1, s.ex  / THRESH.ex) +
+           Math.min(1, s.pit / THRESH.pit) + Math.min(1, s.bk  / THRESH.bk)) / 6 * 100);
+        var meta = done
+          ? s.subs + ' 子节 · ' + s.kps + ' 知识点 · ' + s.pf + ' 证明'
+          : (s.kps ? s.kps + ' 知识点（概览级）' : '尚未展开');
+        return '<div class="pg-row">' +
+          '<div class="pg-name">' +
+            (done ? '<a href="modern.html#b-' + esc(b.id) + '">' + esc(b.name) + '</a>' : esc(b.name)) +
+            '<span class="pg-id">' + esc(b.id) + '</span>' +
+          '</div>' +
+          '<div class="pg-bar"><i class="' + (done ? "deep" : "fw") + '" style="width:' + (done ? 100 : ratio) + '%"></i></div>' +
+          '<div class="pg-meta">' + (done ? "✓ " : "") + esc(meta) + '</div>' +
+        '</div>';
+      }).join("");
+    });
+    document.getElementById("pgHost").innerHTML = h || '<p style="color:var(--ink-3);font-size:var(--fs-sm)">没有符合筛选的分支。</p>';
+  }
+  document.getElementById("pgChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".kb-chip") : null;
+    if (!b) return;
+    pgFilter = b.getAttribute("data-pg");
+    this.querySelectorAll(".kb-chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderPg();
+  });
+  renderPg();
+
+  /* ---------- 侧栏高亮 ---------- */
+  var links = document.querySelectorAll(".toc a");
+  var secs = document.querySelectorAll(".sec");
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY + 120, cur = null;
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    links.forEach(function (a) {
+      var ok = a.getAttribute("href") === "#" + cur;
+      a.classList.toggle("on", ok);
+    });
+  }, { passive: true });
+
+  /* 主题切换（若 kb.js 未加载则本页自带，保持与其他页一致） */
+  document.documentElement.setAttribute("data-theme",
+    (function () { try { return localStorage.getItem("kb-theme") || "light"; } catch (e) { return "light"; } })());
+})();
+</script>
+</body>
+</html>

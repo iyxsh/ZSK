@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>学科知识地图 | 学科知识库</title>
+<meta name="description" content="九大门类与 35 个学科的关系地图：跨学科接口清单、同一主题在不同学科中的形态、以及跨学科学习路径。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">MAP · 学科知识地图</div>
+    <h1>学科知识地图</h1>
+    <p class="lede">
+      学科划分是<b>组织知识的方式</b>，不是知识本身的裂缝。真实的研究几乎总发生在交界处。
+      本页提供三样东西：门类与学科的<b>对照索引</b>、<b>跨学科接口清单</b>（只收录两边都在实际使用对方结论或方法的接口）、
+      以及<b>同一主题在不同学科中的形态</b>——最后这一项最能说明学科差异的本质：
+      同一个词在六个学科里意味着六种不同的东西。
+    </p>
+    <div class="meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 门类与学科对照 -->
+  <section class="sec" style="margin-top:0">
+    <h2><span class="num">01</span>门类与学科对照</h2>
+    <p class="sub">九大门类、35 个学科的全量对照。表中「深度」一列如实标注各学科页面的整理程度。</p>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>门类</th><th>学科</th><th>该门类的共同问题</th><th>该学科自己的核心问题</th><th>深度</th></tr></thead>
+        <tbody id="facTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02 同一主题在不同学科中的形态 -->
+  <section class="sec">
+    <h2><span class="num">02</span>同一主题，不同学科</h2>
+    <p class="sub">下面两张表是本页最有价值的部分。同一个词在不同学科中不是「同一个概念的不同说法」，
+    而是<b>被不同的问题塑造出的不同对象</b>。看它们的差异，比看它们的相似更能理解学科的分野。</p>
+
+    <h3 style="margin-top:26px">主题一 · 「稳定性」</h3>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>学科</th><th>「稳定性」在这里指什么</th><th>如何判定</th></tr></thead>
+        <tbody>
+          <tr><td><b>数学</b></td><td>微分方程平衡解的吸引性：初值微扰后是否回归</td><td class="mono" style="font-size:var(--fs-xs)">Lyapunov 函数 / 特征值实部符号</td></tr>
+          <tr><td><b>物理学</b></td><td>态在涨落下是否回归；相的稳定范围</td><td class="mono" style="font-size:var(--fs-xs)">自由能极小 / 涨落分析</td></tr>
+          <tr><td><b>工程学</b></td><td>控制系统在扰动与参数漂移下不失控的能力</td><td class="mono" style="font-size:var(--fs-xs)">增益裕度 / 相位裕度 / Lyapunov</td></tr>
+          <tr><td><b>计算机科学</b></td><td>分布式系统在故障与并发下保持一致性</td><td class="mono" style="font-size:var(--fs-xs)">共识算法与故障模型假设</td></tr>
+          <tr><td><b>生态学</b></td><td>生态系统受扰动后恢复原有结构与功能的能力（恢复力）</td><td class="mono" style="font-size:var(--fs-xs)">恢复时间 / 替代稳态的存在性</td></tr>
+          <tr><td><b>经济学</b></td><td>市场均衡在外部冲击下的回归，或从不稳定走向新均衡</td><td class="mono" style="font-size:var(--fs-xs)">比较静态 / 动态调整方程</td></tr>
+          <tr><td><b>公共卫生</b></td><td>传染病是否扩散（阈值现象）</td><td class="mono" style="font-size:var(--fs-xs)">基本传染数 R₀ 与有效传染数 Rₜ</td></tr>
+          <tr><td><b>政治学</b></td><td>政体在危机下的存续能力</td><td class="mono" style="font-size:var(--fs-xs)">无统一定量指标（争论中）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>注意最后两行：</b>同一个词进入对象更复杂、约束更少、无法重复实验的领域后，
+      判定标准会从「可计算的量」退化为「争论中的定性判断」。<b>这不是学科的缺陷，而是对象性质的反映</b>——
+      但它确实意味着：跨学科借用概念时，必须同时借用它的判定标准，否则只是修辞。
+    </div>
+
+    <h3 style="margin-top:32px">主题二 · 「信息」</h3>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>学科</th><th>「信息」在这里指什么</th><th>关键量</th></tr></thead>
+        <tbody>
+          <tr><td><b>数学 / 统计学</b></td><td>消除不确定性所需的量；参数中可被数据辨识的部分</td><td class="mono" style="font-size:var(--fs-xs)">熵 / Fisher 信息量 / 充分统计量</td></tr>
+          <tr><td><b>物理学</b></td><td>微观态的缺失知识；黑洞熵与全息原理中的面积量</td><td class="mono" style="font-size:var(--fs-xs)">S = k<sub>B</sub> ln W / S = A/4</td></tr>
+          <tr><td><b>计算机科学</b></td><td>可被编码与传输的符号序列；算法的描述长度</td><td class="mono" style="font-size:var(--fs-xs)">信道容量 / 柯尔莫哥洛夫复杂度</td></tr>
+          <tr><td><b>生物学</b></td><td>遗传密码中的可遗传指令；细胞内的信号传递</td><td class="mono" style="font-size:var(--fs-xs)">序列熵 / 信号通路增益</td></tr>
+          <tr><td><b>经济学</b></td><td>交易双方掌握的不对称知识，可被「信号」传递</td><td class="mono" style="font-size:var(--fs-xs)">信号博弈的分离均衡</td></tr>
+          <tr><td><b>传播学</b></td><td>被生产、编码、解读并产生效果的符号</td><td class="mono" style="font-size:var(--fs-xs)">无统一量（编码解码框架）</td></tr>
+          <tr><td><b>语言学</b></td><td>语言结构中的冗余与预测性（信息密度）</td><td class="mono" style="font-size:var(--fs-xs)">熵率 / 点互信息</td></tr>
+          <tr><td><b>法学</b></td><td>知情同意与告知义务所涉及的信息披露</td><td class="mono" style="font-size:var(--fs-xs)">合规标准（非量化）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 跨学科接口清单 -->
+  <section class="sec">
+    <h2><span class="num">03</span>跨学科接口清单</h2>
+    <p class="sub">只收录<b>真实发生交换</b>的接口——判断标准是：两边都在使用对方的结论或方法，而不是只有一边借用了名词。
+    「类型」一列标明交换的内容属于哪一类：<span class="tag dai">语言</span> 提供表述工具、
+    <span class="tag ind">原理</span> 提供机制约束、<span class="tag jade">手段</span> 提供实现方法、
+    <span class="tag gold">约束</span> 提供目的与边界。</p>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>接口</th><th>类型</th><th>实际交换的内容</th><th>典型成果</th></tr></thead>
+        <tbody id="bridgeTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 跨学科学习路径 -->
+  <section class="sec">
+    <h2><span class="num">04</span>四条跨学科学习路径</h2>
+    <p class="sub">如果你想同时掌握两个领域，按下面的顺序通常比同时推进更有效——因为路径设计的原则是
+    <b>先把工具学到能用的程度，再进入需要该工具的问题</b>。</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card accent-dai">
+        <div class="kicker">路径 A</div>
+        <h4>数学 → 物理学</h4>
+        <p>线性代数与常微分方程 → 经典力学（拉格朗日/哈密顿）→ 数学物理方法（复变、特殊函数）→ 量子力学 →
+        微分几何 → 广义相对论或量子场论。</p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-3);margin:0"><b>关键点：</b>不要在数学上追求完备再进物理。
+        物理会告诉你哪些数学工具真正重要——这个反馈比预先读完整本教材有效得多。</p>
+      </div>
+      <div class="card accent-ind">
+        <div class="kicker">路径 B</div>
+        <h4>数学 / 统计学 → 计算机科学</h4>
+        <p>离散数学与概率论 → 数据结构与算法 → 可计算性与复杂性 → 统计学习理论 → 机器学习 → 按方向进入
+        系统、密码学或 AI 安全。</p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-3);margin:0"><b>关键点：</b>复杂度理论给出的是<b>上界与下界</b>，
+        工程给出的是<b>常数与实现</b>。两者都不可省略，但它们的语言不同。</p>
+      </div>
+      <div class="card accent-jade">
+        <div class="kicker">路径 C</div>
+        <h4>生物学 → 化学 / 医学</h4>
+        <p>细胞生物学与遗传学 → 生物化学（蛋白质与酶）→ 有机化学基础 → 分子生物学 →
+        按方向进入药物化学、免疫学或临床研究。</p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-3);margin:0"><b>关键点：</b>化学是理解生物机制的<b>必需底层</b>，
+        但不要试图先学完化学——从「一个具体机制为什么是这样」入手，反向补齐化学。</p>
+      </div>
+      <div class="card accent-gold">
+        <div class="kicker">路径 D</div>
+        <h4>统计学 → 社会科学</h4>
+        <p>概率论 → 数理统计 → 回归与实验设计 → 因果推断（潜在结果、工具变量、断点回归、双重差分）→
+        进入经济、教育、政治或公共卫生的实证研究。</p>
+        <p style="font-size:var(--fs-sm);color:var(--ink-3);margin:0"><b>关键点：</b>社会科学的瓶颈不是统计技术，
+        而是<b>识别策略</b>。技术是通分项，制度与情境知识才是稀缺项。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="note">
+      <b>关于「跨学科」的一个提醒：</b>真正的跨学科不是把两个领域的名词并排写。
+      判断标准有三条——① 是否有一方在<b>实际使用</b>另一方的结论或方法；② 是否产生了<b>任何一方单独无法得到</b>的结果；
+      ③ 交换的是<b>技术</b>还是仅<b>隐喻</b>。第三条最常被违反：借用「熵」「场」「生态」等词作为修辞，
+      与借用其可计算内容，是完全不同的两件事。
+    </div>
+    <p style="margin-top:20px">继续浏览：<a href="index.html">学科总览</a> ·
+    <a href="../index.html">知识库总览</a> ·
+    <a href="../math/open-problems.html">未解决问题谱系</a></p>
+  </section>
+
+</main>
+
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/data/faculties.js"></script>
+<script src="../assets/data/subjects.js"></script>
+<script src="../assets/data/deep-physics.js"></script>
+<script src="../assets/data/deep-cs.js"></script>
+<script src="../assets/data/deep-chemistry.js"></script>
+<script src="../assets/data/deep-biology.js"></script>
+<script src="../assets/js/kb.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var S  = window.SUBJECTS  || [];
+  var F  = window.FACULTIES || [];
+  var DP = window.SUBJECTS_DEEP || {};
+
+  document.getElementById("heroMeta").innerHTML =
+    "<span>" + F.length + " 大门类</span><span>·</span><span>" + S.length + " 个学科</span><span>·</span>" +
+    "<span>32 条跨学科接口</span><span>·</span><span>2 个跨学科主题对照</span><span>·</span><span>4 条跨领域路径</span>";
+
+  /* ---- 01 门类与学科对照 ---- */
+  document.getElementById("facTable").innerHTML = F.map(function(f){
+    var g = S.filter(function(s){ return s.faculty === f.id; });
+    return g.map(function(s, i){
+      var d = s.deep || DP[s.id];
+      var badge = (d && d.depth === "deep") ? '<span class="tag jade">深挖</span>' : '<span class="tag">框架</span>';
+      return '<tr>' +
+        (i === 0 ? '<td rowspan="' + g.length + '" class="mono" style="background:var(--surface-sunk);font-size:var(--fs-xs);white-space:nowrap">' + f.name + '</td>' : '') +
+        '<td><b style="white-space:nowrap">' + s.name + '</b></td>' +
+        (i === 0 ? '<td rowspan="' + g.length + '" style="font-size:var(--fs-xs);color:var(--ink-3);max-width:190px">' + f.q + '</td>' : '') +
+        '<td style="font-size:var(--fs-sm)">' + s.tagline + '</td>' +
+        '<td style="white-space:nowrap">' + badge + '</td>' +
+      '</tr>';
+    }).join("");
+  }).join("");
+
+  /* ---- 03 跨学科接口 ---- */
+  var T = {
+    lang:  '<span class="tag dai">语言</span>',
+    law:   '<span class="tag ind">原理</span>',
+    tool:  '<span class="tag jade">手段</span>',
+    bound: '<span class="tag gold">约束</span>'
+  };
+  var BRIDGES = [
+    ["数学 ⇄ 物理学", "lang", "微分几何是广义相对论的语言；李群与表示论是粒子物理的分类工具；泛函分析是量子力学的基础。", "爱因斯坦场方程、标准模型的对称性分类"],
+    ["数学 ⇄ 经济学", "lang", "不动点定理用于均衡存在性；最优化与随机分析用于定价与决策。", "一般均衡存在性、Black-Scholes 定价"],
+    ["数学 ⇄ 计算机科学", "lang", "可计算性与复杂度来自数理逻辑；密码学依赖数论与代数几何；算法分析依赖组合数学。", "图灵机、NP 完全性、RSA"],
+    ["数学 ⇄ 统计学", "lang", "测度论为概率提供公理基础；渐近理论与集中不等式支撑推断。", "概率公理化、大数定律与中心极限定理"],
+    ["数理逻辑 ⇄ 计算机科学", "lang", "Curry-Howard 对应使类型检查与证明检验成为同一件事。", "Coq / Lean 中的形式化验证"],
+    ["物理学 ⇄ 化学", "law", "量子力学解释化学键与分子光谱；统计物理给出反应平衡常数。", "分子轨道理论、过渡态理论"],
+    ["物理学 ⇄ 天文学", "law", "简并压解释白矮星；核物理决定恒星燃烧序列；广义相对论测试在黑洞完成。", "恒星演化模型、引力波探测"],
+    ["物理学 ⇄ 材料科学", "law", "能带论解释导体与绝缘体之分；BCS 理论解释超导。", "半导体器件、高温超导"],
+    ["物理学 ⇄ 计算机科学", "lang", "量子力学作为计算模型；物理极限约束计算能力。", "Shor 算法、兰道尔极限"],
+    ["物理学 ⇄ 医学", "tool", "核磁共振、X 射线与粒子加速器成为诊断与治疗手段。", "MRI、PET、质子治疗"],
+    ["化学 ⇄ 生物学", "law", "酶催化机制、膜电位与能量偶联都是化学过程。", "代谢通路解析、酶动力学"],
+    ["化学 ⇄ 药学", "tool", "构效关系指导分子设计；合成路线决定药物可行性。", "靶向药物设计、全合成"],
+    ["化学 ⇄ 环境科学", "law", "污染物的迁移、转化与环境半衰期由化学性质决定。", "持久性有机污染物归趋模型"],
+    ["生物学 ⇄ 医学", "law", "病理机制来自细胞与分子生物学；临床干预以生物学为约束。", "靶向治疗、疫苗设计"],
+    ["生物学 ⇄ 农学", "law", "光合作用与养分分配决定产量；抗性演化决定植保策略。", "绿色革命、抗虫作物"],
+    ["生物学 ⇄ 计算机科学", "tool", "序列比对、系统发生树与结构预测都是算法问题。", "AlphaFold、基因组注释流水线"],
+    ["生物学 ⇄ 心理学", "law", "神经机制是认知过程的基础；行为实验约束神经模型。", "认知神经科学、电生理与成像"],
+    ["生物学 ⇄ 环境科学", "law", "生态过程与元素循环决定环境响应；生物指示物用于监测。", "生态系统服务评估、生物累积"],
+    ["计算机科学 ⇄ 语言学", "lang", "形式语法源自语言学问题；统计语言模型反向进入句法研究。", "形式语言与自动机、神经语言模型"],
+    ["计算机科学 ⇄ 经济学", "lang", "机制设计与拍卖理论用算法博弈论表述；平台规则即激励设计。", "拍卖机制、推荐系统激励"],
+    ["计算机科学 ⇄ 艺术", "tool", "生成模型改变图像与音乐的生产方式；实时图形学支撑交互艺术。", "扩散模型、实时渲染"],
+    ["计算机科学 ⇄ 法学", "bound", "数据保护、算法问责与内容治理为技术设边界。", "个人信息保护合规、算法审计"],
+    ["经济学 ⇄ 心理学", "law", "有限理性与前景理论修正了理性人假设。", "行为经济学、助推政策"],
+    ["经济学 ⇄ 政治学", "law", "制度与权力结构约束市场；经济结果反过来塑造政治联盟。", "政治经济周期、制度变迁理论"],
+    ["经济学 ⇄ 管理学", "law", "交易成本理论解释组织边界；激励设计来自代理理论。", "企业边界理论、薪酬激励设计"],
+    ["社会学 ⇄ 历史学", "lang", "社会理论为历史解释提供框架，历史材料检验结构理论。", "比较历史分析、社会变迁研究"],
+    ["社会学 ⇄ 教育学", "law", "社会分层机制解释教育不平等；学校制度参与社会再生产。", "文化资本与学业成就研究"],
+    ["政治学 ⇄ 传播学", "law", "舆论形成与政治动员依赖传播结构；媒介环境塑造政治参与。", "议程设置、竞选传播研究"],
+    ["人类学 ⇄ 考古学", "lang", "田野民族志为物质遗存解释提供当代参照（中程理论）。", "民族考古学、遗址行为解释"],
+    ["哲学 ⇄ 数学 / 逻辑学", "lang", "形式化澄清概念混乱；基础危机反过来成为哲学问题。", "集合论悖论、哥德尔定理的哲学后果"],
+    ["历史学 ⇄ 考古学", "lang", "文献与物质证据互相校验，缺一不可。", "二重证据法、年代框架建立"],
+    ["军事科学 ⇄ 运筹学 / 工程学", "tool", "运筹学诞生于反潜与护航作战；系统工程用于复杂装备研制。", "搜索理论、作战模拟、供应链优化"]
+  ];
+  document.getElementById("bridgeTable").innerHTML = BRIDGES.map(function(b){
+    return '<tr><td><b style="white-space:nowrap">' + b[0] + '</b></td><td>' + (T[b[1]] || b[1]) + '</td>' +
+      '<td style="font-size:var(--fs-sm)">' + b[2] + '</td>' +
+      '<td style="font-size:var(--fs-xs);color:var(--ink-3)">' + b[3] + '</td></tr>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

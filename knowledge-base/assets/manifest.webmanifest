@@ -1,0 +1,28 @@
+{
+  "name": "ZSK 学科知识库",
+  "short_name": "ZSK 知识库",
+  "description": "35 学科 / 9 大门类的零依赖离线知识库，含数学 5 卷专卷与 1200+ 知识点的检索索引。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "categories": ["education", "reference", "books"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

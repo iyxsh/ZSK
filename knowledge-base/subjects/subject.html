@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>学科详情 | 学科知识库</title>
+<meta name="description" content="单个学科的知识树、分支深挖、核心结果、关键人物、未解问题、常见误解、方法论与学习路径。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-in">
+    <div class="eyebrow" id="heroEyebrow">SUBJECT</div>
+    <h1 id="heroTitle">加载中…</h1>
+    <p class="lede" id="heroLede"></p>
+    <div class="meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <div id="content"></div>
+</div>
+</main>
+
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/data/faculties.js"></script>
+<script src="../assets/data/subjects.js"></script>
+<script src="../assets/data/classics.js"></script>
+<script src="../assets/data/deep-physics.js"></script>
+<script src="../assets/data/deep-cs.js"></script>
+<script src="../assets/data/deep-chemistry.js"></script>
+<script src="../assets/data/deep-biology.js"></script>
+<script src="../assets/data/subject-art.js"></script>
+<script src="../assets/js/kb.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var params = new URLSearchParams(location.search);
+  var id = params.get("id") || "physics";
+  var LIST = window.SUBJECTS || [];
+  var S = LIST.filter(function(x){ return x.id === id; })[0];
+
+  if (!S) {
+    document.getElementById("heroTitle").textContent = "未找到该学科";
+    document.getElementById("content").innerHTML =
+      '<div class="note warn">未找到 id 为「' + id + '」的学科。请返回 <a href="index.html">学科总览</a> 选择。</div>';
+    return;
+  }
+
+  var D    = S.deep || (window.SUBJECTS_DEEP || {})[id] || {};
+  var ART  = (window.SUBJECT_ART || {})[id];
+  var CL   = (window.CLASSICS || {})[id] || [];
+  var LBL  = D.labels || {};
+  var DEEP = D.depth === "deep";
+  var FAC  = (window.FACULTIES || []).filter(function(f){ return f.id === S.faculty; })[0];
+
+  function lab(k, dflt){ return LBL[k] || dflt; }
+
+  /* ---------- 头部 ---------- */
+  document.title = S.name + " | 学科知识库";
+  document.getElementById("heroEyebrow").textContent = "SUBJECT · " + S.id.toUpperCase();
+  document.getElementById("heroTitle").textContent = S.name;
+  document.getElementById("heroLede").textContent = S.intro;
+  document.getElementById("heroMeta").innerHTML =
+    "<span>" + S.tagline + "</span><span>·</span>" +
+    "<span>" + S.branches.length + " 大分支</span><span>·</span>" +
+    "<span>" + S.concepts.length + " 核心概念</span><span>·</span>" +
+    "<span>" + S.open.length + " 项未解问题</span>" +
+    (DEEP ? "<span>·</span><span>" + (D.deep || []).length + " 支深挖</span>" : "") +
+    (CL.length ? "<span>·</span><span>" + CL.length + " 种经典文献</span>" : "");
+
+  /* ---------- 节收集（自动编号，空节不渲染） ---------- */
+  var secs = [], counter = 0;
+  function add(sid, title, sub, html){
+    if (!html) return;
+    counter++;
+    secs.push({
+      id: sid, title: title, sub: sub || "", html: html,
+      num: (counter < 10 ? "0" : "") + counter
+    });
+  }
+  function esc(s){ return String(s == null ? "" : s); }
+
+  /* 01 知识树 */
+  if (S.tree && S.tree.length) {
+    add("s-tree", "知识树", "该学科的整体结构。先看这棵树，再进入下面的细节，能避免「只见树木不见森林」。",
+      '<div class="card" style="margin-top:16px"><div class="tree"><ul>' +
+      S.tree.map(function(n){
+        return '<li class="lv1"><b>' + n.n + '</b><ul>' +
+          n.c.map(function(c){ return "<li>" + c + "</li>"; }).join("") + "</ul></li>";
+      }).join("") + '</ul></div></div>');
+  }
+
+  /* 02 结构总图（仅深挖学科有） */
+  if (ART && ART.svg) {
+    add("s-map", "结构总图", "把本学科的理论层次或核心结构压缩成一张图，用于建立整体方位感。",
+      '<figure class="fig" style="margin-top:16px">' +
+        '<div class="fig-box">' + ART.svg + '</div>' +
+        (ART.cap ? '<figcaption>' + ART.cap + '</figcaption>' : '') +
+      '</figure>');
+  }
+
+  /* 03 分支板块 */
+  if (S.branches && S.branches.length) {
+    add("s-branches", "分支板块",
+      "每个分支给出定位与该分支的核心议题。" + S.branches.length + " 个分支构成了本学科的主要研究版图。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      S.branches.map(function(b){
+        return '<div class="card accent-' + S.tone + '">' +
+          '<h4>' + b.n + '</h4><p>' + b.d + '</p>' +
+          '<ul style="font-size:var(--fs-sm);margin:0;padding-left:1.3em">' +
+            b.t.map(function(t){ return "<li>" + t + "</li>"; }).join("") +
+          '</ul></div>';
+      }).join("") + '</div>');
+  }
+
+  /* 04 分支深挖 */
+  if (D.deep && D.deep.length) {
+    add("s-deep", lab("deep", "分支深挖"),
+      "对每个分支展开五项：<b>在本学科中的位置</b> → <b>核心内容</b> → <b>关键结果</b> → <b>方法工具</b> → <b>通向何处</b>。" +
+      "这五项合起来回答的是「这个分支在干什么、凭什么成立、下一步会走到哪」。",
+      D.deep.map(function(b, i){
+        return '<article class="card deep-card" style="margin-top:18px">' +
+          '<div class="deep-head">' +
+            '<span class="deep-idx">' + ("0" + (i + 1)).slice(-2) + '</span>' +
+            '<h3 style="margin:0">' + b.n + '</h3>' +
+          '</div>' +
+          (b.pos ? '<p class="deep-pos">' + b.pos + '</p>' : '') +
+          '<div class="grid g2" style="margin-top:14px">' +
+            cell("核心内容", b.core, "ol") +
+            cell("关键结果 / 定理", b.thm, "ol") +
+            cell("方法工具", b.tool, "ul") +
+            cell("关键人物", b.people, "ul") +
+          '</div>' +
+          (b.to ? '<div class="mathnote"><b>通向何处：</b>' + b.to + '</div>' : '') +
+        '</article>';
+      }).join(""));
+  }
+
+  function cell(title, arr, tag){
+    if (!arr || !arr.length) return "";
+    var inner = arr.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    return '<div class="card pad-sm deep-cell">' +
+      '<div class="deep-cell-t">' + title + '</div>' +
+      '<' + tag + ' style="margin:0;padding-left:1.25em;font-size:var(--fs-sm);line-height:1.85">' + inner + '</' + tag + '>' +
+    '</div>';
+  }
+
+  /* 04.5 核心定义（统一深度 schema 新增） */
+  if (D.defs && D.defs.length) {
+    add("s-defs", lab("defs", "核心定义"),
+      "任何学科的精确性都从定义开始。这里给出本学科最具承载力的若干定义——" +
+      "每条都说明<b>它界定的是什么</b>、<b>为什么需要它</b>，形式化表述附在末尾。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.defs.map(function(d){
+        return '<article class="card pad-sm"><h4 style="margin:0 0 8px">' + d.t + '</h4>' +
+          '<p style="margin:0;font-size:var(--fs-sm);line-height:var(--lh-loose)">' + d.d + '</p>' +
+          (d.f ? '<div class="fml" style="margin-top:8px">' + d.f + '</div>' : '') +
+        '</article>';
+      }).join("") + '</div>');
+  }
+
+  /* 05 核心方程 / 核心结果 */
+  if (D.keys && D.keys.length) {
+    add("s-keys", lab("keys", "核心方程 / 核心结果"),
+      "这些是本学科最具承载力的一小批陈述。公式或形式化表述放在每张卡片顶部——" +
+      "真正重要的是它下面的那句话：<b>它到底说明了什么</b>。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.keys.map(function(k){
+        return '<div class="card pad-sm">' +
+          '<div class="kicker" style="margin:0 0 6px">' + k.n + '</div>' +
+          (k.f ? '<div class="fml">' + k.f + '</div>' : '') +
+          '<p style="margin:' + (k.f ? "10px" : "0") + ' 0 0">' + k.d + '</p>' +
+        '</div>';
+      }).join("") + '</div>');
+  }
+
+  /* 05.5 经典例与推导（统一深度 schema 新增） */
+  if (D.examples && D.examples.length) {
+    add("s-examples", lab("examples", "经典例与推导"),
+      "定义与方程只有落到具体例子上才是「会用的」。下面每个例子都给出「为什么这样算、为什么会如此」。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.examples.map(function(e){
+        return '<article class="card pad-sm exp-card"><h4 style="margin:0 0 8px">' + e.t + '</h4>' +
+          '<p style="margin:0;font-size:var(--fs-sm);line-height:var(--lh-loose)">' + e.d + '</p></article>';
+      }).join("") + '</div>');
+  }
+
+  /* 06 核心概念 */
+  if (S.concepts && S.concepts.length) {
+    add("s-concepts", "核心概念", "掌握这些概念，就掌握了与该学科对话的词汇表。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      S.concepts.map(function(c){
+        return '<div class="card pad-sm"><h4 style="margin-bottom:6px">' + c.t + '</h4>' +
+          '<p style="margin:0">' + c.d + '</p></div>';
+      }).join("") + '</div>');
+  }
+
+  /* 07 里程碑 */
+  if (S.milestones && S.milestones.length) {
+    add("s-milestones", "里程碑", "按时间排列的关键成果，用于建立历史坐标。",
+      '<div class="tbl-wrap" style="margin-top:16px"><table>' +
+      '<thead><tr><th>年份</th><th>成果</th></tr></thead><tbody>' +
+      S.milestones.map(function(m){
+        return '<tr><td class="mono" style="white-space:nowrap">' + m.y + '</td><td>' + m.t + '</td></tr>';
+      }).join("") + '</tbody></table></div>');
+  }
+
+  /* 08 判决性实验 / 里程碑工程 */
+  if (D.exps && D.exps.length) {
+    add("s-exps", lab("exps", "经典实验 / 里程碑工程"),
+      "这些是<b>观念被改变的具体时刻</b>。「做了什么」与「改变了什么」分开写——" +
+      "因为一个实验的重要性往往不在它测出了什么数字，而在于它让哪些原本被认为理所当然的说法不再成立。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.exps.map(function(e){
+        return '<article class="card pad-sm exp-card">' +
+          '<div class="exp-top"><span class="exp-year mono">' + e.y + '</span>' +
+          '<h4 style="margin:0">' + e.n + '</h4></div>' +
+          (e.who ? '<p class="exp-who">' + e.who + '</p>' : '') +
+          '<p style="margin:8px 0 0;font-size:var(--fs-sm)">' + e.d + '</p>' +
+          (e.sig ? '<div class="mathnote" style="margin-top:10px"><b>改变了什么：</b>' + e.sig + '</div>' : '') +
+        '</article>';
+      }).join("") + '</div>');
+  }
+
+  /* 09 关键人物 */
+  if (D.people && D.people.length) {
+    add("s-people", "关键人物",
+      "只列对本学科形态产生<b>结构性影响</b>的人——即「没有他，这门学科的样子会明显不同」。" +
+      "注意许多人的贡献跨越多个领域，本表按主要归属归类。",
+      '<div class="tbl-wrap" style="margin-top:16px"><table>' +
+      '<thead><tr><th>人物</th><th>年代</th><th>主要贡献</th></tr></thead><tbody>' +
+      D.people.map(function(p){
+        return '<tr><td><b style="white-space:nowrap">' + p.n + '</b></td>' +
+          '<td class="mono" style="white-space:nowrap;font-size:var(--fs-sm)">' + p.yr + '</td>' +
+          '<td style="font-size:var(--fs-sm);color:var(--ink-2)">' + p.c + '</td></tr>';
+      }).join("") + '</tbody></table></div>');
+  }
+
+  /* 10 未解问题 */
+  var ST = {
+    open:    '<span class="st open">未解决</span>',
+    partial: '<span class="st partial">部分进展</span>',
+    solved:  '<span class="st solved">已解决</span>',
+    vague:   '<span class="st vague">表述不清</span>',
+    claims:  '<span class="st claims">有宣称待验证</span>'
+  };
+  if (S.open && S.open.length) {
+    add("s-open", "未解问题",
+      "该学科当前的前沿边界。状态徽标含义：" +
+      '<span class="st open">未解决</span> <span class="st partial">部分进展</span> ' +
+      '<span class="st solved">已解决</span> <span class="st claims">有宣称待验证</span>',
+      '<div class="tbl-wrap" style="margin-top:16px"><table>' +
+      '<thead><tr><th>问题</th><th>状态</th><th>说明</th></tr></thead><tbody>' +
+      S.open.map(function(o){
+        return '<tr><td><b>' + o.t + '</b></td><td>' + (ST[o.st] || o.st) +
+          '</td><td style="font-size:var(--fs-sm);color:var(--ink-2)">' + o.d + '</td></tr>';
+      }).join("") + '</tbody></table></div>');
+  }
+
+  /* 11 现状与前沿 */
+  if (D.frontier) {
+    add("s-frontier", "现状与前沿",
+      "把上面那些条目串成一段判断：这门学科<b>现在到底处在什么位置</b>——哪些问题在真正推进，瓶颈是技术的还是概念的。",
+      '<div class="card" style="margin-top:16px;font-size:var(--fs-md);line-height:var(--lh-loose)">' +
+        D.frontier + '</div>');
+  }
+
+  /* 12 常见误解 */
+  if (D.misc && D.misc.length) {
+    add("s-misc", "常见误解",
+      "以下说法流传很广，但都不准确或明显错误。把「为什么错」写清楚，比只给出正确答案更有用——" +
+      "因为误解通常不是无知，而是<b>把正确的直觉用错了地方</b>。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.misc.map(function(m){
+        return '<article class="card pad-sm misc-card">' +
+          '<div class="misc-wrong"><span class="misc-mark">✗</span><span>' + m.m + '</span></div>' +
+          '<div class="misc-right"><b>更准确的说法：</b>' + m.why + '</div>' +
+        '</article>';
+      }).join("") + '</div>');
+  }
+
+  /* 13 方法论特征 */
+  if (S.method && S.method.length) {
+    add("s-method", "方法论特征",
+      "每个学科都有自己「怎么做事」的默认方式。理解方法论比记住结论更重要——" +
+      "因为结论会过时，方法会迁移。",
+      '<ul class="ms-list">' +
+      S.method.map(function(m){ return "<li>" + m + "</li>"; }).join("") +
+      '</ul>');
+  }
+
+  /* 14 跨学科接口 */
+  if (D.cross && D.cross.length) {
+    add("s-cross", "跨学科接口",
+      "本学科与其他学科<b>实际发生交换的地方</b>。判断一个接口是否真实的标准很简单：" +
+      "两边是否都在使用对方的结论或方法，而不是只有一边在借用名词。",
+      '<div class="grid g2" style="margin-top:16px">' +
+      D.cross.map(function(c){
+        return '<div class="card pad-sm cross-card">' +
+          '<div class="cross-s">' + c.s + '</div>' +
+          '<p style="margin:6px 0 0;font-size:var(--fs-sm)">' + c.d + '</p>' +
+        '</div>';
+      }).join("") + '</div>');
+  }
+
+  /* 15 学习路径 */
+  if (S.path && S.path.length) {
+    add("s-path", "学习路径", "建议的学习顺序。这是一条参考路线，不是强制要求。",
+      '<div class="card" style="margin-top:16px">' +
+      S.path.map(function(p, i){
+        var col = S.tone === "cin" ? "cinnabar" : S.tone === "ind" ? "indigo" :
+                  S.tone === "gold" ? "gold" : S.tone === "jade" ? "jade" : "daiqing";
+        return '<div class="path-row"' + (i ? ' style="margin-top:14px"' : '') + '>' +
+          '<div class="path-n" style="background:var(--' + col + ')">' + (i + 1) + '</div>' +
+          '<div class="path-t">' + p + '</div></div>';
+      }).join("") + '</div>');
+  }
+
+  /* 16 经典参考 */
+  if (S.refs && S.refs.length) {
+    add("s-refs", "经典参考", "该学科公认的入门与进阶文献。",
+      '<ul class="ms-list">' +
+      S.refs.map(function(r){ return "<li>" + r + "</li>"; }).join("") +
+      '</ul>');
+  }
+
+  /* 17 经典文献 */
+  if (CL.length) {
+    add("s-classics", "经典文献",
+      "该学科的奠基性文本。为免以概述冒充原文，每条均标注 " +
+      '<span class="tag cin">原文</span>（逐字照录）或 <span class="tag gold">要义</span>（概述，正式引用须回查原著）。' +
+      '数学卷的文献体量另立专卷，见 <a href="../math/classical-texts.html">中国数学原典全文</a>。',
+      CL.map(function(e){
+        var badge = e.t === "orig" ? '<span class="tag cin">原文</span>' : '<span class="tag gold">要义</span>';
+        return '<article class="card" style="margin-top:18px">' +
+          '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">' +
+            '<div class="kicker" style="margin:0">' + e.w + '　·　' + e.a + '　·　' + e.yr + '</div>' + badge +
+          '</div>' +
+          '<p class="sub" style="margin:8px 0 12px">' + e.loc +
+            '　｜　语种：' + e.lang + '　｜　版本：' + e.src + '</p>' +
+          '<div class="orig"><p>' + e.orig + '</p></div>' +
+          (e.tr ? '<div class="tr" style="margin-top:14px"><b>译解：</b>' + e.tr + '</div>' : '') +
+          '<div class="mathnote"><b>为什么重要：</b>' + e.why + '</div>' +
+        '</article>';
+      }).join(""));
+  }
+
+  /* ---------- 深度说明 ---------- */
+  var deeped = Object.keys(window.SUBJECTS_DEEP || {}).filter(function(k){
+    return window.SUBJECTS_DEEP[k] && window.SUBJECTS_DEEP[k].depth === "deep";
+  }).map(function(k){
+    var o = LIST.filter(function(x){ return x.id === k; })[0];
+    return o ? '<a href="subject.html?id=' + k + '">' + o.name + '</a>' : k;
+  }).join("、");
+
+  var depthNote = DEEP
+    ? '<div class="note good"><b>本学科为深度梳理：</b>除知识树与分支版图外，另含分支深挖、' +
+      lab("keys", "核心方程 / 核心结果") + '、' + lab("exps", "经典实验 / 里程碑工程") + '、关键人物、常见误解与跨学科接口。' +
+      '数据以 <code>assets/data/deep-' + S.id + '.js</code> 独立存放。</div>'
+    : '<div class="note warn"><b>深度说明：</b>本学科目前为<b>框架级梳理</b>——已给出知识树、分支版图、核心概念、里程碑、' +
+      '未解问题、方法论与学习路径的骨架，但<b>尚未</b>展开到「分支深挖 / 核心结果 / 关键人物 / 常见误解」的层次。' +
+      (deeped ? '目前已完成深度梳理的学科：' + deeped + '。' : '') +
+      '本页不掩饰这一差别，是为了让你知道哪些页面可以当索引用、哪些可以当教材用。</div>';
+
+  /* ---------- 深度专卷横幅（学科声明 spoke 时渲染） ---------- */
+  var spokeHtml = "";
+  if (S.spoke) {
+    spokeHtml =
+      '<div class="vol-banner">' +
+        '<div class="glyph">卷</div>' +
+        '<div class="vb-body">' +
+          '<div class="vb-title">' + S.spoke.label + '</div>' +
+          '<div class="vb-desc">' + S.spoke.note + '</div>' +
+        '</div>' +
+        '<a class="vb-go" href="' + S.spoke.href + '">进入专卷 →</a>' +
+      '</div>' +
+      '<div class="grid g2 vol-grid">' +
+        (S.spoke.list || []).map(function(v){
+          return '<a class="card pad-sm vol-card" href="' + v.href + '">' +
+            '<div class="vol-n">' + v.label + '</div>' +
+            '<p>' + v.d + '</p>' +
+            '<span class="vol-go">阅读 →</span></a>';
+        }).join("") +
+      '</div>';
+  }
+
+  /* ---------- 渲染 ---------- */
+  var idx = LIST.indexOf(S);
+  var prev = LIST[idx - 1], next = LIST[idx + 1];
+
+  var html = depthNote + spokeHtml;
+  html += secs.map(function(s, i){
+    return '<section class="sec" id="' + s.id + '"' + (i === 0 ? ' style="margin-top:24px"' : '') + '>' +
+      '<h2><span class="num">' + s.num + '</span>' + s.title + '</h2>' +
+      (s.sub ? '<p class="sub">' + s.sub + '</p>' : '') +
+      s.html + '</section>';
+  }).join("");
+
+  html += '<section class="sec"><div class="note">' +
+    '<b>关于本页的编排：</b>本学科页采用与数学卷统一的框架，便于跨学科对照阅读。' +
+    '内容为知识梳理性质，具体结论请以专业文献为准。' +
+    (DEEP ? '<br><br><b>关于深度：</b>分支深挖部分的「关键结果」只列结论不列证明；' +
+            '「关键人物」按主要归属归类，跨领域贡献必然有遗漏。' : '') +
+    '<br><br><b>关于经典文献的引用：</b>标注为「原文」者力求逐字准确，但译文与断句仍可能因版本而异；' +
+    '标注为「要义」者为概述而非引文。凡正式引用，请回查原著通行本。</div>' +
+    '<div class="pager">' +
+      (prev ? '<a class="pager-a" href="subject.html?id=' + prev.id + '"><span>上一学科</span><b>' + prev.name + '</b></a>' : '<span></span>') +
+      (next ? '<a class="pager-a next" href="subject.html?id=' + next.id + '"><span>下一学科</span><b>' + next.name + '</b></a>' : '<span></span>') +
+    '</div>' +
+    '<p style="margin-top:20px">继续浏览：<a href="index.html">全部学科</a> · ' +
+    '<a href="map.html">学科知识地图</a> · ' +
+    '<a href="../index.html">知识库总览</a></p></section>';
+
+  document.getElementById("content").innerHTML = html;
+
+  /* ---------- 侧栏（依据实际渲染的节生成） ---------- */
+  document.getElementById("side").innerHTML =
+    '<h5>本页</h5>' +
+    secs.map(function(s, i){
+      return '<a href="#' + s.id + '"' + (i === 0 ? ' class="on"' : '') + '>' + s.title + '</a>';
+    }).join("") +
+    '<h5>其他学科</h5>' +
+    (FAC ? '<a href="index.html#fac-' + FAC.id + '">' + FAC.name + '（本门类）</a>' : '') +
+    LIST.filter(function(x){ return x.id !== S.id && x.faculty === S.faculty; }).map(function(x){
+      return '<a href="subject.html?id=' + x.id + '">' + x.name + '</a>';
+    }).join("") +
+    LIST.filter(function(x){ return x.faculty !== S.faculty; }).slice(0, 5).map(function(x){
+      return '<a href="subject.html?id=' + x.id + '">' + x.name + '</a>';
+    }).join("") +
+    '<a href="index.html">全部学科 →</a>' +
+    '<a href="map.html">学科知识地图 →</a>' +
+    ((S.spoke) ? '<h5>本学科专卷</h5><a href="' + S.spoke.href + '">' + S.spoke.label + '</a>' : "");
+})();
+</script>
+</body>
+</html>

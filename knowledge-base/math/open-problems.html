@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>卷三 · 未解决问题谱系 | 学科知识库</title>
+<meta name="description" content="千禧年七问、希尔伯特23问、兰道四问、斯梅尔18问与各分支经典未解问题，含2026前沿动态与验证状态标注。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">数学 · 卷之三 · 知识的前沿边界</div>
+    <h1>未解决问题谱系</h1>
+    <p class="lede">
+      未解问题不是数学的「漏洞」，而是它的<b>发动机</b>：一个表述清晰的猜想能让整个领域为其工作几十年。
+      本卷按六个层次收录未解问题——千禧年七问、希尔伯特 23 问、兰道四问、斯梅尔 18 问、其他问题集、各分支经典难题——
+      并对所有前沿宣称逐条标注<b>验证状态</b>。
+    </p>
+    <div class="meta">
+      <span>6 个层次</span><span>·</span><span>150+ 问题</span><span>·</span><span>状态徽标体系</span><span>·</span>
+      <span><a href="#s-2026">直达 2026 前沿动态</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="layout">
+
+  <aside class="side">
+    <h5>怎么读这一卷</h5>
+    <a href="#s-how" class="on">一个问题怎样才算解决了</a>
+    <h5>六个层次</h5>
+    <a href="#s-millennium">Ⅰ 千禧年七问</a>
+    <a href="#s-hilbert">Ⅱ 希尔伯特 23 问</a>
+    <a href="#s-landau">Ⅲ 兰道四问</a>
+    <a href="#s-smale">Ⅳ 斯梅尔 18 问</a>
+    <a href="#s-other">Ⅴ 其他问题集</a>
+    <a href="#s-classic">Ⅵ 各分支经典难题</a>
+    <h5>前沿</h5>
+    <a href="#s-2026">2026 前沿动态与验证</a>
+    <a href="#s-read">如何判断一条数学新闻</a>
+    <h5>其他</h5>
+    <a href="index.html">数学总览</a>
+    <a href="classical.html">卷一 · 古典数学</a>
+    <a href="modern.html">卷二 · 现代数学</a>
+    <a href="timeline.html">卷四 · 数学史</a>
+  </aside>
+
+  <div>
+
+  <!-- ============ 导读 ============ -->
+  <section class="sec" id="s-how" style="margin-top:0">
+    <h2><span class="num">00</span>一个问题怎样才算「解决了」</h2>
+    <p>在读任何数学新闻之前，先建立判断标准。一个猜想被提出后，只有四种可能的命运：</p>
+
+    <div class="card" style="padding:16px;overflow-x:auto">
+      <svg viewBox="0 0 680 300" width="100%" style="max-width:840px;display:block;margin:0 auto;min-width:600px"
+           font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="猜想的四种命运：被证明、被证伪、被证明不可判定、长期开放">
+        <text x="20" y="24" font-size="13" font-weight="600" fill="#1c2024">一个数学猜想的四种命运</text>
+        <text x="20" y="42" font-size="10.5" fill="#78818e">「未解决」只是其中最普遍的一种状态，而不是唯一一种</text>
+
+        <!-- 起点 -->
+        <rect x="30" y="118" width="130" height="56" rx="10" fill="#f2efe9" stroke="#cfc8ba"/>
+        <text x="95" y="143" text-anchor="middle" font-size="12" font-weight="600" fill="#46505c">猜想 / 问题</text>
+        <text x="95" y="161" text-anchor="middle" font-size="10" fill="#78818e">表述清晰、有大量证据</text>
+
+        <path d="M160 134 C 200 134, 200 86, 240 86" fill="none" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#p1)"/>
+        <path d="M160 146 C 200 146, 200 146, 240 146" fill="none" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#p1)"/>
+        <path d="M160 158 C 200 158, 200 206, 240 206" fill="none" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#p1)"/>
+        <path d="M160 168 C 200 168, 200 258, 240 258" fill="none" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#p1)"/>
+        <defs><marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs>
+
+        <rect x="242" y="60" width="410" height="52" rx="8" fill="#ecf6f0" stroke="#b6ddc8"/>
+        <text x="256" y="80" font-size="12" font-weight="600" fill="#2b7a55">① 被证明 ✓</text>
+        <text x="256" y="98" font-size="10.5" fill="#2b7a55">获得严格证明且经同行评议接受。例：费马大定理（1994）、庞加莱猜想（2003）。</text>
+
+        <rect x="242" y="120" width="410" height="52" rx="8" fill="#fdf1ef" stroke="#e6c4bf"/>
+        <text x="256" y="140" font-size="12" font-weight="600" fill="#b23a2f">② 被证伪 ✗</text>
+        <text x="256" y="158" font-size="10.5" fill="#b23a2f">找到反例。例：欧拉关于 n=4 的猜想（Noam Elkies 1988）、Mertens 猜想（1985）。反例往往比证明更有价值。</text>
+
+        <rect x="242" y="180" width="410" height="52" rx="8" fill="#eef1fc" stroke="#c6d0f0"/>
+        <text x="256" y="200" font-size="12" font-weight="600" fill="#3452b5">③ 被证明不可判定 ⊘</text>
+        <text x="256" y="218" font-size="10.5" fill="#3452b5">在给定公理系统内既不可证也不可反驳。例：连续统假设独立于 ZFC（Gödel 1940 + Cohen 1963）；希尔伯特第 10 问题（Matiyasevich 1970）。</text>
+
+        <rect x="242" y="240" width="410" height="52" rx="8" fill="#fdf6e6" stroke="#e7d5a8"/>
+        <text x="256" y="260" font-size="12" font-weight="600" fill="#a8761d">④ 长期开放（最常见）</text>
+        <text x="256" y="278" font-size="10.5" fill="#a8761d">仍未被解决，只有部分进展。例：黎曼猜想、P vs NP、Collatz 猜想、R(5,5)。</text>
+      </svg>
+    </div>
+
+    <h3>状态徽标对照</h3>
+    <p>本库对所有问题使用统一徽标，便于快速识别：</p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card pad-sm"><p style="margin:0"><span class="st solved">已解决</span> 有严格证明并被数学界接受，问题已关闭。</p></div>
+      <div class="card pad-sm"><p style="margin:0"><span class="st partial">部分进展</span> 有重要结果，但原问题未解决（最容易被误报为「解决了」的状态）。</p></div>
+      <div class="card pad-sm"><p style="margin:0"><span class="st open">未解决</span> 无实质进展或进展极其有限。</p></div>
+      <div class="card pad-sm"><p style="margin:0"><span class="st vague">表述不清</span> 问题本身太宽泛或定义不明，无法判定是否解决。</p></div>
+      <div class="card pad-sm"><p style="margin:0"><span class="st claims">有宣称待验证</span> 存在公开宣称的证明，但未经同行评议或存在争议。</p></div>
+      <div class="card pad-sm"><p style="margin:0"><span class="st open">独立性已证明</span> 问题在给定公理系统内不可判定（记为「部分进展」的一种特殊形态）。</p></div>
+    </div>
+
+    <div class="note warn">
+      <b>三个常见误判，务必避免：</b><br>
+      ① <b>把「部分结果的改进」当成「证明」</b>。例如「临界线上零点比例的下界从 41.6% 提高到 67.2%」是真实进展，
+      但它<b>不是</b>黎曼猜想的进展——黎曼猜想要求的是 100%。<br>
+      ② <b>把「预印本」当成「已解决」</b>。arXiv 上的论文未经同行评议，其中相当一部分最终被发现有错。<br>
+      ③ <b>把「AI 宣称」当成「数学界接受」</b>。机器生成的证明需要人类专家独立验证；即使形式化（Lean）验证通过，
+      也只能保证推理步骤无误，而<b>不能</b>保证形式化时对原问题的翻译是正确的。
+    </div>
+  </section>
+
+  <!-- ============ 千禧年 ============ -->
+  <section class="sec" id="s-millennium">
+    <h2><span class="num">Ⅰ</span>千禧年大奖难题（七问）</h2>
+    <p>2000 年 5 月 24 日，克雷数学研究所（Clay Mathematics Institute）公布了七个数学难题，
+    每题悬赏 <b>100 万美元</b>。这七个问题由顶尖数学家遴选，被认为是「最重要的、长期悬而未决的、且表述足够清晰的」问题。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>问题</th><th>提出</th><th>领域</th><th>问题核心</th><th>状态</th></tr></thead>
+        <tbody id="millTable"></tbody>
+      </table>
+    </div>
+
+    <h3>逐条说明</h3>
+    <div id="millCards"></div>
+
+    <div class="note good">
+      <b>关于庞加莱猜想的一个细节：</b>佩雷尔曼（Grigori Perelman）2002–2003 年在 arXiv 上发布了三篇论文，
+      证明瑟斯顿几何化定理，庞加莱猜想是其推论。数学界用了三年多时间验证（多个团队独立核查），
+      2010 年克雷研究所正式授予他百万美元奖金——他<b>拒绝接受</b>，理由据报与 Hamilton 的先前工作有关。
+      他也拒绝了 2006 年的菲尔兹奖。这是数学史上最著名的拒绝之一。
+    </div>
+
+    <div class="note warn">
+      <b>关于「四维光滑庞加莱猜想」：</b>庞加莱猜想解决的是拓扑范畴的 3 维情形。但其推广——
+      「四维拓扑球面是否可能有多个不等价的<b>光滑</b>结构」——<b>仍然未解决</b>。
+      这是很多人误以为「庞加莱猜想彻底解决后低维拓扑就没难题了」的常见错误。
+    </div>
+  </section>
+
+  <!-- ============ 希尔伯特 ============ -->
+  <section class="sec" id="s-hilbert">
+    <h2><span class="num">Ⅱ</span>希尔伯特 23 问（1900）</h2>
+    <p>1900 年 8 月 8 日，大卫·希尔伯特在巴黎国际数学家大会上提出 23 个问题（另有被撤回的第 24 问，
+    于 2000 年由历史学家 Thiele 在其手稿中发现）。他并在演讲中宣称：「<b>我们必须知道，我们必将知道</b>。」
+    ——这句话后来被哥德尔的不完备定理部分削弱，但它仍是数学精神的宣言。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>问题（简）</th><th>状态</th><th>说明 / 解决者</th></tr></thead>
+        <tbody id="hilbertTable"></tbody>
+      </table>
+    </div>
+
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card pad-sm accent-jade"><h4>已解决</h4><p style="margin:0;font-size:var(--fs-sm)">3, 6a, 7, 9, 10, 11, 13, 14, 17, 18, 19, 21 — 共 12 问有被广泛接受的解</p></div>
+      <div class="card pad-sm accent-ind"><h4>有争议</h4><p style="margin:0;font-size:var(--fs-sm)">1, 2, 5, 6b, 8c, 15, 22 — 有结果，但「是否算解决」有分歧</p></div>
+      <div class="card pad-sm accent-gold"><h4>未解决</h4><p style="margin:0;font-size:var(--fs-sm)">8a（黎曼猜想）, 8b（哥德巴赫与孪生素数）, 12, 16, 20</p></div>
+      <div class="card pad-sm"><h4>表述不清</h4><p style="margin:0;font-size:var(--fs-sm)">4, 23 — 过于宽泛，无法判定是否解决</p></div>
+    </div>
+
+    <div class="note">
+      <b>为什么「是否算解决」会有争议？</b>因为希尔伯特的问题往往表述宽泛，而数学在百年间发展了新的语境。
+      典型例子是第 2 问（算术公理的相容性）：哥德尔证明了在算术自身内部无法证明其相容性（第二不完备定理），
+      Gentzen 则在更强的系统（加上 ε₀ 的超限归纳）中给出了证明。这算不算「解决」？
+      取决于你如何理解希尔伯特的原意。这类问题正是数学史与数学哲学的研究对象。
+    </div>
+  </section>
+
+  <!-- ============ 兰道 ============ -->
+  <section class="sec" id="s-landau">
+    <h2><span class="num">Ⅲ</span>兰道四问（1912）</h2>
+    <p>1912 年，德国数学家爱德蒙·兰道（Edmund Landau）在国际数学家大会上提出四个关于素数的简单问题。
+    他的评价是：这些问题「<b>在当前的数学状态下无法攻破，但仍可能在不太遥远的将来被解决</b>」。
+    ——一百多年过去，四个问题<b>全部仍然开放</b>，这本身就是对素数结构之深的注脚。</p>
+    <div id="landauCards" class="grid g2" style="margin-top:16px"></div>
+    <div class="note good">
+      <b>相关的真实进展：</b>张益唐 2013 年证明「存在无穷多对间隔小于 7000 万的素数」（后经 Polymath 项目优化到 246，再优化到约 212），
+      这虽未解决孪生素数猜想（间隔需为 2），但首次证明了<b>素数间隔有界</b>，被称为数论界数十年来最大突破之一。
+      陈景润 1966 年证明的「1+2」（每个充分大的偶数可表示为一个素数加一个半素数）也是哥德巴赫猜想方向的重要成果。
+    </div>
+  </section>
+
+  <!-- ============ 斯梅尔 ============ -->
+  <section class="sec" id="s-smale">
+    <h2><span class="num">Ⅳ</span>斯梅尔 18 问（1998）</h2>
+    <p>1998 年，菲尔兹奖得主斯蒂芬·斯梅尔响应国际数学联盟的号召，提出了面向 21 世纪的 18 个问题。
+    与希尔伯特不同，斯梅尔的问题大量集中在<b>动力系统、计算复杂度与计算数学</b>上，
+    反映了他对「数学与计算的关系」的重视——他甚至把「智能的极限」作为第 18 问。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>问题</th><th>状态</th><th>说明</th></tr></thead>
+        <tbody id="smaleTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 其他问题集 ============ -->
+  <section class="sec" id="s-other">
+    <h2><span class="num">Ⅴ</span>其他重要问题集</h2>
+    <p>除上述四份著名清单外，还有多份由个人或机构提出的问题集。它们的价值在于覆盖面更广、更贴近活跃研究。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>问题集</th><th>题数</th><th>提出者</th><th>年份</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td><b>Thurston 的 24 问</b></td><td class="mono">24</td><td>William Thurston</td><td class="mono">1982</td><td>三维流形与几何化纲领；大部分已被解决，仅少数仍开放</td></tr>
+          <tr><td><b>Simon 问题</b></td><td class="mono">15</td><td>Barry Simon</td><td class="mono">2000</td><td>数学物理方向（量子力学数学基础、谱理论）</td></tr>
+          <tr><td><b>DARPA 数学挑战</b></td><td class="mono">23</td><td>美国国防高级研究计划局</td><td class="mono">2007</td><td>应用导向（计算、优化、数据）</td></tr>
+          <tr><td><b>Erdős 问题集</b></td><td class="mono">&gt;1220</td><td>Paul Erdős</td><td class="mono">1930s–90s</td><td>组合、数论、图论；约一半已解决，且大量悬赏（10–10000 美元）</td></tr>
+          <tr><td><b>Kourovka 笔记本</b></td><td class="mono">数百</td><td>群论界集体</td><td class="mono">1965–</td><td>群论未解问题，定期更新，是群论研究的必备参考</td></tr>
+          <tr><td><b>Sverdlovsk 笔记本</b></td><td class="mono">数百</td><td>半群论界</td><td class="mono">1965–</td><td>半群理论问题，每 2–4 年更新</td></tr>
+          <tr><td><b>Dniester 笔记本</b></td><td class="mono">数百</td><td>代数学界</td><td class="mono">—</td><td>环论与模论问题</td></tr>
+          <tr><td><b>Erlagol 笔记本</b></td><td class="mono">—</td><td>代数与模型论界</td><td class="mono">—</td><td>代数与模型论问题</td></tr>
+          <tr><td><b>Open Problems Project</b></td><td class="mono">—</td><td>计算几何界</td><td class="mono">—</td><td>计算几何开放问题，持续维护</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 分支经典 ============ -->
+  <section class="sec" id="s-classic">
+    <h2><span class="num">Ⅵ</span>各分支经典未解问题</h2>
+    <p>下面按数学分支列出未解问题。这些问题是数学研究的日常素材，比千禧年问题更贴近活跃工作。
+    每条都给出问题陈述与当前最好结果。</p>
+    <div id="classicList"></div>
+    <div class="note">
+      <b>完整的未解问题列表</b>见维基百科 "List of unsolved problems in mathematics" 与 Wolfram MathWorld 的 Unsolved Problems 页面。
+      本库按分支整理其中最著名者，侧重于「陈述简单但未解决」与「有明确应用意义」两类。
+    </div>
+  </section>
+
+  <!-- ============ 2026 前沿 ============ -->
+  <section class="sec" id="s-2026">
+    <h2><span class="num">Ⅶ</span>2026 前沿动态与验证状态</h2>
+    <div class="note warn">
+      <b>本节的重要性与限定：</b>2025–2026 年间，多家 AI 实验室公开宣称在长期未解问题上取得进展，
+      相关报道密集出现。但<b>绝大多数宣称尚未经过数学界的独立验证</b>，部分已出现明显争议。
+      本节的每一条都给出<b>验证状态</b>标注，读者不应把「有媒体报道」等同于「已被接受」。
+      本库的立场是：<b>以同行评议与数学界共识为唯一判定标准</b>。
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>动态</th><th>宣称内容</th><th>验证状态</th><th>评估</th></tr></thead>
+        <tbody id="newsTable"></tbody>
+      </table>
+    </div>
+
+    <h3>如何理性看待这些宣称</h3>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card pad-sm accent-jade">
+        <h4>真实进展的样子</h4>
+        <p style="margin:0">典型如「黎曼 ζ 函数临界线上零点比例下界从 41.6% 提高到 67.2%」：
+        这是一个<b>已有技术路线的定量改进</b>，有明确的前人工作、可复现的计算路径、以及被专家核查的过程。
+        这类进展是真实的，但需要正确理解它的<b>范围</b>——它不是黎曼猜想本身的进展。</p>
+      </div>
+      <div class="card pad-sm accent-cinnabar" style="border-top:3px solid var(--cinnabar)">
+        <h4>需要警惕的信号</h4>
+        <p style="margin:0">① 结论先行、细节后补；② 依赖「未公开的内部模型」，他人无法复现；
+        ③ 宣称「解决了 X 的一个变体」但标题写成「解决了 X」；④ 涉及优先权争议（多方几乎同时宣称同一结果）；
+        ⑤ 未在正式期刊发表，仅通过社交媒体或新闻稿发布。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 如何判断 ============ -->
+  <section class="sec" id="s-read">
+    <h2><span class="num">Ⅷ</span>如何判断一条数学新闻</h2>
+    <p>作为非专业读者，你不需要自己验证证明，但可以用下面这份清单来过滤掉大部分噪音。</p>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card accent-dai">
+        <h4>五问清单</h4>
+        <ol style="font-size:var(--fs-sm)">
+          <li><b>同行评议了吗？</b>没有 → 保持怀疑。</li>
+          <li><b>谁在说「解决了」？</b>是作者本人、新闻稿，还是独立专家？</li>
+          <li><b>是关于「变体」还是「原问题」？</b>绝大多数宣称是在强化条件后的变体上。</li>
+          <li><b>有其他专家独立确认吗？</b>数学界通常需要数月到数年验证一个重大结果。</li>
+          <li><b>历史模式是什么？</b>重大突破通常来自该领域的活跃研究者，且与已有技术路线有连续性。</li>
+        </ol>
+      </div>
+      <div class="card accent-gold">
+        <h4>可信度分级（本库采用）</h4>
+        <ul style="font-size:var(--fs-sm)">
+          <li><b>已证实</b>：发表于高水平期刊，经同行评议，无重大争议</li>
+          <li><b>基本接受</b>：预印本 + 多位专家公开确认 + 一段时间无反驳</li>
+          <li><b>待验证</b>：有具体证明文本，但未经独立核查</li>
+          <li><b>存疑</b>：证明细节无法获取，或已有专家指出问题</li>
+          <li><b>传闻</b>：仅见于新闻报道或社交媒体，无证明文本</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note good">
+      <b>一个反直觉但重要的观察：</b>即使某个 AI 系统真的证明了千禧年难题，
+      「数学被解决完了」的担忧也是误解。数学的开放性不来自「还有多少问题没解」，
+      而来自<b>解决一个问题通常会打开十个新问题</b>——庞加莱猜想被证明后催生了整个几何化理论的深入研究，
+      费马大定理的证明催生了模性提升定理这一独立研究领域。数学的边界是扩张的，不是收缩的。
+    </div>
+  </section>
+
+  </div>
+</div>
+</main>
+
+<script src="../assets/data/math-open.js"></script>
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/js/kb.js"></script>
+<script>
+/* ================= 渲染 ================= */
+(function(){
+  var O = window.MATH_OPEN || {};
+  var MILL = O.MILL || [], HILB = O.HILB || [], LANDAU = O.LANDAU || [],
+      SMALE = O.SMALE || [], CLASSIC = O.CLASSIC || [], NEWS = O.NEWS || [];
+
+  var stMap = {
+    open:    '<span class="st open">未解决</span>',
+    solved:  '<span class="st solved">已解决</span>',
+    partial: '<span class="st partial">部分进展</span>',
+    vague:   '<span class="st vague">表述不清</span>',
+    claims:  '<span class="st claims">有宣称待验证</span>'
+  };
+
+  // 千禧年表
+  document.getElementById("millTable").innerHTML = MILL.map(function(m){
+    return '<tr><td><b>'+m.n+'</b></td><td class="mono">'+m.y+'</td><td><span class="tag dai">'+m.f+'</span></td><td>'+m.core+'</td><td>'+stMap[m.st]+'</td></tr>';
+  }).join("");
+
+  // 千禧年卡片
+  document.getElementById("millCards").innerHTML = MILL.map(function(m){
+    var cls = m.st==="solved" ? "jade" : "gold";
+    return '<div class="card accent-'+cls+'" style="margin-top:14px">'+
+      '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">'+
+        '<h4 style="margin:0;font-size:var(--fs-md)">'+m.n+'</h4>'+
+        '<span class="tag dai">'+m.f+'</span>'+ stMap[m.st] +
+      '</div>'+
+      '<p style="margin:10px 0 6px"><b>问题：</b>'+m.core+'</p>'+
+      '<p style="margin:0 0 6px">'+m.d+'</p>'+
+      '<p style="margin:0;color:var(--ink-3);font-size:var(--fs-sm)"><b>为什么重要：</b>'+m.why+'</p>'+
+    '</div>';
+  }).join("");
+
+  // 希尔伯特表
+  document.getElementById("hilbertTable").innerHTML = HILB.map(function(h){
+    return '<tr><td class="mono">'+h[0]+'</td><td>'+h[1]+'</td><td>'+stMap[h[2]]+'</td><td style="font-size:var(--fs-sm)">'+h[3]+'</td></tr>';
+  }).join("");
+
+  // 兰道
+  document.getElementById("landauCards").innerHTML = LANDAU.map(function(l){
+    return '<div class="card accent-gold">'+
+      '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">'+
+        '<h4 style="margin:0">'+l[0]+'</h4>'+stMap[l[3]]+'</div>'+
+      '<p style="margin:10px 0 6px"><b>问题：</b>'+l[1]+'</p>'+
+      '<p style="margin:0;font-size:var(--fs-sm);color:var(--ink-2)"><b>最好结果：</b>'+l[2]+'</p>'+
+    '</div>';
+  }).join("");
+
+  // 斯梅尔
+  document.getElementById("smaleTable").innerHTML = SMALE.map(function(s){
+    return '<tr><td class="mono">'+s[0]+'</td><td><b>'+s[1]+'</b></td><td>'+stMap[s[2]]+'</td><td style="font-size:var(--fs-sm)">'+s[3]+'</td></tr>';
+  }).join("");
+
+  // 分支经典
+  document.getElementById("classicList").innerHTML = CLASSIC.map(function(g){
+    return '<h3 style="margin-top:28px">'+g[0]+'</h3>'+
+      '<div class="tbl-wrap"><table><thead><tr><th>问题</th><th>陈述</th><th>状态</th><th>当前最好结果 / 说明</th></tr></thead><tbody>'+
+      g[1].map(function(r){
+        return '<tr><td><b>'+r[0]+'</b></td><td style="font-size:var(--fs-sm)">'+r[1]+'</td><td>'+stMap[r[2]]+'</td>'+
+          '<td style="font-size:var(--fs-sm);color:var(--ink-2)">'+(r[3]||"—")+'</td></tr>';
+      }).join("")+
+      '</tbody></table></div>';
+  }).join("");
+
+  // 2026 动态
+  function newsBadge(s){
+    if (s.indexOf("已证实")>=0) return '<span class="st solved">已证实</span>';
+    if (s.indexOf("基本接受")>=0) return '<span class="st solved">基本接受</span>';
+    if (s.indexOf("存疑")===0) return '<span class="st claims">存疑</span>';
+    if (s.indexOf("传闻")===0) return '<span class="st" style="background:var(--surface-sunk);color:var(--ink-3)">传闻</span>';
+    if (s.indexOf("待验证")===0) return '<span class="st partial">待验证</span>';
+    return '<span class="st partial">'+s+'</span>';
+  }
+  document.getElementById("newsTable").innerHTML = NEWS.map(function(n){
+    return '<tr><td><b>'+n[0]+'</b></td><td style="font-size:var(--fs-sm)">'+n[1]+'</td><td>'+newsBadge(n[2])+'</td>'+
+      '<td style="font-size:var(--fs-sm);color:var(--ink-2)">'+n[3]+'</td></tr>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* ============================================================
+   学科知识库 · 章节与知识点样式（R15 新增）
+   覆盖：.ch-toggle / .chapter / .sub / .kp 系列 / .ch-pit / .ch-next / .ch-books
+   设计基调：与 kb.css 既有令牌一致（宣纸底 + 墨色字 + 三色语义）
+   kind 语义配色：定义=黛青 / 定理=靛蓝 / 例题=青玉 / 反例=朱砂 / 史注=藤黄
+   ============================================================ */
+
+/* ---------- 1. 展开按钮 ---------- */
+.ch-toggle {
+  display: flex; align-items: center; gap: var(--sp-3);
+  width: 100%; margin: var(--sp-4) 0 0; padding: 10px 14px;
+  font-family: var(--sans); font-size: var(--fs-sm); font-weight: 600;
+  color: var(--daiqing); background: var(--daiqing-bg);
+  border: 1px solid color-mix(in srgb, var(--daiqing) 26%, transparent);
+  border-radius: var(--r-md); cursor: pointer; text-align: left;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.ch-toggle:hover { background: color-mix(in srgb, var(--daiqing) 12%, var(--daiqing-bg)); border-color: var(--daiqing); }
+.ch-toggle:focus-visible { outline: 2px solid var(--daiqing); outline-offset: 2px; }
+.ch-toggle[aria-expanded="true"] { background: var(--surface); border-color: var(--rule-strong); color: var(--ink); }
+.ch-toggle .tg-t { flex: 0 0 auto; }
+.ch-toggle .tg-m {
+  flex: 1 1 auto; font-weight: 400; color: var(--ink-3);
+  font-variant-numeric: tabular-nums; letter-spacing: .01em;
+}
+.ch-toggle .tg-x { flex: 0 0 auto; font-size: var(--fs-md); line-height: 1; color: var(--ink-3); }
+
+/* ---------- 2. 章节容器 ---------- */
+.chapter {
+  margin-top: var(--sp-4); padding: var(--sp-5);
+  background: var(--paper-2);
+  border: 1px solid var(--rule); border-left: 3px solid var(--daiqing);
+  border-radius: var(--r-md);
+}
+.chapter[hidden] { display: none; }
+
+.ch-lead {
+  font-size: var(--fs-sm); line-height: var(--lh-loose);
+  color: var(--ink-2); margin: 0 0 var(--sp-4);
+}
+.ch-lead > p { margin: 0 0 var(--sp-3); }
+.ch-lead > p:last-child { margin-bottom: 0; }
+.ch-lead b { color: var(--ink); }
+
+/* ---------- 3. 章节目录（子节内链） ---------- */
+.ch-toc {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4);
+  background: var(--surface); border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-sm); font-size: var(--fs-xs); line-height: 1.9;
+}
+.ch-toc .toc-h {
+  flex: 0 0 100%; font-family: var(--sans); font-weight: 700;
+  font-size: var(--fs-xs); color: var(--ink-3); letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 2px;
+}
+.ch-toc a {
+  color: var(--daiqing); text-decoration: none;
+  border-bottom: 1px solid transparent; padding-bottom: 1px;
+  transition: border-color .14s ease, color .14s ease;
+}
+.ch-toc a:hover { border-bottom-color: var(--daiqing); }
+.ch-toc a b {
+  display: inline-block; min-width: 1.35em; margin-right: .35em;
+  font-family: var(--mono); font-size: .92em; font-weight: 700;
+  color: var(--ink-3); text-align: right;
+}
+.ch-toc a:target b, .ch-toc a:hover b { color: var(--daiqing); }
+
+/* ---------- 4. 子节 ---------- */
+.chapter .sub {
+  margin: 0 0 var(--sp-6); scroll-margin-top: 84px;   /* 供内链跳转留出吸顶空间 */
+}
+.chapter .sub:last-child { margin-bottom: 0; }
+.chapter .sub > h6 {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-2);
+  margin: 0 0 var(--sp-4); padding: 0 0 var(--sp-2);
+  font-family: var(--sans); font-size: var(--fs-md); font-weight: 700;
+  color: var(--ink); border-bottom: 2px solid var(--daiqing);
+}
+.chapter .sub > h6 .sn {
+  flex: 0 0 auto; font-family: var(--mono); font-size: var(--fs-sm);
+  font-weight: 700; color: var(--daiqing);
+}
+.chapter .sub > h6 .sn-kp {
+  margin-left: auto; flex: 0 0 auto;
+  font-size: var(--fs-xs); font-weight: 400; color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.chapter .sub > .sp {
+  margin: 0 0 var(--sp-4); font-size: var(--fs-sm); line-height: var(--lh-loose);
+  color: var(--ink-2);
+}
+.chapter .sub > .sp > p { margin: 0 0 var(--sp-3); }
+.chapter .sub > .sp > p:last-child { margin-bottom: 0; }
+
+/* ---------- 5. 知识点卡片 ---------- */
+.kp {
+  position: relative;
+  margin: 0 0 var(--sp-4); padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--rule); border-radius: var(--r-sm);
+  scroll-margin-top: 84px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.kp:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-1); }
+.kp:last-child { margin-bottom: 0; }
+.kp.kp-hit {                    /* 深链接命中时的高亮 */
+  border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg);
+  animation: kpHit 1.6s ease-out 1;
+}
+@keyframes kpHit {
+  0%   { background: var(--gold-bg); }
+  100% { background: var(--surface); }
+}
+
+/* 知识点标题行 */
+.kp .kp-t {
+  display: flex; align-items: baseline; gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+}
+.kp .kp-anchor {
+  flex: 0 0 auto; order: -1;
+  font-family: var(--mono); font-size: var(--fs-sm); font-weight: 700;
+  color: var(--rule-strong); text-decoration: none;
+  opacity: 0; transition: opacity .14s ease, color .14s ease;
+}
+.kp:hover .kp-anchor, .kp .kp-anchor:focus-visible { opacity: 1; }
+.kp .kp-anchor:hover { color: var(--daiqing); }
+.kp .kdt {
+  flex: 1 1 auto; font-family: var(--sans);
+  font-size: var(--fs-sm); font-weight: 700; line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+/* kind 徽标 —— 语义配色 */
+.kd {
+  flex: 0 0 auto;
+  display: inline-block; min-width: 3.1em; padding: 1px 7px;
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700;
+  line-height: 1.65; text-align: center; letter-spacing: .04em;
+  border-radius: var(--r-sm); white-space: nowrap;
+}
+.kd-def { color: var(--daiqing); background: var(--daiqing-bg); border: 1px solid color-mix(in srgb, var(--daiqing) 28%, transparent); }
+.kd-thm, .kd-prop, .kd-lem, .kd-cor { color: var(--indigo); background: var(--indigo-bg); border: 1px solid color-mix(in srgb, var(--indigo) 28%, transparent); }
+.kd-ex  { color: var(--jade);   background: var(--jade-bg);     border: 1px solid color-mix(in srgb, var(--jade) 28%, transparent); }
+.kd-ctr { color: var(--cinnabar); background: var(--cinnabar-bg); border: 1px solid color-mix(in srgb, var(--cinnabar) 28%, transparent); }
+.kd-rmk, .kd-hist { color: var(--gold); background: var(--gold-bg); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+
+/* 正文块 */
+.kp .kp-d,
+.kp .kp-st,
+.kp .kp-pf,
+.kp .kp-note {
+  font-size: var(--fs-sm); line-height: var(--lh-loose);
+  color: var(--ink-2);
+}
+.kp .kp-d { margin: 0 0 var(--sp-3); }
+.kp .kp-d:last-child { margin-bottom: 0; }
+.kp .kp-d > p { margin: 0 0 var(--sp-2); }
+.kp .kp-d > p:last-child { margin-bottom: 0; }
+
+/* 陈述块：靛蓝左侧竖线 */
+.kp .kp-st {
+  position: relative; margin: 0 0 var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  background: var(--indigo-bg); border-left: 3px solid var(--indigo);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  color: var(--ink);
+}
+
+/* 证明块：黛青虚线边框 */
+.kp .kp-pf {
+  position: relative; margin: var(--sp-3) 0;
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  background: var(--surface-sunk);
+  border: 1px dashed color-mix(in srgb, var(--daiqing) 42%, transparent);
+  border-radius: var(--r-sm);
+}
+.kp .kp-pf::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--daiqing); border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+
+/* 附注块：藤黄左边框 */
+.kp .kp-note {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  background: var(--gold-bg); border-left: 3px solid var(--gold);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--ink-2);
+}
+
+/* 块内标签 */
+.kp .lbl {
+  display: inline-block; margin-right: .55em; padding: 0 5px;
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: .06em; border-radius: 3px; vertical-align: 1px;
+  white-space: nowrap;
+}
+.kp .kp-st  .lbl { color: var(--surface); background: var(--indigo); }
+.kp .kp-pf  .lbl { color: var(--surface); background: var(--daiqing); }
+.kp .kp-note .lbl { color: var(--surface); background: var(--gold); }
+.kp .kp-d   .lbl { color: var(--ink-2); background: var(--surface-sunk); border: 1px solid var(--rule); }
+
+/* 知识点内的行内代码与强调 */
+.kp code, .ch-lead code, .ch-pit code, .chapter .sp code {
+  padding: .08em .34em; margin: 0 .06em;
+  font-family: var(--mono); font-size: .9em;
+  color: var(--daiqing); background: var(--daiqing-bg);
+  border: 1px solid color-mix(in srgb, var(--daiqing) 16%, transparent);
+  border-radius: 3px; white-space: nowrap;
+}
+.kp b, .ch-lead b, .ch-pit b, .chapter .sp b { color: var(--ink); font-weight: 700; }
+.kp em { font-style: normal; color: var(--cinnabar); font-weight: 600; }
+.kp sup, .kp sub { font-size: .72em; line-height: 0; }
+.kp mark { background: var(--gold-bg); color: var(--ink); padding: 0 2px; border-radius: 2px; }
+
+/* 知识点内的列表（数据中偶用） */
+.kp ul, .kp ol { margin: var(--sp-2) 0; padding-left: 1.5em; }
+.kp li { margin: 2px 0; }
+
+/* ---------- 6. 常见误解与陷阱 ---------- */
+.ch-pit {
+  margin: var(--sp-5) 0 0; padding: var(--sp-4);
+  background: var(--cinnabar-bg);
+  border: 1px solid color-mix(in srgb, var(--cinnabar) 26%, transparent);
+  border-left: 3px solid var(--cinnabar); border-radius: var(--r-sm);
+}
+.ch-pit > .ch-h { margin: 0 0 var(--sp-3); }
+.ch-pit > ul { margin: 0; padding: 0; list-style: none; }
+.ch-pit > ul > li {
+  position: relative; margin: 0 0 var(--sp-3); padding: 0 0 0 1.6em;
+  font-size: var(--fs-sm); line-height: var(--lh-loose); color: var(--ink-2);
+}
+.ch-pit > ul > li:last-child { margin-bottom: 0; }
+.ch-pit > ul > li::before {
+  content: "✕"; position: absolute; left: .15em; top: .12em;
+  font-size: var(--fs-xs); font-weight: 700; color: var(--cinnabar);
+}
+.ch-pit > ul > li > b { display: block; margin-bottom: 2px; color: var(--cinnabar); }
+
+/* ---------- 7. 学完可继续 ---------- */
+.ch-next {
+  margin: var(--sp-5) 0 0; padding: var(--sp-4);
+  background: var(--surface); border: 1px solid var(--rule);
+  border-left: 3px solid var(--jade); border-radius: var(--r-sm);
+}
+.ch-next > ul { margin: 0; padding: 0; list-style: none; }
+.ch-next > ul > li {
+  margin: 0 0 var(--sp-2); padding-left: 1.35em; position: relative;
+  font-size: var(--fs-sm); line-height: var(--lh-loose); color: var(--ink-2);
+}
+.ch-next > ul > li:last-child { margin-bottom: 0; }
+.ch-next > ul > li::before {
+  content: "→"; position: absolute; left: 0; color: var(--jade); font-weight: 700;
+}
+.ch-next > ul > li > b { color: var(--ink); }
+.ch-next .nx-d { display: block; color: var(--ink-3); font-size: var(--fs-xs); }
+
+/* ---------- 8. 本章细粒度文献 ---------- */
+.ch-books {
+  margin: var(--sp-5) 0 0; padding: var(--sp-4);
+  background: var(--surface); border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold); border-radius: var(--r-sm);
+}
+.ch-books .ch-h { margin: 0 0 var(--sp-3); }
+.ch-books .ch-bk { margin: 0; padding: 0; list-style: none; }
+.ch-books .ch-bk > li {
+  margin: 0 0 var(--sp-3); padding: 0 0 0 1.35em; position: relative;
+  font-size: var(--fs-sm); line-height: var(--lh-loose); color: var(--ink-2);
+}
+.ch-books .ch-bk > li:last-child { margin-bottom: 0; }
+.ch-books .ch-bk > li::before {
+  content: "❖"; position: absolute; left: 0; top: .05em;
+  font-size: var(--fs-xs); color: var(--gold);
+}
+.ch-books .bk-a { color: var(--ink); font-weight: 600; }
+.ch-books .bk-c { display: block; color: var(--ink-2); }
+.ch-books .bk-n { display: block; color: var(--ink-3); font-size: var(--fs-xs); }
+
+/* ---------- 9. 章节小节标题（ch-h 通用） ---------- */
+.ch-h {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- 10. 响应式 ---------- */
+@media (max-width: 640px) {
+  .chapter { padding: var(--sp-4) var(--sp-3); border-left-width: 2px; }
+  .kp { padding: var(--sp-3); }
+  .kp .kp-t { flex-wrap: wrap; }
+  .kp .kdt { flex: 1 1 100%; order: 2; }
+  .chapter .sub > h6 { font-size: var(--fs-base); }
+  .ch-toggle { flex-wrap: wrap; }
+  .ch-toggle .tg-m { flex: 1 1 100%; order: 3; font-size: var(--fs-xs); }
+}
+
+/* ---------- 11. 打印 ---------- */
+@media print {
+  .ch-toggle { display: none !important; }
+  .chapter { border-left-width: 2px; break-inside: auto; }
+  .chapter[hidden] { display: block !important; }   /* 打印时强制展开 */
+  .kp { break-inside: avoid; box-shadow: none; }
+  .kp .kp-anchor { display: none; }
+}

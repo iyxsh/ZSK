@@ -1,0 +1,20 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Python / Node build artifacts
+__pycache__/
+*.pyc
+.node_modules/
+.venv/
+
+# Logs / temp
+*.log
+tmp/
+temp/
+
+# Visual baseline screenshots from browser_test.js (regenerable)
+docs/preview/

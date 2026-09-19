@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23b23a2f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2238%22%20font-family%3D%22serif%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3E%E7%9F%A5%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="manifest" href="../assets/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZSK 知识库">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+<title>现代数学知识体系 · 五层结构 | 学科知识库</title>
+<meta name="description" content="现代数学的五层知识体系：基础层、核心层、主层、进阶层、前沿交叉，共 65 个分支。每个分支给出前置依赖、核心内容、关键定理、核心定义与公式、例·为什么重要、证明思路·为何成立，以及经考据的权威文献（作者/书名/年份/出版社/覆盖）。另附依赖图、统一主题、证明方法、里程碑、学习路线与 MSC2020 对照作为附录。">
+<link rel="stylesheet" href="../assets/css/kb.css">
+<link rel="stylesheet" href="../assets/css/kb-chapter.css">
+<style>
+  /* 本页专用：分支卡片 */
+  .branch { border-left: 3px solid var(--rule-strong); }
+  .branch h4 { font-family: var(--serif); font-size: var(--fs-md); margin-bottom: 2px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .branch h4 small { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); font-weight: 400; }
+  .branch .deps { font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px dotted var(--rule); }
+  .branch h5 { font-family: var(--sans); font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3); margin: var(--sp-3) 0 5px; text-transform: uppercase; }
+  .branch ul { margin: 0 0 var(--sp-2); padding-left: 1.2em; font-size: var(--fs-sm); color: var(--ink-2); }
+  .branch li { margin-bottom: 2px; }
+  .branch .thm-list { margin: 0; font-size: var(--fs-sm); }
+  .branch .thm-list dt { font-family: var(--serif); color: var(--daiqing); font-weight: 600; }
+  .branch .thm-list dd { margin: 0 0 4px; color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.6; }
+  .branch .defs { margin: 0; font-size: var(--fs-sm); }
+  .branch .defs dt { font-family: var(--serif); color: var(--daiqing); font-weight: 600; }
+  .branch .defs dd { margin: 0 0 5px; color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.74; overflow-wrap: anywhere; }
+  .branch ul.ex { margin: 0 0 var(--sp-2); padding-left: 1.2em; font-size: var(--fs-xs); color: var(--ink-2); }
+  .branch ul.ex li { margin-bottom: 4px; line-height: 1.74; overflow-wrap: anywhere; }
+  .branch ul.ex li::marker { color: var(--jade); }
+  .branch ul.pf { margin: 0 0 var(--sp-2); padding-left: 1.2em; font-size: var(--fs-xs); color: var(--ink-2); }
+  .branch ul.pf li { margin-bottom: 4px; line-height: 1.74; overflow-wrap: anywhere; }
+  .branch ul.pf li::marker { color: var(--indigo); }
+  .branch ul.refs { margin: 0 0 var(--sp-2); padding-left: 0; list-style: none; font-size: var(--fs-xs); }
+  .branch ul.refs li { margin-bottom: 5px; line-height: 1.66; overflow-wrap: anywhere; border-left: 2px solid var(--rule); padding-left: 8px; }
+  .branch ul.refs .ra { font-weight: 600; color: var(--ink); }
+  .branch ul.refs .rt { font-style: italic; }
+  .branch ul.refs .ry { color: var(--ink-3); }
+  .branch ul.refs .rc { display: block; color: var(--ink-3); }
+
+  /* 分支章节（方案甲）：子节 + 知识点 */
+  .chapter { margin: var(--sp-4) 0 0; border-top: 1px dashed var(--rule); padding-top: var(--sp-3); }
+  .chapter .ch-lead { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.78; margin: 0 0 var(--sp-3); padding: 8px 10px; background: var(--bg-2); border-left: 3px solid var(--daiqing); border-radius: 0 6px 6px 0; }
+  .chapter .ch-toc { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 0 var(--sp-3); line-height: 1.9; }
+  .chapter .ch-toc a { color: var(--daiqing); text-decoration: none; border-bottom: 1px dotted var(--rule-strong); }
+  .chapter .sub { margin: var(--sp-4) 0 0; }
+  .chapter .sub > h6 { font-family: var(--serif); font-size: var(--fs-sm); color: var(--ink); margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+  .chapter .sub > h6 .sn { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: var(--daiqing); color: #fff; font-size: var(--fs-xs); font-family: var(--sans); flex: 0 0 auto; }
+  .chapter .sub > .sp { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.78; margin: 0 0 var(--sp-2); }
+  .kp { margin: 0 0 9px; padding-left: 11px; border-left: 2px solid var(--rule); }
+  .kp-t { font-size: var(--fs-xs); font-weight: 600; color: var(--ink); line-height: 1.7; }
+  .kp-t .kdt { font-family: var(--serif); }
+  .kp-d { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.8; margin: 2px 0 0; overflow-wrap: anywhere; }
+  .kp-d .lbl { color: var(--indigo); font-weight: 600; }
+  .kp-st { font-size: var(--fs-xs); color: var(--ink); line-height: 1.8; margin: 2px 0 0; padding: 6px 9px; background: var(--bg-2); border-radius: 6px; overflow-wrap: anywhere; }
+  .kp-pf { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.8; margin: 3px 0 0; padding-left: 9px; border-left: 2px solid var(--rule-strong); overflow-wrap: anywhere; white-space: pre-line; }
+  .kp-note { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.76; margin: 3px 0 0; }
+  .kp-note b { color: var(--ink-2); }
+  .ch-pit { margin: var(--sp-3) 0 0; list-style: none; padding: 0; }
+  .ch-pit .pit-h { font-size: var(--fs-xs); font-weight: 600; color: #791F1F; margin: 0 0 6px; }
+  .ch-pit dd { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.78; margin: 0 0 6px; padding-left: 12px; position: relative; }
+  .ch-pit dd::before { content: "×"; position: absolute; left: 0; color: #9C2B2B; font-weight: 700; }
+  .ch-pit dd b { color: #791F1F; }
+  .ch-next, .ch-books { margin: var(--sp-3) 0 0; }
+  .ch-next .ch-h, .ch-books .ch-h { font-size: var(--fs-xs); font-weight: 600; color: var(--daiqing); margin: 0 0 6px; }
+  .ch-next ul, .ch-books ul { list-style: none; padding: 0; margin: 0; }
+  .ch-next li, .ch-books li { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.78; margin: 0 0 5px; padding-left: 12px; position: relative; }
+  .ch-next li::before { content: "▸"; position: absolute; left: 0; color: var(--daiqing); }
+  .ch-books li::before { content: "▪"; position: absolute; left: 0; color: var(--indigo, #33488F); }
+  .ch-books .bk-a { color: var(--ink); font-weight: 600; }
+  .ch-books .bk-n { color: var(--ink-3); }
+  .ch-toggle { display: inline-block; margin: var(--sp-3) 0 0; font-size: var(--fs-xs); padding: 4px 11px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--bg-2); color: var(--ink-2); cursor: pointer; font-family: var(--sans); }
+  .ch-toggle:hover { border-color: var(--daiqing); color: var(--daiqing); }
+  .chapter[hidden] { display: none; }
+
+  .branch .bk { font-size: var(--fs-xs); color: var(--ink-2); }
+  .branch .to { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px dotted var(--rule); font-size: var(--fs-xs); color: var(--ink-3); }
+  .branch .bnote { margin-top: 8px; font-size: var(--fs-xs); color: var(--ink-2); background: var(--surface-sunk); border-radius: var(--r-sm); padding: 7px 10px; line-height: 1.7; }
+  .layer-head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+  .layer-head .badge { font-family: var(--mono); font-size: var(--fs-xs); padding: 2px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+  .layer-head .range { font-size: var(--fs-xs); color: var(--ink-3); }
+  .layer-desc { font-size: var(--fs-sm); color: var(--ink-2); margin: var(--sp-3) 0 var(--sp-4); line-height: 1.85; }
+  .lt1 { border-left-color: var(--indigo); }
+  .lt2 { border-left-color: var(--daiqing); }
+  .lt3 { border-left-color: var(--cinnabar); }
+  .lt4 { border-left-color: var(--gold); }
+  .lt5 { border-left-color: var(--jade); }
+  /* 附录提示条 */
+  .appx-note { background: var(--surface-sunk); border: 1px solid var(--rule); border-radius: var(--r-sm);
+    padding: 12px 16px; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.8; margin-bottom: var(--sp-6); }
+  .appx-note b { color: var(--cinnabar); }
+  /* 权威文献总览 */
+  .bibl { margin-top: var(--sp-4); }
+  .bibl .bibl-layer { margin-bottom: var(--sp-6); }
+  .bibl .bibl-layer > h3 { font-family: var(--serif); font-size: var(--fs-md); margin-bottom: 8px; }
+  .bibl .bibl-row { border-top: 1px dotted var(--rule); padding: 10px 0; }
+  .bibl .bibl-row h4 { font-size: var(--fs-sm); margin-bottom: 4px; color: var(--daiqing); }
+  .bibl .bibl-row ul { margin: 0; padding-left: 0; list-style: none; font-size: var(--fs-xs); }
+  .bibl .bibl-row li { margin-bottom: 4px; line-height: 1.66; overflow-wrap: anywhere; }
+  .bibl .bibl-row .ra { font-weight: 600; color: var(--ink); }
+  .bibl .bibl-row .rt { font-style: italic; }
+  .bibl .bibl-row .ry { color: var(--ink-3); }
+  .bibl .bibl-row .rc { color: var(--ink-3); }
+  /* 普林斯顿 26 覆盖对照表 */
+  .ptab { width: 100%; border-collapse: collapse; margin-top: var(--sp-3); font-size: var(--fs-sm); }
+  .ptab th, .ptab td { border-bottom: 1px solid var(--rule); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .ptab th { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
+  .ptab td:first-child { font-family: var(--serif); color: var(--daiqing); white-space: nowrap; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; }
+  .cov-yes { background: rgba(26,127,26,.14); color: #1a7f1a; }
+  .cov-part { background: rgba(154,98,0,.16); color: #9a6200; }
+  .cov-gap { background: rgba(110,110,110,.18); color: #555; }
+  .mx-list { margin: var(--sp-2) 0 var(--sp-4); padding-left: 1.3em; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.85; }
+  .mx-list li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">VOLUME II · 现代数学</div>
+    <h1>现代数学知识体系</h1>
+    <p class="lede">
+      本卷按<b>学习与依赖的真实顺序</b>把现代数学分为五层：
+      <b>基础层 → 核心层 → 主层 → 进阶层 → 前沿交叉</b>，共 <b>65 个分支</b>。
+      每个分支都给齐<b>七项实质内容</b>：前置依赖 · 核心内容 · 关键定理 ·
+      <b>核心定义与公式</b> · <b>例 · 为什么重要</b> · <b>证明思路 · 为何成立</b> ·
+      <b>权威文献</b>。
+      这不是一张「名词清单」或「学习规划」，而是一份<b>可动手验证的数学知识</b>：
+      你能查到每个概念的确切定义、每个定理的精确陈述、一个具体例子，以及结论为何成立；
+      每一条知识都附<b>经考据的权威出处</b>（作者、书名、年份、出版社、覆盖什么），而非只抛书名。
+    </p>
+    <div class="meta">
+      <span>五层结构</span><span>·</span>
+      <span>65 个分支</span><span>·</span>
+      <span>核心定义 194 条</span><span>·</span>
+      <span>证明思路 65 条</span><span>·</span>
+      <span>权威文献 130 条</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <aside class="side">
+      <h5>本页</h5>
+      <a href="#s-intro">怎么读本卷</a>
+      <a href="#s-modern">什么是现代数学</a>
+      <a href="#s-layers">五层体系（核心知识）</a>
+      <a href="#s-books">权威文献总览</a>
+      <a href="#s-map">附录 · 依赖关系图</a>
+      <a href="#s-themes">附录 · 统一主题</a>
+      <a href="#s-methods">附录 · 证明方法</a>
+      <a href="#s-milestones">附录 · 里程碑定理</a>
+      <a href="#s-paths">附录 · 学习路线</a>
+      <a href="#s-msc">附录 · MSC2020 对照</a>
+      <h5>数学各卷</h5>
+      <a href="classical.html">卷一 · 中国古典数学</a>
+      <a href="classical-texts.html">卷一附 · 原典全文</a>
+      <a href="kb.html">卷二附 · 知识库检索</a>
+      <a href="open-problems.html">卷三 · 未解决问题</a>
+      <a href="timeline.html">卷四 · 中西数学史</a>
+    </aside>
+
+    <div>
+
+      <!-- 0 怎么读 -->
+      <section class="sec" id="s-intro" style="margin-top:0">
+        <h2><span class="num">00</span>怎么读本卷</h2>
+        <p>
+          一般的数学分支介绍常犯两个错误：<b>按字母或编号排列</b>（于是看不出哪门先学），
+          或只给<b>「重要性排序」与「学习建议」</b>（于是看不出知识本身）。本卷改用<b>依赖驱动</b>的组织：
+        </p>
+        <div class="grid g3" style="margin-top:16px">
+          <div class="card accent-ind">
+            <h4>① 依赖优先于难度</h4>
+            <p>一个分支放在哪一层，取决于它<b>需要哪些前置</b>，而不是它「显得」多难。例如泛函分析只需实分析 + 拓扑 + 代数三门前置，故列 L4。</p>
+          </div>
+          <div class="card accent-dai">
+            <h4>② 层内可并行</h4>
+            <p>同一层内的分支<b>没有先后关系</b>，可以任选顺序甚至并行推进。L2 的「概率论」与「抽象代数初步」互不依赖。</p>
+          </div>
+          <div class="card accent-cin">
+            <h4>③ 每个分支都是知识本身</h4>
+            <p>分支卡片里的<b>定义 / 公式 / 例 / 证明思路 / 文献</b>才是本卷主体；后面的依赖图、主题、方法、里程碑、路线只是<b>导航与背景</b>，帮助你定位，不是知识替代。</p>
+          </div>
+        </div>
+        <div class="note">
+          <b>与 MSC2020 的关系：</b>MSC2020 是「<b>分类号</b>」体系（按编号排列文献）；本卷是「<b>学习路径</b>」体系（按依赖排列）。
+          两者互补：卷末附一张 MSC2020 六十三类在本卷五层中的归属对照表，可作查检工具。
+        </div>
+      </section>
+
+      <!-- 1 五层体系（核心知识，动态渲染） -->
+      <!-- 01 什么是现代数学（身份叙事；来源可追溯） -->
+      <section class="sec" id="s-modern">
+        <h2><span class="num">01</span>什么是现代数学</h2>
+        <p class="sub">
+          本卷所说的「现代数学」，指由 <b>19–20 世纪三场革命</b>塑造、延续至今的数学形态——它不只是「更晚出现的数学」，
+          而是一套关于<b>严格、抽象与结构的全新范式</b>。以下界定属【整理结论】，综合自权威综述
+          <b>Gowers 主编《普林斯顿数学指南》(Princeton Companion to Mathematics, 2008)</b> 与《数学大辞典（第二版）》前言对其 26 主流分支的转引，并非本库自定义规则。
+        </p>
+        <h4>三场革命</h4>
+        <ul class="mx-list">
+          <li><b>① 公理化与严格化</b>：Cauchy / Weierstrass 以 ε–δ 把微积分建立在极限上；Dedekind 用分割构造实数；Hilbert 提出形式公理纲领；Zermelo–Fraenkel 集合论（ZF）成为公共基础。</li>
+          <li><b>② 抽象化与结构化</b>：群、环、域、向量空间、拓扑空间、流形不再是「计算工具」，而是被单独研究的<b>结构</b>；一门学科的成熟标志是找到它的正确抽象层级。</li>
+          <li><b>③ 集合论奠基与基础危机</b>：Cantor 以集合统一数学对象；Russell 悖论暴露朴素集合论的裂缝；Gödel 不完备定理（1931）与 Cohen 证明连续统假设独立于 ZFC（1963）划定了形式系统的边界。</li>
+        </ul>
+        <h4>三大支柱与两次转向</h4>
+        <ul class="mx-list">
+          <li><b>三大支柱</b>：<b>代数</b>（结构及其态射）、<b>分析</b>（极限、测度、函数空间）、<b>拓扑</b>（连续性与形）——现代数学的主体由三者及其融合构成。</li>
+          <li><b>范畴论转向（1945 起）</b>：Eilenberg–Mac Lane 用「态射与交换图」取代逐个案子证明；Grothendieck 用层与概型重写代数几何，「数学的数学」成为统一语言。</li>
+          <li><b>计算转向</b>：Gödel、Turing 把「可计算性」变成数学对象；复杂性理论（P/NP）与算法成为数学的内部驱动力。</li>
+        </ul>
+        <div class="appx-note">
+          <b>覆盖锚点（来源可追溯）</b>：Gowers《普林斯顿数学指南》将现代数学归纳为 <b>26 个主流分支</b>。下表逐条核对本卷 65 分支对这 26 个的覆盖；
+          标注「交叉涵盖」者由多个分支共同承担，「进阶待补」者为极专门方向（如顶点算子代数），本卷以相关分支的前沿接口触及，未单独立卷。
+        </div>
+        <div id="princetonHost"></div>
+      </section>
+
+      <section class="sec" id="s-layers">
+        <h2><span class="num">02</span>五层知识体系（核心知识）</h2>
+        <p class="sub">65 个分支，每支七项：前置依赖 · 核心内容 · 关键定理 · <b>核心定义与公式</b> · <b>例 · 为什么重要</b> · <b>证明思路 · 为何成立</b> · <b>权威文献</b>。同层分支无先后关系，可并行。「定义与公式」「例」「证明思路」「文献」四节是实质数学所在。</p>
+        <div id="layerHost"></div>
+      </section>
+
+      <!-- 2 权威文献总览（annotated bibliography） -->
+      <section class="sec" id="s-books">
+        <h2><span class="num">03</span>权威文献总览（带注解书目）</h2>
+        <p class="sub">
+          按 Garrity《All the Math You Missed》的「带注解书目」范式：每条文献不仅给出书名，
+          更说明它<b>覆盖什么、为什么权威、如何与本节知识对应</b>——把「罗列的书名」变成「可溯源的、重新组织过的知识」。
+          下列条目与各分支卡片内的「推荐文献」一一对应，此处集中列出便于检索。
+        </p>
+        <div class="bibl" id="biblHost"></div>
+      </section>
+
+      <!-- 附录：导航与背景 -->
+      <div class="appx-note">
+        <b>附录 · 导航与背景材料</b>：以下依赖关系图、统一主题、证明方法工具箱、里程碑定理、三条学习路线、MSC2020 对照，
+        均为<b>非核心的数学知识</b>，作用是帮你定位「某分支在哪、与谁相关、怎么规划」。掌握数学本身请回到上面的「五层体系」。
+      </div>
+
+      <!-- A 依赖关系图 -->
+      <section class="sec" id="s-map">
+        <h2><span class="num">A1</span>依赖关系图</h2>
+        <p class="sub">下图自下而上呈现五层结构。宽度表示该层分支的数量（越靠下越宽，说明基础层的知识面最广），箭头方向表示依赖——下层是上层的必要前置。</p>
+        <div class="card" style="padding:18px;overflow-x:auto;margin-top:16px">
+          <svg viewBox="0 0 680 430" width="100%" style="max-width:880px;display:block;margin:0 auto;min-width:600px"
+               font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img"
+               aria-label="现代数学五层依赖关系图">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/>
+              </marker>
+            </defs>
+            <g>
+              <rect x="180" y="16" width="320" height="60" rx="10" fill="#ecf6f0" stroke="#9fd0b6"/>
+              <text x="196" y="38" font-size="12.5" font-weight="700" fill="#2b7a55">L5 · 前沿与交叉</text>
+              <text x="196" y="55" font-size="10" fill="#5b6b62">13 支 · 几何分析 / 朗兰兹 / 数学物理 / 量子信息 / ML 理论 / 计算复杂性 …</text>
+              <text x="196" y="69" font-size="9.5" fill="#8a9a92">与物理、生物、经济、工程的交汇处</text>
+            </g>
+            <path d="M340 96 L340 120" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#arw)"/>
+            <g>
+              <rect x="150" y="122" width="380" height="60" rx="10" fill="#fdf6e6" stroke="#e3c78c"/>
+              <text x="166" y="144" font-size="12.5" font-weight="700" fill="#a8761d">L4 · 进阶层</text>
+              <text x="166" y="161" font-size="10" fill="#6b6355">16 支 · 泛函分析 / 黎曼几何 / 代数几何 / 表示论 / 同调代数 / 范畴论 / 微分拓扑 …</text>
+              <text x="166" y="175" font-size="9.5" fill="#8a8375">门槛：能用范畴与同调的语言思考</text>
+            </g>
+            <path d="M340 202 L340 226" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#arw)"/>
+            <g>
+              <rect x="120" y="228" width="440" height="60" rx="10" fill="#fdf1ef" stroke="#e6c4bf"/>
+              <text x="136" y="250" font-size="12.5" font-weight="700" fill="#b23a2f">L3 · 主层</text>
+              <text x="136" y="267" font-size="10" fill="#6b5551">15 支 · 实分析 / 复分析 / 抽象代数 / 拓扑 / 代数拓扑 / 交换代数 / PDE / 数论 …</text>
+              <text x="136" y="281" font-size="9.5" fill="#8a7570">门槛：测度论思维 + 抽象代数语体</text>
+            </g>
+            <path d="M340 308 L340 332" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#arw)"/>
+            <g>
+              <rect x="90" y="334" width="500" height="60" rx="10" fill="#ecf5f6" stroke="#a6ccd2"/>
+              <text x="106" y="356" font-size="12.5" font-weight="700" fill="#1f6270">L2 · 核心层</text>
+              <text x="106" y="373" font-size="10" fill="#4f6569">11 支 · 微积分 / 线性代数 / 常微分方程 / 概率 / 初等数论 / 抽象代数入门 …</text>
+              <text x="106" y="387" font-size="9.5" fill="#6d8286">门槛：ε-δ 语言与「定义—定理—证明」的写作范式</text>
+            </g>
+            <path d="M340 414 L340 430" stroke="#9aa3ad" stroke-width="1.4" marker-end="url(#arw)"/>
+            <g>
+              <rect x="56" y="428" width="568" height="0" rx="10"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 680 96" width="100%" style="max-width:880px;display:block;margin:6px auto 0;min-width:600px"
+               font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="基础层">
+            <rect x="56" y="12" width="568" height="62" rx="10" fill="#eef1fc" stroke="#b3c0e6"/>
+            <text x="72" y="35" font-size="12.5" font-weight="700" fill="#3452b5">L1 · 基础层</text>
+            <text x="72" y="52" font-size="10" fill="#505f8e">7 支 · 算术与数系 / 初等代数 / 欧氏几何 / 三角学 / 解析几何 / 集合逻辑 / 组合概率</text>
+            <text x="72" y="66" font-size="9.5" fill="#7280ab">起点：整个体系的公共底座，宽度最大</text>
+          </svg>
+          <div class="note" style="margin-top:14px">
+            <b>读图要点：</b>箭头是「必要条件」关系，不是「充分条件」——从 L1 走到 L5 并不意味着必然做完所有分支；
+            实际的研究者通常是在某一「柱」（如一整条代数—代数几何—算术几何链）上走到 L4/L5，同时对其他柱只保留 L1—L2 的常识水平。<b>这是正常的，也是必要的。</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- B 统一主题 -->
+      <section class="sec" id="s-themes">
+        <h2><span class="num">A2</span>十二个统一主题</h2>
+        <p class="sub">把 65 个分支串起来的，并不是分类号，而是这些反复出现的<b>思想方式</b>。看出一门新分支属于哪个主题，往往比记住它的定理更重要。</p>
+        <div class="grid g2" id="themeHost" style="margin-top:16px"></div>
+      </section>
+
+      <!-- C 证明方法 -->
+      <section class="sec" id="s-methods">
+        <h2><span class="num">A3</span>证明方法工具箱</h2>
+        <p class="sub">数学的「技术」大多落在证明方法上。掌握这十二类方法，等于掌握了绝大多数定理的构造逻辑。</p>
+        <div class="tbl-wrap" style="margin-top:16px">
+          <table>
+            <thead><tr><th style="width:150px">方法</th><th>要点</th><th style="width:220px">典型战场</th></tr></thead>
+            <tbody id="methodHost"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- D 里程碑 -->
+      <section class="sec" id="s-milestones">
+        <h2><span class="num">A4</span>里程碑定理与结果</h2>
+        <p class="sub">按时间排列。中国古典部分可与「卷一附 · 原典全文」中的原文对读。</p>
+        <div id="mileHost" style="margin-top:14px"></div>
+      </section>
+
+      <!-- E 学习路线 -->
+      <section class="sec" id="s-paths">
+        <h2><span class="num">A5</span>三条学习路线</h2>
+        <p class="sub">同一个五层体系，因目标不同而有三种走法。三条路线的公共部分正是 L1—L2；分野从 L2 的后半段开始。</p>
+        <div id="pathHost" style="margin-top:16px"></div>
+      </section>
+
+      <!-- F MSC2020 对照 -->
+      <section class="sec" id="s-msc">
+        <h2><span class="num">A6</span>MSC2020 六十三类 · 在五层中的归属</h2>
+        <p class="sub">
+          MSC2020（Mathematics Subject Classification 2020）由美国数学会与 zbMATH 联合发布，是现代数学的官方分类地图。
+          下表把它的全部一级分类映射到本卷的五层结构中，便于在「文献分类」与「学习路径」两套语言之间往返。
+        </p>
+        <div class="tbl-wrap" style="margin-top:16px">
+          <table>
+            <thead><tr><th style="width:64px">编号</th><th style="width:300px">MSC2020 英文原名</th><th>中文</th><th style="width:110px">本卷归属</th></tr></thead>
+            <tbody id="mscHost"></tbody>
+          </table>
+        </div>
+        <div class="note warn" style="margin-top:16px">
+          <b>使用提醒：</b>MSC2020 共 63 个一级分类（编号不连续，因为某些编号历史上被撤并）。
+          表中的「本卷归属」为编者按<b>依赖关系</b>所作的映射，与 MSC 原分类层级无关；
+          例如「62 Statistics」MSC 列为独立一级，本卷因其依赖概率论与线性代数而归入 L3 主层。
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script src="../assets/data/kb-index.js"></script>
+<script src="../assets/data/math-tree.js"></script>
+<script src="../assets/data/math-tree-detail.js"></script>
+<script src="../assets/data/math-refs.js"></script>
+<script src="../assets/data/math-chapters-algebra-basic.js"></script>
+<script src="../assets/data/math-chapters-algebra-intro.js"></script>
+<script src="../assets/data/math-chapters-algebra.js"></script>
+<script src="../assets/data/math-chapters-arith.js"></script>
+<script src="../assets/data/math-chapters-calculus1.js"></script>
+<script src="../assets/data/math-chapters-calculus2.js"></script>
+<script src="../assets/data/math-chapters-complex-intro.js"></script>
+<script src="../assets/data/math-chapters-coord.js"></script>
+<script src="../assets/data/math-chapters-discrete.js"></script>
+<script src="../assets/data/math-chapters-geometry-euclid.js"></script>
+<script src="../assets/data/math-chapters-linalg.js"></script>
+<script src="../assets/data/math-chapters-logic-basic.js"></script>
+<script src="../assets/data/math-chapters-modeling.js"></script>
+<script src="../assets/data/math-chapters-numerics-intro.js"></script>
+<script src="../assets/data/math-chapters-numtheory-basic.js"></script>
+<script src="../assets/data/math-chapters-ode.js"></script>
+<script src="../assets/data/math-chapters-prob-basic.js"></script>
+<script src="../assets/data/math-chapters-prob.js"></script>
+<script src="../assets/data/math-chapters-real.js"></script>
+<script src="../assets/data/math-chapters-trig.js"></script>
+<script src="../assets/js/kb.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = window.MATH_TREE;
+  if (!T) {
+    var host = document.getElementById("layerHost");
+    if (host) host.innerHTML = '<div class="note warn">数据文件 math-tree.js 未能加载，请确认 assets/data/math-tree.js 存在。</div>';
+    return;
+  }
+
+  /* ---------- 合并「实质细节」与「权威文献」 ---------- */
+  if (window.MATH_DETAIL) {
+    T.layers.forEach(function (L) {
+      L.branches.forEach(function (br) {
+        var d = window.MATH_DETAIL[br.id];
+        if (d) { br.defs = d.defs || []; br.ex = d.ex || []; br.pf = d.pf || []; }
+      });
+    });
+  }
+  var REFS = window.MATH_REFS || {};
+  T.layers.forEach(function (L) {
+    L.branches.forEach(function (br) { br.refs = REFS[br.id] || []; });
+  });
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- 章节正文的 HTML 白名单净化器 ----------
+     math-tree.js 等结构数据走 esc() 全转义（防御性默认）；
+     math-chapters-*.js 的章节正文以受限 HTML 富文本写作（<code>/<b>/<br>/<sup> 等），
+     需按白名单放行，否则会显示成字面标签。
+     白名单外的标签、全部 on* 事件属性与 style 一律剔除。 ---------- */
+  var SAFE_TAGS = { P:1, BR:1, B:1, I:1, EM:1, STRONG:1, CODE:1, SUP:1, SUB:1, SPAN:1,
+                    UL:1, OL:1, LI:1, DL:1, DT:1, DD:1, BLOCKQUOTE:1, H5:1, H6:1,
+                    SMALL:1, MARK:1, TABLE:1, THEAD:1, TBODY:1, TR:1, TH:1, TD:1 };
+  function raw(v) {
+    if (v == null) return "";
+    var t = String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    t = t.replace(/&lt;(\/?)([A-Za-z][A-Za-z0-9]*)((?:\s[^&]*?)?)\s*\/?&gt;/g, function (m, slash, name, attrs) {
+      var up = name.toUpperCase();
+      if (!SAFE_TAGS[up]) return m;
+      var keep = "";
+      if (attrs) {
+        var re = /([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g, a;
+        while ((a = re.exec(attrs)) !== null) {
+          if (a[1].toLowerCase() === "class") keep += " class=" + a[2];
+        }
+      }
+      return "\u0001" + (slash || "") + up.toLowerCase() + keep + "\u0002";
+    });
+    return t.replace(/\u0001([^\u0002]*)\u0002/g, "&lt;$1&gt;")
+            .replace(/&lt;(\/?)(p|br|b|i|em|strong|code|sup|sub|span|ul|ol|li|dl|dt|dd|blockquote|h5|h6|small|mark|table|thead|tbody|tr|th|td)(\s+class="[^"]*")?\s*\/?&gt;/g,
+                     function (m) { return m.replace(/&lt;/g, "<").replace(/&gt;/g, ">"); });
+  }
+  function refItem(r) {
+    return '<li><span class="ra">' + esc(r.a) + '</span> 《<span class="rt">' + esc(r.t) + '</span>》' +
+      '<span class="ry">' + (r.y ? '（' + esc(String(r.y)) + (r.p ? ', ' + esc(r.p) : '') + '）' : (r.p ? '（' + esc(r.p) + '）' : '')) + '</span>' +
+      (r.c ? '<span class="rc">覆盖：' + esc(r.c) + (r.n ? ' ｜ ' + esc(r.n) : '') + '</span>' : (r.n ? '<span class="rc">注：' + esc(r.n) + '</span>' : '')) +
+      '</li>';
+  }
+  /* ---------- 普林斯顿 26 主流分支覆盖对照（来源：Gowers《普林斯顿数学指南》2008） ---------- */
+  var PRINCETON = [
+    ["代数数", "已覆盖", "代数数论"],
+    ["解析数论", "已覆盖", "解析数论"],
+    ["计算数论", "已覆盖", "计算数论"],
+    ["代数几何", "已覆盖", "代数几何"],
+    ["算术几何", "已覆盖", "算术几何"],
+    ["代数拓扑", "已覆盖", "代数拓扑"],
+    ["微分拓扑", "已覆盖", "微分拓扑"],
+    ["模空间", "已覆盖", "模空间"],
+    ["表示论", "已覆盖", "表示论"],
+    ["几何与组合群论", "已覆盖", "几何与组合群论"],
+    ["调和分析", "已覆盖", "调和分析"],
+    ["偏微分方程", "已覆盖", "偏微分方程"],
+    ["广义相对论与爱因斯坦方程", "交叉涵盖", "数学物理 + 几何分析"],
+    ["动力系统", "已覆盖", "动力系统与遍历理论"],
+    ["算子代数", "已覆盖", "算子代数"],
+    ["镜像对称", "交叉涵盖", "数学物理 + 代数几何"],
+    ["顶点算子代数", "进阶待补", "表示论 / 数学物理 前沿接口"],
+    ["枚举与代数组合学", "已覆盖", "组合学"],
+    ["极值与概率组合学", "已覆盖", "组合学"],
+    ["计算复杂性", "已覆盖", "计算复杂性理论"],
+    ["数值分析", "已覆盖", "数值分析与科学计算"],
+    ["集合论", "已覆盖", "数理逻辑与集合论"],
+    ["逻辑与模型论", "已覆盖", "数理逻辑与集合论 + 模型论与证明论"],
+    ["随机过程", "已覆盖", "概率论与随机过程"],
+    ["临界现象的概率模型", "交叉涵盖", "概率论与随机过程 + 统计力学接口"],
+    ["高维几何及其概率类比", "交叉涵盖", "调和分析 + 泛函分析"]
+  ];
+  function renderPrinceton() {
+    var cls = { "已覆盖": "cov-yes", "交叉涵盖": "cov-part", "进阶待补": "cov-gap" };
+    document.getElementById("princetonHost").innerHTML = '<table class="ptab"><thead><tr>' +
+      '<th>普林斯顿 26 分支</th><th>覆盖状态</th><th>本卷对应分支</th></tr></thead><tbody>' +
+      PRINCETON.map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td><span class="pill ' + cls[r[1]] + '">' + esc(r[1]) + '</span></td><td style="font-size:var(--fs-xs);color:var(--ink-2)">' + esc(r[2]) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+  renderPrinceton();
+
+  /* ---------- 五层 + 分支卡片（核心知识） ---------- */
+  var LT = { L1: "lt1", L2: "lt2", L3: "lt3", L4: "lt4", L5: "lt5" };
+  document.getElementById("layerHost").innerHTML = T.layers.map(function (L) {
+    var cards = L.branches.map(function (br) {
+      var refsHtml = br.refs.length ? ('<h5>权威文献</h5><ul class="refs">' + br.refs.map(refItem).join("") + '</ul>') : '';
+      return '<div class="card branch ' + LT[L.id] + '" id="b-' + br.id + '">' +
+        '<h4>' + esc(br.name) + ' <small>' + esc(br.en) + '</small></h4>' +
+        '<div class="deps">前置：' + br.deps.map(function (d) { return esc(d); }).join(" · ") + '</div>' +
+        '<h5>核心内容</h5><ul>' + br.core.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+        '<h5>关键定理</h5><dl class="thm-list">' +
+          br.thms.map(function (t) { return '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>'; }).join("") +
+        '</dl>' +
+        (br.defs && br.defs.length ? ('<h5>核心定义与公式</h5><dl class="defs">' +
+          br.defs.map(function (d) { return '<dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd>'; }).join("") +
+        '</dl>') : '') +
+        (br.ex && br.ex.length ? ('<h5>例 · 为什么重要</h5><ul class="ex">' +
+          br.ex.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join("") + '</ul>') : '') +
+        (br.pf && br.pf.length ? ('<h5>证明思路 · 为何成立</h5><ul class="pf">' +
+          br.pf.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>') : '') +
+        refsHtml +
+        '<div class="to">通向：' + br.to.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join("") + '</div>' +
+        (br.note ? '<div class="bnote">' + esc(br.note) + '</div>' : "") +
+      '</div>';
+    }).join("");
+
+    return '<section class="sec" id="layer-' + L.id + '" style="margin-top:var(--sp-7)">' +
+      '<h2 class="layer-head"><span class="badge">' + L.id + '</span>' + esc(L.name) +
+        ' <span class="range">' + esc(L.en) + ' · ' + esc(L.range) + ' · ' + L.branches.length + ' 支</span></h2>' +
+      '<p class="layer-desc">' + esc(L.desc) + '</p>' +
+      '<div class="grid g2">' + cards + '</div>' +
+    '</section>';
+  }).join("");
+
+  /* ---------- 分支章节（方案甲：分支内展开） ---------- */
+  var CH = window.MATH_CHAPTERS || {};
+  var KDLBL = { def: "定义", thm: "定理", prop: "命题", lem: "引理", cor: "推论", ex: "例题", ctr: "反例", rmk: "注记", hist: "史注" };
+  function anchorOf(id, i) { return "kp-" + id + "-" + (i + 1); }
+  function kpHtml(k, anchor) {
+    var h = '<div class="kp" id="' + esc(anchor) + '">' +
+      '<div class="kp-t"><a class="kp-anchor" href="#' + esc(anchor) + '" title="定位此知识点">#</a>' +
+      '<span class="kd kd-' + esc(k.kind) + '">' + (KDLBL[k.kind] || k.kind) + '</span>' +
+      '<span class="kdt">' + raw(k.t) + '</span></div>';
+    if (k.d) h += '<div class="kp-d">' + raw(k.d) + '</div>';
+    if (k.st) h += '<div class="kp-st"><span class="lbl">陈述</span>' + raw(k.st) + '</div>';
+    if (k.q) h += '<div class="kp-d"><span class="lbl">题</span>' + raw(k.q) + '</div>';
+    if (k.a) h += '<div class="kp-d"><span class="lbl">解</span>' + raw(k.a) + '</div>';
+    if (k.pf) h += '<div class="kp-pf"><span class="lbl">证明</span>' + raw(k.pf) + '</div>';
+    if (k.note) h += '<div class="kp-note"><span class="lbl">附注</span>' + raw(k.note) + '</div>';
+    return h + '</div>';
+  }
+  function chHtml(id) {
+    var c = CH[id];
+    if (!c) return "";
+    var nkp = 0;
+    c.subs.forEach(function (sb) { nkp += sb.kps.length; });
+    var toc = c.subs.map(function (sb, i) {
+      return '<a href="#c-' + esc(id) + '-' + esc(sb.id) + '"><b>' + (i + 1) + '</b>' + raw(sb.t) + '</a>';
+    }).join("");
+    var kpSeq = 0;
+    var body = c.subs.map(function (sb, i) {
+      return '<section class="sub" id="c-' + esc(id) + '-' + esc(sb.id) + '">' +
+        '<h6><span class="sn">§' + (i + 1) + '</span>' + raw(sb.t) + '<span class="sn-kp">' + sb.kps.length + ' 个知识点</span></h6>' +
+        (sb.p ? '<div class="sp">' + raw(sb.p) + '</div>' : '') +
+        sb.kps.map(function (k) { return kpHtml(k, anchorOf(id, kpSeq++)); }).join("") +
+      '</section>';
+    }).join("");
+    var pit = (c.pitfalls && c.pitfalls.length)
+      ? '<div class="ch-pit"><p class="ch-h">常见误解与陷阱（' + c.pitfalls.length + '）</p><ul>' +
+        c.pitfalls.map(function (p) { return '<li><b>' + raw(p.t) + '</b>' + raw(p.d) + '</li>'; }).join("") + '</ul></div>'
+      : "";
+    var nx = (c.next && c.next.length)
+      ? '<div class="ch-next"><p class="ch-h">学完可继续</p><ul>' +
+        c.next.map(function (x) { return '<li><b>' + raw(x.t || x) + '</b>' + (x.d ? '<span class="nx-d">' + raw(x.d) + '</span>' : '') + '</li>'; }).join("") + '</ul></div>'
+      : "";
+    var bk = (c.books && c.books.length)
+      ? '<div class="ch-books"><p class="ch-h">本章细粒度文献（' + c.books.length + '）</p><ul class="ch-bk">' +
+        c.books.map(function (b) {
+          return '<li><span class="bk-a">' + raw(b.a) + '</span>《<i>' + raw(b.t) + '</i>》' +
+            (b.y ? '<span class="bk-y">' + raw(String(b.y)) + (b.p ? ', ' + raw(b.p) : '') + '</span>' : '') +
+            (b.c ? '<span class="bk-c">' + raw(b.c) + '</span>' : '') +
+            (b.n ? '<span class="bk-n">' + raw(b.n) + '</span>' : '') + '</li>';
+        }).join("") + '</ul></div>'
+      : "";
+    return '<button class="ch-toggle" type="button" data-ch="' + esc(id) + '" aria-expanded="false">' +
+        '<span class="tg-t">展开本章</span>' +
+        '<span class="tg-m">' + c.subs.length + ' 个子节 · ' + nkp + ' 个知识点' +
+          ((c.pitfalls && c.pitfalls.length) ? ' · ' + c.pitfalls.length + ' 条陷阱' : '') +
+          ((c.books && c.books.length) ? ' · ' + c.books.length + ' 部文献' : '') + '</span>' +
+        '<span class="tg-x">▾</span></button>' +
+      '<div class="chapter" id="ch-' + esc(id) + '" hidden>' +
+        '<div class="ch-lead">' + raw(c.lead) + '</div>' +
+        '<nav class="ch-toc" aria-label="本章目录"><span class="toc-h">本章目录</span>' + toc + '</nav>' +
+        body + pit + nx + bk +
+      '</div>';
+  }
+  document.querySelectorAll('.branch').forEach(function (card) {
+    var id = card.id.replace(/^b-/, "");
+    if (!CH[id]) return;
+    card.insertAdjacentHTML('beforeend', chHtml(id));
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.ch-toggle') : null;
+    if (!b) return;
+    var box = document.getElementById('ch-' + b.getAttribute('data-ch'));
+    if (!box) return;
+    var open = !box.hasAttribute('hidden');
+    var lab = b.querySelector ? b.querySelector('.tg-t') : null;
+    var arw = b.querySelector ? b.querySelector('.tg-x') : null;
+    if (open) {
+      box.setAttribute('hidden', ''); b.setAttribute('aria-expanded', 'false');
+      if (lab) lab.textContent = '展开本章'; if (arw) arw.textContent = '▾';
+    } else {
+      box.removeAttribute('hidden'); b.setAttribute('aria-expanded', 'true');
+      if (lab) lab.textContent = '收起本章'; if (arw) arw.textContent = '▴';
+    }
+
+  });
+
+  /* ---------- 深链接：#kp-<分支>-<序号> 自动展开所属章节并滚动定位 ---------- */
+  function openAndJump(hash) {
+    if (!hash || hash.indexOf("#kp-") !== 0) return;
+    var el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    var box = el.closest(".chapter");
+    var card = el.closest(".branch");
+    if (box && box.hasAttribute("hidden")) {
+      var btn = card ? card.querySelector(".ch-toggle") : null;
+      if (btn) btn.click();
+    }
+    el.classList.add("kp-hit");
+    setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 30);
+  }
+  openAndJump(location.hash);
+  window.addEventListener("hashchange", function () { openAndJump(location.hash); });
+
+  /* ---------- 权威文献总览（带注解书目） ---------- */
+  document.getElementById("biblHost").innerHTML = T.layers.map(function (L) {
+    var rows = L.branches.map(function (br) {
+      if (!br.refs.length) return '';
+      return '<div class="bibl-row"><h4>' + esc(br.name) + ' <small style="color:var(--ink-3);font-weight:400">' + esc(br.en) + '</small></h4>' +
+        '<ul>' + br.refs.map(refItem).join("") + '</ul></div>';
+    }).join("");
+    return '<div class="bibl-layer"><h3>' + esc(L.id) + ' · ' + esc(L.name) + '</h3>' + rows + '</div>';
+  }).join("");
+
+  /* ---------- 统一主题 ---------- */
+  document.getElementById("themeHost").innerHTML = T.themes.map(function (t, i) {
+    return '<div class="card accent-dai"><div class="kicker">主题 ' + ('0' + (i + 1)).slice(-2) + '</div>' +
+      '<h4>' + esc(t[0]) + '</h4><p>' + esc(t[1]) + '</p>' +
+      '<div style="margin-top:8px"><span class="tag dai">' + esc(t[2]) + '</span></div></div>';
+  }).join("");
+
+  /* ---------- 证明方法 ---------- */
+  document.getElementById("methodHost").innerHTML = T.methods.map(function (m) {
+    return '<tr><td><b>' + esc(m[0]) + '</b></td><td style="font-size:var(--fs-sm)">' + esc(m[1]) +
+      '</td><td style="font-size:var(--fs-xs);color:var(--ink-3)">' + esc(m[2]) + '</td></tr>';
+  }).join("");
+
+  /* ---------- 里程碑 ---------- */
+  document.getElementById("mileHost").innerHTML =
+    '<div class="tl">' + T.milestones.map(function (m) {
+      var cn = /世纪|前/.test(m[0]);
+      return '<div class="tl-item' + (cn ? ' cn' : '') + '">' +
+        '<div class="tl-year">' + esc(m[0]) + '</div>' +
+        '<div class="tl-rail"><div class="tl-dot"></div></div>' +
+        '<div class="tl-body"><b>' + esc(m[1]) + '</b> <span class="who">— ' + esc(m[2]) + '</span>' +
+        '<div class="sub">' + esc(m[3]) + '</div></div></div>';
+    }).join("") + '</div>';
+
+  /* ---------- 学习路线 ---------- */
+  document.getElementById("pathHost").innerHTML = T.paths.map(function (p) {
+    return '<div class="card accent-' + p.tone + '" style="margin-bottom:16px">' +
+      '<h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+      '<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr>' +
+        '<th style="width:96px">阶段</th><th style="width:290px">必修内容</th><th>要点</th></tr></thead><tbody>' +
+      p.steps.map(function (s) {
+        return '<tr><td class="mono">' + esc(s[0]) + '</td><td style="font-size:var(--fs-sm)">' + esc(s[1]) +
+          '</td><td style="font-size:var(--fs-xs);color:var(--ink-2)">' + esc(s[2]) + '</td></tr>';
+      }).join("") + '</tbody></table></div></div>';
+  }).join("");
+
+  /* ---------- MSC2020 六十三类 ---------- */
+  var MSC = [
+    ["00", "General and overarching topics", "一般与总论性主题", "—"],
+    ["01", "History and biography", "数学史与传记", "—"],
+    ["03", "Mathematical logic and foundations", "数理逻辑与基础", "L3 主层"],
+    ["05", "Combinatorics", "组合数学", "L3 主层"],
+    ["06", "Order, lattices, ordered algebraic structures", "序、格与有序代数结构", "L3 主层"],
+    ["08", "General algebraic systems", "一般代数系统", "L2 核心层"],
+    ["11", "Number theory", "数论", "L3 主层"],
+    ["12", "Field theory and polynomials", "域论与多项式", "L3 主层"],
+    ["13", "Commutative algebra", "交换代数", "L3 主层"],
+    ["14", "Algebraic geometry", "代数几何", "L4 进阶层"],
+    ["15", "Linear and multilinear algebra; matrix theory", "线性与多重线性代数、矩阵论", "L2 核心层"],
+    ["16", "Associative rings and algebras", "结合环与代数", "L3 主层"],
+    ["17", "Nonassociative rings and algebras", "非结合环与代数", "L4 进阶层"],
+    ["18", "Category theory; homological algebra", "范畴论、同调代数", "L4 进阶层"],
+    ["19", "K-theory", "K 理论", "L4 进阶层"],
+    ["20", "Group theory and generalizations", "群论及其推广", "L3 主层"],
+    ["22", "Topological groups, Lie groups", "拓扑群、李群", "L4 进阶层"],
+    ["26", "Real functions", "实变函数", "L3 主层"],
+    ["28", "Measure and integration", "测度与积分", "L3 主层"],
+    ["30", "Functions of a complex variable", "单复变函数", "L3 主层"],
+    ["31", "Potential theory", "位势论", "L4 进阶层"],
+    ["32", "Several complex variables and analytic spaces", "多复变与解析空间", "L4 进阶层"],
+    ["33", "Special functions", "特殊函数", "L3 主层"],
+    ["34", "Ordinary differential equations", "常微分方程", "L2 核心层"],
+    ["35", "Partial differential equations", "偏微分方程", "L3 主层"],
+    ["37", "Dynamical systems and ergodic theory", "动力系统与遍历理论", "L4 进阶层"],
+    ["39", "Difference and functional equations", "差分方程与函数方程", "L3 主层"],
+    ["40", "Sequences, series, summability", "序列、级数、可和性", "L2 核心层"],
+    ["41", "Approximations and expansions", "逼近与展开", "L3 主层"],
+    ["42", "Harmonic analysis on Euclidean spaces", "欧氏空间上的调和分析", "L4 进阶层"],
+    ["43", "Abstract harmonic analysis", "抽象调和分析", "L4 进阶层"],
+    ["44", "Integral transforms, operational calculus", "积分变换与运算微积", "L3 主层"],
+    ["45", "Integral equations", "积分方程", "L3 主层"],
+    ["46", "Functional analysis", "泛函分析", "L4 进阶层"],
+    ["47", "Operator theory", "算子理论", "L4 进阶层"],
+    ["49", "Calculus of variations and optimal control; optimization", "变分法、最优控制与最优化", "L4 进阶层"],
+    ["51", "Geometry", "几何学", "L2 核心层"],
+    ["52", "Convex and discrete geometry", "凸几何与离散几何", "L3 主层"],
+    ["53", "Differential geometry", "微分几何", "L3 主层"],
+    ["54", "General topology", "一般拓扑学", "L3 主层"],
+    ["55", "Algebraic topology", "代数拓扑", "L3 主层"],
+    ["57", "Manifolds and cell complexes", "流形与胞腔复形", "L3 主层"],
+    ["58", "Global analysis, analysis on manifolds", "大范围分析、流形上的分析", "L4 进阶层"],
+    ["60", "Probability theory and stochastic processes", "概率论与随机过程", "L3 主层"],
+    ["62", "Statistics", "统计学", "L3 主层"],
+    ["65", "Numerical analysis", "数值分析", "L3 主层"],
+    ["68", "Computer science", "计算机科学（数学方面）", "L5 前沿"],
+    ["70", "Mechanics of particles and systems", "质点与系统力学", "L5 前沿"],
+    ["74", "Mechanics of deformable solids", "变形固体力学", "L5 前沿"],
+    ["76", "Fluid mechanics", "流体力学", "L5 前沿"],
+    ["78", "Optics, electromagnetic theory", "光学、电磁理论", "L5 前沿"],
+    ["80", "Classical thermodynamics, heat transfer", "经典热力学、传热学", "L5 前沿"],
+    ["81", "Quantum theory", "量子理论", "L5 前沿"],
+    ["82", "Statistical mechanics, structure of matter", "统计力学、物质结构", "L5 前沿"],
+    ["83", "Relativity and gravitational theory", "相对论与引力理论", "L5 前沿"],
+    ["85", "Astronomy and astrophysics", "天文学与天体物理", "L5 前沿"],
+    ["86", "Geophysics", "地球物理", "L5 前沿"],
+    ["90", "Operations research, mathematical programming", "运筹学、数学规划", "L5 前沿"],
+    ["91", "Game theory, economics, social and behavioral sciences", "博弈论、经济与行为科学", "L5 前沿"],
+    ["92", "Biology and other natural sciences", "生物学与其他自然科学", "L5 前沿"],
+    ["93", "Systems theory; control", "系统论与控制", "L5 前沿"],
+    ["94", "Information and communication, circuits", "信息与通信、电路", "L5 前沿"],
+    ["97", "Mathematics education", "数学教育", "—"]
+  ];
+  var lv = { "L1": "tag ind", "L2": "tag dai", "L3": "tag cin", "L4": "tag gold", "L5": "tag jade", "—": "tag" };
+  document.getElementById("mscHost").innerHTML = MSC.map(function (m) {
+    var cls = m[3] === "L1 基础层" ? "L1" : m[3] === "L2 核心层" ? "L2" : m[3] === "L3 主层" ? "L3"
+            : m[3] === "L4 进阶层" ? "L4" : m[3] === "L5 前沿" ? "L5" : "—";
+    return '<tr><td class="mono">' + m[0] + '</td><td style="font-size:var(--fs-xs);color:var(--ink-2)">' + esc(m[1]) +
+      '</td><td style="font-size:var(--fs-sm)">' + esc(m[2]) + '</td>' +
+      '<td><span class="' + lv[cls] + '">' + esc(m[3]) + '</span></td></tr>';
+  }).join("");
+})();
+</script>
+</body>
+</html>
