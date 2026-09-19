@@ -3,8 +3,8 @@
 # Pages serves whatever is in `public/`, so we copy the KB contents there.
 # KB links are all relative, so sub-path hosting (/iyxsh/ZSK/-/pages) works.
 #
-# NOTE: the project's assigned runner (docker-executor) has no tags, so this
-# job intentionally omits `tags:` to let it pick the job up (untagged).
+# The project's assigned runner (docker-executor) has no tags, so this job
+# omits `tags:`. The job runs on every push (repo only has `main`).
 
 stages:
   - deploy
@@ -22,5 +22,3 @@ pages:
     paths:
       - public
     expire_in: 30 days
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
