@@ -1,1 +1,11 @@
-test:/n  script:/n    - echo "control test job"
+pages:
+  tags:
+    - docker
+  script:
+    - mkdir -p public
+    - cp -r knowledge-base/. public/
+    - test -f public/index.html && echo "OK: public/index.html present"
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
