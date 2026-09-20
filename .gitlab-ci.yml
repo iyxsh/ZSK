@@ -4,7 +4,7 @@ pages:
   script:
     - mkdir -p public
     - cp -r knowledge-base/. public/
-    - test -f public/index.html && echo "OK: public/index.html present"
+    - test -f public/index.html
   artifacts:
     paths:
       - public
