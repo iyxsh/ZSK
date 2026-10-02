@@ -202,3 +202,14 @@ div.chapter#ch-<id>[hidden]            默认收起
 - 数据 bind mount `/home/lifan/devops/data/{gitlab,n8n,pg,ci-cache,runner}` → 改配置持久、可安全 recreate。
 - 宿主访问：Windows hosts 写死 `127.0.0.1 gitlab.local` / `n8n.local`（非 DNS），WSL2 localhost 转发。
 - 运维档：`devops-infra`（EXPERIENCE-LOG/OPS-GUIDE）；相关技能 `wsl2-docker-devops-platform` / `gitlab-service-ops`。
+
+## 平台侧约束（2026-10-02 实测）
+- **svc 账号矩阵**：本项目原先只有 root，wf-15 用 svc 凭据开 MR 报 404 Project Not Found
+  ⇒ 已补 svc-triage(30)/svc-release(40)/svc-dev(30)/svc-review(20)/svc-qa(30)。
+  推论：**新建 GitLab 项目必须同时铺 svc 账号**，否则无法走平台自动晋升链。
+- **旧拓扑残留**：本地 remote 曾指 gitlab.local:8080（旧实例，现 502）与旧 token；
+  现行平台在 **80 端口**。已修正。
+- **无.gitattributes**：Windows 编辑器会把 LF 改成 CRLF，提交前须字节级复检。
+- **外接盘 I/O 怪癖**： 用 Python/Node 读报
+  EACCES，但 cat/head 可读、权限位正常 ⇒ D:/E: 同盘（UAS 掉线史）文件句柄问题，
+  会让 check_kb.js 整体中断（EIO）。校验前需先绕过该文件。
