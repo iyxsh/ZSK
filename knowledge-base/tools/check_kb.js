@@ -43,7 +43,9 @@ function chapterScripts(rel) {
   const p = path.join(KB, rel);
   if (!fs.existsSync(p)) return null;
   const s = fs.readFileSync(p, "utf8");
-  const m = [...s.matchAll(/math-chapters-[a-z-]+\.js/g)].map(function (x) { return x[0]; });
+  /* 字符类必须含数字：曾因写作 [a-z-]（漏 0-9），calculus1 / calculus2 从未被匹配，
+     连带令「引用文件是否存在」的校验漏掉这两个文件（20 个只校验了 18 个，静默失效）。 */
+  const m = [...s.matchAll(/math-chapters-[a-z0-9-]+\.js/g)].map(function (x) { return x[0]; });
   return [...new Set(m)].sort();
 }
 
@@ -145,11 +147,18 @@ if (!kbScripts || !mdScripts) {
   const missing = kbScripts.filter(function (x) {
     return !fs.existsSync(path.join(KB, "assets", "data", x));
   });
-  row(same && missing.length === 0, "数据脚本一致",
-    "kb.html 与 modern.html 均引用 " + kbScripts.length + " 个章节文件" +
+  /* 反向断言（动态真值，非硬编码）：磁盘上的章节文件必须全部被页面引用。
+     只查「引用 → 文件存在」是单向的，会漏掉「文件存在但没接进渲染」的静默失效。 */
+  const diskChapters = fs.readdirSync(path.join(KB, "assets", "data"))
+    .filter(function (f) { return /^math-chapters-[a-z0-9-]+\.js$/.test(f); })
+    .sort();
+  const orphan = diskChapters.filter(function (x) { return kbScripts.indexOf(x) < 0; });
+  row(same && missing.length === 0 && orphan.length === 0, "数据脚本一致",
+    "kb.html 与 modern.html 均引用 " + kbScripts.length + " / 磁盘 " + diskChapters.length + " 个章节文件" +
     (onlyKb.length ? " ｜ 仅 kb 有：" + onlyKb.join(", ") : "") +
     (onlyMd.length ? " ｜ 仅 modern 有：" + onlyMd.join(", ") : "") +
-    (missing.length ? " ｜ 文件缺失：" + missing.join(", ") : " ｜ 文件均存在"));
+    (missing.length ? " ｜ 已引用但文件缺失：" + missing.join(", ") : "") +
+    (orphan.length ? " ｜ 磁盘有但未接入渲染：" + orphan.join(", ") : " ｜ 无孤立文件"));
 }
 
 /* ---------- 6 深链可用（层级归属 + 分支存在） ---------- */
