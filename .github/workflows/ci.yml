@@ -1,0 +1,92 @@
+# GitHub Actions equivalent of ZSK's 11-line GitLab pages CI.
+#
+# The original pipeline had no tier concept: it copied knowledge-base/ into
+# public/, verified index.html, and uploaded public/ as an artifact. This
+# workflow preserves that exact build step for every branch and pull request,
+# and adds a cross-platform integrity check that grows stricter by tier:
+#   dev   -> pages_build      : copy, verify index.html, upload artifact
+#   test  -> + integrity_check: every linked local path resolves
+#   prod  -> same as test (the original pipeline had no extra prod step)
+#
+# Note: knowledge-base/tools/*.py hard-code a Windows absolute Node path and
+# are intentionally NOT invoked here; they cannot run on GitHub-hosted Ubuntu.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - develop
+      - test
+      - main
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---- dev tier: reproduce the original pages build verbatim ----
+  pages_build:
+    name: pages_build [dev]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build public directory
+        run: |
+          mkdir -p public
+          cp -r knowledge-base/. public/
+          test -f public/index.html
+
+      - name: Upload pages artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zsk-pages-${{ github.run_attempt }}
+          path: public/
+          retention-days: 30
+
+  # ---- test tier: verify local links in the built site resolve ----
+  integrity_check:
+    name: integrity_check [test]
+    needs: pages_build
+    if: >-
+      (github.event_name == 'push' && (github.ref_name == 'test' || github.ref_name == 'main')) ||
+      (github.event_name == 'pull_request' && (github.base_ref == 'test' || github.base_ref == 'main'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check local asset links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          root = "knowledge-base"
+          bad = []
+          pattern = re.compile(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', re.I)
+
+          for dirpath, _, files in os.walk(root):
+              for name in files:
+                  if not name.lower().endswith((".html", ".htm")):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  with open(path, encoding="utf-8", errors="replace") as fh:
+                      text = fh.read()
+                  for target in pattern.findall(text):
+                      clean = target.split("#", 1)[0].split("?", 1)[0]
+                      if not clean or clean.startswith(("http://", "https://", "//", "data:", "mailto:")):
+                          continue
+                      resolved = os.path.normpath(os.path.join(dirpath, clean))
+                      if not os.path.exists(resolved):
+                          bad.append("%s -> %s" % (path, target))
+
+          if bad:
+              print("Broken local links (%d):" % len(bad))
+              for item in bad[:50]:
+                  print("  " + item)
+              sys.exit(1)
+          print("All local links resolve.")
+          PY
